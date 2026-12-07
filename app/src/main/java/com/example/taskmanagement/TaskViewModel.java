@@ -1,10 +1,10 @@
 package com.example.taskmanagement;
 
-import android.net.Uri;
-
 import androidx.lifecycle.ViewModel;
 
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.task.Task;
+import com.example.taskmanagement.task.TaskActivity;
 import com.google.firebase.Timestamp;
 
 import java.util.List;

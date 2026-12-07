@@ -18,7 +18,7 @@
             android:orientation="vertical"
             android:padding="16dp"
 
-            tools:context=".DashboardFragment"
+            tools:context=".dashboard.DashboardFragment"
             android:background="?attr/colorSurface">
 
 
@@ -88,9 +88,9 @@
                         android:layout_gravity="center"
                         android:layout_margin="10dp"
                         android:backgroundTint="@color/midnightBlue"
-                        android:elevation="17dp"
+
                         app:cardCornerRadius="6dp"
-                        app:cardElevation="500dp">
+                       >
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -984,6 +984,7 @@
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
+                android:id="@+id/reviewCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -1106,6 +1107,7 @@
 
                         <TextView
                             android:layout_width="0dp"
+                            android:gravity="center"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="0.8"
@@ -1118,7 +1120,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="0.8"
-
+android:gravity="center"
                             android:text="@string/active_task"
                             android:textSize="10dp"
                             android:textStyle="bold" />
@@ -1129,6 +1131,7 @@
                             android:layout_gravity="center"
                             android:layout_weight="1.1"
                             android:text="@string/completed"
+                            android:gravity="center"
                             android:textSize="10dp"
                             android:textStyle="bold" />
 
@@ -1139,14 +1142,15 @@
                             android:layout_marginStart="4dp"
                             android:layout_weight="1.1"
                             android:text="@string/OVERDUE"
+                            android:gravity="center"
                             android:textSize="10dp"
                             android:textStyle="bold" />
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_gravity="center"
                             android:layout_weight="1.1"
+                            android:gravity="center"
                             android:text="@string/ALLOCATEDHOURS"
                             android:textSize="10dp"
                             android:textStyle="bold" />
@@ -1156,6 +1160,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1.1"
+                            android:gravity="center"
                             android:text="@string/CAPACITYSTATE"
                             android:textSize="10dp"
                             android:textStyle="bold" />

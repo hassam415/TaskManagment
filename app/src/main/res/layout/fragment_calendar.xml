@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="?attr/colorSurface"
-        tools:context=".CalendarFragment">
+        tools:context=".calendar.CalendarFragment">
 
 
         <androidx.cardview.widget.CardView

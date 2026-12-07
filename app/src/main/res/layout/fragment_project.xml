@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="?attr/colorSurface"
-        tools:context=".ProjectFragment">
+        tools:context=".project.ProjectFragment">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/projectRecyler"
@@ -18,22 +18,7 @@
             android:layout_height="match_parent"
             android:paddingBottom="90dp"
             android:clipToPadding="false"/>
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_centerInParent="true"
-    android:id="@+id/loader"
-    android:visibility="gone"
-    android:orientation="vertical">
-    <ProgressBar
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-    <TextView
-        android:text="@string/Loading"
-        android:gravity="center"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+
         <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
             android:id="@+id/projectBtn"
             android:layout_width="wrap_content"

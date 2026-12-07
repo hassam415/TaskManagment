@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.user.User;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -14,7 +14,7 @@
 
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        tools:context=".TaskHistoryActivity">
+        tools:context=".task.TaskHistoryActivity">
      <!--   <TextView
             android:text="Task :"
             android:textSize="20dp"

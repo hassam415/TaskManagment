@@ -11,38 +11,30 @@
         android:layout_height="match_parent"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:scrollbars="vertical">
+        android:scrollbars="vertical"
+        android:descendantFocusability="afterDescendants"
+        android:isScrollContainer="true"
+       >
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            tools:context=".AddProjectFragment"
+            tools:context=".project.AddProjectFragment"
             android:background="?attr/colorSurface"
             android:orientation="vertical">
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp">
+                android:layout_margin="12dp"
+                app:cardCornerRadius="4dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="18dp"
                     android:orientation="vertical">
-                    <TextView
-                        android:text="@string/Project_Detail_Jira_Style_Workspace"
-                        android:textStyle="bold"
-                        android:textColor="?attr/colorOnSurface"
-                        android:textSize="18dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:layout_marginTop="2dp"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/Create_a_project_container_first_Every_task_in_this_project_will_be_prefixed_with_the_project_key"/>
+
 
                     <TextView
-                        android:layout_marginTop="16dp"
                         android:textStyle="bold"
                         android:text="@string/Project_Name"
                         android:textColor="?attr/colorOnSurface"
@@ -83,21 +75,7 @@
                             />
 
                     </com.google.android.material.textfield.TextInputLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:id="@+id/loader"
-                        android:visibility="gone"
-                        android:orientation="vertical">
-                        <ProgressBar
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Loading..."
-                            android:gravity="center"/>
-                    </LinearLayout>
+
                     <TextView
                         android:layout_marginTop="16dp"
                         android:textStyle="bold"

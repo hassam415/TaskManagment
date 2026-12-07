@@ -1,5 +1,6 @@
 package com.example.taskmanagement;
 
+import com.example.taskmanagement.dashboard.DashboardData;
 import com.google.gson.annotations.SerializedName;
 
 public class ResponseDashBoard {

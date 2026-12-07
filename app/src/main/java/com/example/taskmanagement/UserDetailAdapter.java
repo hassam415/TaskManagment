@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.taskmanagement.databinding.UserDetailBinding;
+import com.example.taskmanagement.user.User;
 
 import java.util.List;
 

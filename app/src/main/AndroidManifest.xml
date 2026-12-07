@@ -33,7 +33,7 @@
             android:name=".TaskdetailActivity"
             android:exported="false" />
         <activity
-            android:name=".TaskHistoryActivity"
+            android:name=".task.TaskHistoryActivity"
             android:exported="false" />
         <activity
             android:name=".PhotoZoomActivity"

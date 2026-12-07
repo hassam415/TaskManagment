@@ -3,6 +3,7 @@ package com.example.taskmanagement;
 import android.content.Context;
 import android.widget.ImageView;
 
+import com.example.taskmanagement.api.ApiSesson;
 import com.squareup.picasso.OkHttp3Downloader;
 import com.squareup.picasso.Picasso;
 

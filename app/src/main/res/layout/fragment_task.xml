@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="?attr/colorSurface"
-        tools:context=".TaskFragment">
+        tools:context=".task.TaskFragment">
         <TextView
             android:layout_marginTop="16dp"
             android:textStyle="bold"
@@ -63,25 +63,7 @@
                 android:layout_height="wrap_content"
                 android:paddingStart="40dp"/>
         </com.google.android.material.textfield.TextInputLayout>
-        <LinearLayout
-            android:id="@+id/Loader"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
-           android:layout_gravity="center"
-            android:visibility="gone"
-            android:layout_height="wrap_content">
-            <ProgressBar
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
 
-            </ProgressBar>
-            <TextView
-                android:gravity="center"
-                android:text="Loading.."
-                android:layout_width="match_parent"
-
-                android:layout_height="wrap_content"/>
-        </LinearLayout>
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:id="@+id/discription"

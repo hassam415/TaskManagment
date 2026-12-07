@@ -1,0 +1,602 @@
+
+package com.example.taskmanagement.task;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.util.Pair;
+import androidx.core.view.GravityCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.taskmanagement.AdminActivity;
+import com.example.taskmanagement.Category;
+import com.example.taskmanagement.CategoryRepository;
+import com.example.taskmanagement.CategoryViewModel;
+import com.example.taskmanagement.MyBaseFragment;
+import com.example.taskmanagement.Periority;
+import com.example.taskmanagement.PeriorityRepository;
+import com.example.taskmanagement.PeriorityViewModel;
+import com.example.taskmanagement.R;
+import com.example.taskmanagement.Status;
+import com.example.taskmanagement.StatusRepository;
+import com.example.taskmanagement.StatusViewModel;
+import com.example.taskmanagement.TaskRepository;
+import com.example.taskmanagement.TaskViewModel;
+import com.example.taskmanagement.callback.ApiResponseCallback;
+import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.databinding.FragmentTaskListBinding;
+import com.example.taskmanagement.response.PaginateResponse;
+import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
+import com.google.firebase.Timestamp;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Locale;
+
+public class TaskListFragment extends MyBaseFragment {
+
+
+
+    TaskAdapter taskAdapter;
+    List<Task> taskList = new ArrayList<>();
+
+    TaskViewModel taskViewModel;
+    String status;
+    String id;
+
+
+
+    String startDate;
+    String endDate;
+
+    ArrayAdapter<String> statusAdapter;
+    List<Status> statusList = new ArrayList<>();
+    StatusViewModel statusViewModel;
+    List<String> statusName = new ArrayList<>();
+
+    List<Category> categories = new ArrayList<>();
+    List<String> categoryName = new ArrayList<>();
+    ArrayAdapter<String> categoryAdapter;
+    CategoryViewModel categoryViewModel;
+
+    List<Periority> periorities = new ArrayList<>();
+    List<String> periorityName = new ArrayList<>();
+    ArrayAdapter<String> periorityAdapter;
+    PeriorityViewModel periorityViewModel;
+    ApiTaskViewModel apiTaskViewModel;
+    FragmentTaskListBinding binding;
+    int currentPage=1;
+boolean isLoading=false;
+boolean isLastPage=false;
+    CustomMaterialDialogues materialDialogues;
+    public TaskListFragment() {
+        // Required empty public constructor
+    }
+
+    @Override
+    public int getFragmentLayout() {
+        return R.layout.fragment_task_list;
+    }
+
+
+
+    @Override
+    public void initializeChildView(View view) {
+
+
+        binding = FragmentTaskListBinding.bind(view);
+
+
+        apiTaskViewModel = new ApiTaskViewModel(new ApiTaskRepository());
+
+
+         materialDialogues=new CustomMaterialDialogues(getContext());
+        statusViewModel = new StatusViewModel(new StatusRepository());
+        categoryViewModel = new CategoryViewModel(new CategoryRepository());
+        periorityViewModel = new PeriorityViewModel(new PeriorityRepository());
+        taskViewModel = new TaskViewModel(new TaskRepository());
+
+        taskAdapter = new TaskAdapter(requireContext(), taskList,this);
+        ImageView filterBtn=requireActivity().findViewById(R.id.filterBtn);
+        filterBtn.setVisibility(View.GONE);
+        binding.taskrecycler.setHasFixedSize(true);
+        binding.taskrecycler.setLayoutManager(
+                new LinearLayoutManager(requireContext()));
+        binding.taskrecycler.setAdapter(taskAdapter);
+binding.taskrecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
+    @Override
+    public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+        super.onScrollStateChanged(recyclerView, newState);
+    }
+
+    @Override
+    public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+        super.onScrolled(recyclerView, dx, dy);
+        if (dy>0){
+            LinearLayoutManager layoutManager=(LinearLayoutManager) recyclerView.getLayoutManager();
+            if (layoutManager!=null){
+                int visibleitem=layoutManager.getChildCount();
+                int totalitem=layoutManager.getItemCount();
+                int firstvisibleitem=layoutManager.findFirstVisibleItemPosition();
+                if (!isLoading && !isLastPage &&
+                        (visibleitem + firstvisibleitem >= totalitem)) {
+
+                    TaskLoad();
+                }
+            }
+        }
+    }
+});
+
+        //  filterBtn.setVisibility(View.VISIBLE);
+        Bundle bundle = getArguments();
+
+        if (bundle != null) {
+            id = bundle.getString("statusId");
+            status = bundle.getString("status");
+        }
+
+        statusName.clear();
+        statusName.add("Status");
+
+        statusAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, statusName);
+
+        statusAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+
+        binding.spinner.setAdapter(statusAdapter);
+
+        statusViewModel.getList(new ResponseCallback<List<Status>>() {
+            @Override
+            public void onSuccess(List<Status> data, String message) {
+                if (!isAdded()) return;
+
+                statusList.clear();
+                statusList.addAll(data);
+
+                statusName.clear();
+                statusName.add("Status");
+
+                for (Status item : data) {
+                    statusName.add(item.getName());
+                }
+
+                statusAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onError(String message) {
+                Log.e("StatusList", message);
+            }
+        });
+        taskAdapter.setOnDeletBtnClick(new TaskAdapter.OnDeletBtnClick() {
+            @Override
+            public void onClick(String taskID, int position) {
+
+                materialDialogues.confirmationDialogue("Are you sure you want to delete this item?",yes->{
+                    apiTaskViewModel.delettask(taskID, new ApiResponseCallback<Task>() {
+                        @Override
+                        public void onSuccess(Task data, String message) {
+                            taskList.remove(position);
+                            taskAdapter.notifyItemRemoved(position);
+                            Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
+                        }
+
+                        @Override
+                        public void onError(String message) {
+materialDialogues.ErrorDialogue(message);
+                        }
+                    });
+                },no->{
+
+                });
+
+            }
+        });
+
+        categoryName.clear();
+        categoryName.add("Category");
+
+        categoryAdapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_spinner_item,
+                categoryName);
+
+        categoryAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+
+        binding.categoryspiner.setAdapter(categoryAdapter);
+
+        categoryViewModel.getList(new ResponseCallback<List<Category>>() {
+            @Override
+            public void onSuccess(List<Category> data, String message) {
+                if (!isAdded()) return;
+
+                categories.clear();
+                categories.addAll(data);
+
+                categoryName.clear();
+                categoryName.add("Category");
+
+                for (Category item : data) {
+                    categoryName.add(item.getName());
+                }
+
+                categoryAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onError(String message) {
+
+                materialDialogues.ErrorDialogue(message);
+            }
+        });
+
+        periorityName.clear();
+        periorityName.add("Priority");
+
+        periorityAdapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_spinner_item,
+                periorityName);
+
+        periorityAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item);
+
+        binding.periorityspiner.setAdapter(periorityAdapter);
+
+        periorityViewModel.getList(new ResponseCallback<List<Periority>>() {
+            @Override
+            public void onSuccess(List<Periority> data, String message) {
+                if (!isAdded()) return;
+
+                periorities.clear();
+                periorities.addAll(data);
+
+                periorityName.clear();
+                periorityName.add("Priority");
+
+                for (Periority item : data) {
+                    periorityName.add(item.getName());
+                }
+
+                periorityAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onError(String message) {
+                materialDialogues.ErrorDialogue(message);
+            }
+        });
+
+
+      //  filterBtn.setOnClickListener(v -> {
+
+        //    binding.filterDrawer.openDrawer(GravityCompat.END);
+
+       // });
+
+
+        binding.selectDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                MaterialDatePicker<Pair<Long, Long>> materialDatePicker = MaterialDatePicker.Builder.dateRangePicker().build();
+                materialDatePicker.addOnPositiveButtonClickListener(new MaterialPickerOnPositiveButtonClickListener<Pair<Long, Long>>() {
+                    @Override
+                    public void onPositiveButtonClick(Pair<Long, Long> longLongPair) {
+                        Long firstDate = longLongPair.first;
+                        Long lastDate = longLongPair.second;
+                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                        startDate = (sdf.format(new Date(firstDate)));
+                        endDate = (sdf.format(new Date(lastDate)));
+                        binding.selectDate.setText(startDate + "  " + endDate);
+                    }
+                });
+                materialDatePicker.show(getParentFragmentManager(), "");
+            }
+        });
+
+
+        binding.applybtn.setOnClickListener(v -> {
+
+            String statusId = null;
+            String categoryId = null;
+            String periorityId = null;
+
+
+            if (binding.spinner.getSelectedItemPosition() > 0) {
+                String selectedStatus = binding.spinner.getSelectedItem().toString();
+
+                for (Status item : statusList) {
+                    if (selectedStatus.equals(item.getName())) {
+                        statusId = item.getId();
+                        break;
+                    }
+                }
+            } else if (id != null) {
+
+                statusId = id;
+            }
+
+
+            if (binding.categoryspiner.getSelectedItemPosition() > 0) {
+                String selectedCategory =
+                        binding.categoryspiner.getSelectedItem().toString();
+
+                for (Category item : categories) {
+                    if (selectedCategory.equals(item.getName())) {
+                        categoryId = item.getId();
+                        break;
+                    }
+                }
+            }
+
+            if (binding.periorityspiner.getSelectedItemPosition() > 0) {
+                String selectedPriority =
+                        binding.periorityspiner.getSelectedItem().toString();
+
+                for (Periority item : periorities) {
+                    if (selectedPriority.equals(item.getName())) {
+                        periorityId = item.getId();
+                        break;
+                    }
+                }
+            }
+
+
+            Timestamp startTimestamp = null;
+            Timestamp endTimestamp = null;
+
+            if (startDate != null) {
+
+                startTimestamp = new Timestamp(new Date(startDate));
+            }
+            if (endDate != null) {
+                endTimestamp = new Timestamp(new Date(endDate));
+            }
+
+
+
+            taskViewModel.getTaskByFilter(
+                    statusId,
+                    categoryId,
+                    periorityId,
+                    startTimestamp,
+                    endTimestamp,
+                    new ResponseCallback<List<Task>>() {
+                        @Override
+                        public void onSuccess(List<Task> data, String message) {
+                            if (!isAdded()) return;
+
+
+
+                            taskList.clear();
+                            taskList.addAll(data);
+                            taskAdapter.notifyDataSetChanged();
+
+                            binding.filterDrawer.closeDrawer(GravityCompat.END);
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            materialDialogues.ErrorDialogue(message);
+                            if (!isAdded()) return;
+
+
+                            materialDialogues.ErrorDialogue(message);
+
+                        }
+                    });
+        });
+
+
+        loadTasks();
+
+
+        taskAdapter.setOnTaskClick(position -> {
+            if (position < 0 || position >= taskList.size()) return;
+
+
+        });
+
+        binding.taskbtn.setOnClickListener(v -> {
+            getParentFragmentManager()
+                    .beginTransaction().hide(TaskListFragment.this)
+                    .add(R.id.fragmentContainer, new TaskFragment())
+                    .addToBackStack(null)
+                    .commit();
+        });
+
+
+    }
+
+    private void loadTasks() {
+        if (id != null && !id.isEmpty()) {
+
+            binding.taskbtn.setVisibility(View.GONE);
+
+            taskViewModel.getTaskByStatus(
+                    id,
+                    new ResponseCallback<List<Task>>() {
+                        @Override
+                        public void onSuccess(List<Task> data, String message) {
+                            if (!isAdded()) return;
+
+
+                            taskList.clear();
+                            taskList.addAll(data);
+                            taskAdapter.notifyDataSetChanged();
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            materialDialogues.ErrorDialogue(message);
+                            if (!isAdded()) return;
+
+
+                            Log.e("getTaskByStatus", message);
+
+                            Toast.makeText(requireContext(),
+                                    message, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+
+        } else if (status != null && !status.isEmpty()) {
+
+            binding.taskbtn.setVisibility(View.GONE);
+
+            taskViewModel.getTaskByStatus(
+                    status,
+                    new ResponseCallback<List<Task>>() {
+                        @Override
+                        public void onSuccess(List<Task> data, String message) {
+                            if (!isAdded()) return;
+
+
+                            taskList.clear();
+                            taskList.addAll(data);
+                            taskAdapter.notifyDataSetChanged();
+
+                            binding.taskrecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                                @Override
+                                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                                    super.onScrolled(recyclerView, dx, dy);
+                                }
+                            });
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            materialDialogues.ErrorDialogue(message);
+                            if (!isAdded()) return;
+
+
+                            Toast.makeText(requireContext(),
+                                    message, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+
+        } else {
+            currentPage=1;
+            isLoading=false;
+            isLastPage=false;
+            taskList.clear();
+            taskAdapter.notifyDataSetChanged();
+TaskLoad();
+        //    binding.taskbtn.setVisibility(View.VISIBLE);
+          //  apiTaskViewModel.getTask(new ResponseCallback<>() {
+            //    @Override
+              //  public void onSuccess(PaginateResponse<Task> data, String message) {
+//
+   //                  binding.Loader.setVisibility(View.GONE);
+                    //taskList.clear();
+
+//                    JsonArray array = jsonReader.getAsJsonArray("data");
+//                    for (JsonElement jsonElement : array) {
+//                        Task task = new Gson().fromJson(jsonElement, Task.class);
+//                        taskList.add(task);
+//                    }
+     //               taskList.addAll(data.getData());
+//
+   //                  taskAdapter.notifyDataSetChanged();
+     //           }
+
+       //         @Override
+         //       public void onError(String message) {
+//
+   //              }
+     //       });
+            //   taskViewModel.getTask(
+            //         new ResponseCallback<List<Task>>() {
+            //           @Override
+            //         public void onSuccess(List<Task> data, String message) {
+            //           if (!isAdded()) return;
+//
+            //                          Loader.setVisibility(View.GONE);
+            //                       taskList.clear();
+            //                     taskList.addAll(data);
+            //                   taskAdapter.notifyDataSetChanged();
+            //             }
+//
+            //                      @Override
+            //                   public void onError(String message) {
+            //                     if (!isAdded()) return;
+
+            //                   Loader.setVisibility(View.GONE);
+            //                 Toast.makeText(requireContext(),
+            //                       message, Toast.LENGTH_SHORT).show();
+            //         }
+            //   });
+        }
+    }
+
+    private void TaskLoad() {
+        if (isLoading || isLastPage){
+            return;
+        }
+        isLoading=true;
+        showProgressBar();
+
+        apiTaskViewModel.getTask(currentPage,new ResponseCallback<>() {
+            @Override
+            public void onSuccess(PaginateResponse<Task> data, String message) {
+
+                hideProgressBar();
+                //taskList.clear();
+                isLoading=false;
+                if (data.getData()!=null){
+                    int oldData=taskList.size();
+
+                    taskList.addAll(data.getData());
+                    taskAdapter.notifyItemRangeInserted(oldData,data.getData().size());
+
+                }
+
+                if (data.getData().isEmpty() ||
+                        data.getData().size() < data.getPerPage()) {
+
+                    isLastPage = true;
+
+                } else {
+                    currentPage++;
+                }
+//                    JsonArray array = jsonReader.getAsJsonArray("data");
+//                    for (JsonElement jsonElement : array) {
+//                        Task task = new Gson().fromJson(jsonElement, Task.class);
+//                        taskList.add(task);
+//                    }
+
+
+
+            }
+
+            @Override
+            public void onError(String message) {
+                hideProgressBar();
+                ShowListErorMessage(message);
+                materialDialogues.ErrorDialogue(message);
+isLoading=false;
+            }
+        });
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden){
+            ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.app_name));
+        }
+    }
+
+
+}

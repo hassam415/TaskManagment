@@ -24,6 +24,11 @@
         android:icon="@drawable/outline_add_task_24"
         app:showAsAction="never" />
     <item
+        android:id="@+id/kanbanboard"
+        android:title="@string/Kanban_Board"
+        android:icon="@drawable/cutting_board"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/team"
         android:title="@string/Teams"
         android:icon="@drawable/outline_display_group_24"
@@ -33,7 +38,10 @@
         android:title="@string/Calendar"
         android:icon="@drawable/outline_calendar_month_24"/>
 
-
+    <item
+        android:id="@+id/department"
+        android:title="@string/department"
+        android:icon="@drawable/department_store"/>
     <item
         android:id="@+id/report"
         android:title="@string/Report_Analytics"

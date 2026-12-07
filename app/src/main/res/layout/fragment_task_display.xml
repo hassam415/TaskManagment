@@ -18,7 +18,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="?attr/colorSurface"
-            tools:context=".TaskDisplayFragment">
+            tools:context=".task.TaskDisplayFragment">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -47,7 +47,74 @@
 
 
             </LinearLayout>
+<androidx.cardview.widget.CardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    app:cardCornerRadius="6dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout
 
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+
+            android:orientation="horizontal">
+            <com.example.taskmanagement.CustomTextView
+                android:id="@+id/taskreference"
+                android:layout_width="80dp"
+                android:layout_height="27dp"
+                android:background="@drawable/status_bg"
+                android:textColor="@color/duk_blue"
+                android:text="abc"
+                android:textStyle="bold"
+                android:layout_margin="6dp"/>
+
+            <com.example.taskmanagement.CustomStatusText
+                android:id="@+id/status"
+                android:layout_width="wrap_content"
+                android:layout_height="27dp"
+                android:layout_margin="6dp"
+                android:background="@drawable/status_bg"
+                android:text="abc" />
+            <com.example.taskmanagement.CustomPriorityText
+                android:id="@+id/priority"
+                android:layout_width="wrap_content"
+                android:layout_height="27dp"
+                android:background="@drawable/status_bg"
+                android:textColor="@color/duk_blue"
+                android:text="abc"
+                android:layout_margin="6dp"/>
+            <TextView
+                android:id="@+id/category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/custombtn"
+                android:gravity="center"
+
+                android:text="abc"
+
+                android:layout_margin="6dp"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/statusActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="6dp">
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -169,7 +236,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <LinearLayout
+       <!--     <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -234,7 +301,7 @@
 
                 </FrameLayout>
             </LinearLayout>
-
+-->
 
             <com.example.taskmanagement.CustomImagView
                 android:layout_margin="10dp"

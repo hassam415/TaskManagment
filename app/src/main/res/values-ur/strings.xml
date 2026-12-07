@@ -166,4 +166,18 @@
     <string name="Account_Setting">اکاؤنٹ کی ترتیبات</string>
     <string name="SELECT_THEME">تھیم منتخب کریں</string>
     <string name="Statuss">حیثیت</string>
+    <string name="Kanban_Board">کنبان بورڈ</string>
+    <string name="department">شعبہ</string>
+    <string name="updateuser">صارف کو اپ ڈیٹ کریں</string>
+    <string name="updateTask">ٹاسک اپ ڈیٹ کریں</string>
+    <string name="updateTeam">ٹیم اپ ڈیٹ کریں</string>
+    <string name="updateDepartment">ڈیپارٹمنٹ اپ ڈیٹ کریں</string>
+    <string name="updateProject">پروجیکٹ اپ ڈیٹ کریں</string>
+    <string name="creatDepart">ڈیپارٹمنٹ بنائیں</string>
+    <string name="updatePassword">پاس ورڈ اپ ڈیٹ کریں</string>
+    <string name="currentPassword">موجودہ پاس ورڈ*</string>
+    <string name="new_Password">نیا پاس ورڈ*</string>
+    <string name="Confirm_Password">پاس ورڈ کی تصدیق کریں*</string>
+    <string name="userDetail">صارف کی تفصیلات</string>
+    <string name="taskDetail">ٹاسک کی تفصیلات</string>
 </resources>

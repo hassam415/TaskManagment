@@ -17,7 +17,7 @@
             android:weightSum="6">
             <TextView
                 android:id="@+id/title"
-
+android:gravity="center"
                 android:layout_width="0dp"
                 android:layout_weight="0.8"
                 android:layout_height="wrap_content"/>
@@ -45,11 +45,13 @@
                 android:gravity="center"
 
                 android:layout_height="wrap_content"/>
+
             <TextView
                 android:id="@+id/estimatHour"
                 android:layout_width="0dp"
-                android:layout_weight="1.1"
-                android:layout_height="wrap_content"/>
+                android:gravity="center"
+                android:layout_height="match_parent"
+                android:layout_weight="1.1" />
             <TextView
                 android:id="@+id/capacity_hour"
                 android:layout_width="0dp"

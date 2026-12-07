@@ -14,54 +14,24 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:background="?attr/colorSurface"
-        tools:context=".AddTeamFragment">
+        tools:context=".team.AddTeamFragment">
 
 
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp">
+            android:layout_margin="12dp"
+            app:cardCornerRadius="4dp">
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:layout_margin="10dp">
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    >
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="55dp"
-                        android:src="@drawable/useraccount"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="4dp"
-                        android:orientation="vertical">
-                        <TextView
-                            android:text="@string/Define_Team_Squad"
-                            android:textSize="20dp"
-                            android:textStyle="bold"
-                            android:textColor="?attr/colorOnSurface"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:text="@string/Configue_Team_name_department_designate_team_lead_and_initial_member"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                    </LinearLayout>
-                </LinearLayout>
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="#E0E0E0"
-                    android:layout_marginTop="14dp"/>
+
                 <TextView
                     android:text="@string/Team_Squad_Name"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="10dp"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"
                     android:layout_width="match_parent"
@@ -82,14 +52,14 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
                 <TextView
-                    android:text="@string/Department"
+                    android:text="@string/department"
                     android:layout_marginTop="10dp"
                     android:textStyle="bold"
                     android:textColor="?attr/colorOnSurface"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"/>
                 <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/departmentLayout"
+                    android:id="@+id/departmentLeadLayout"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -110,23 +80,10 @@
                         android:textSize="16sp"
                         android:hint="@string/Select_Department"
                         android:dropDownHeight="wrap_content"/>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone"
-                        android:id="@+id/loader">
-                        <ProgressBar
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Loading.."
-                            android:gravity="center"/>
-                    </LinearLayout>
 
                 </com.google.android.material.textfield.TextInputLayout>
+
+
                 <TextView
                     android:textStyle="bold"
                     android:text="@string/Squad_Mission_Discription"
@@ -193,6 +150,7 @@
             android:textColor="@color/white"
             android:backgroundTint="@color/darknavey"
             android:layout_gravity="center"
+
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
     </LinearLayout>

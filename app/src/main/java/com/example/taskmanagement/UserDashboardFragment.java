@@ -1,10 +1,7 @@
 package com.example.taskmanagement;
 
-import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.OnBackPressedCallback;
-import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,9 +11,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toolbar;
 
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.dashboard.DashboardAdapter;
+import com.example.taskmanagement.dashboard.DashboardRepository;
+import com.example.taskmanagement.dashboard.DashboardViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;

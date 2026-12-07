@@ -6,9 +6,14 @@ import java.util.List;
 
 public class APIResponse<T>{
 
-    List<T> data;
+    String message;
+    T data;
 
-    public List<T> getData() {
+    public String getMessage() {
+        return message;
+    }
+
+    public T getData() {
         return data;
     }
 }

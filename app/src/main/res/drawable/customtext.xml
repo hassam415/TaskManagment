@@ -5,7 +5,7 @@
 
     <solid android:color="#F44336" />
 
-    <corners android:radius="20dp" />
+    <corners android:radius="6dp" />
 
     <padding
         android:left="12dp"

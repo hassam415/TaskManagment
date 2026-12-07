@@ -1,6 +1,5 @@
 package com.example.taskmanagement;
 
-import android.app.DatePickerDialog;
 import android.os.Bundle;
 
 import androidx.core.util.Pair;
@@ -15,25 +14,21 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.DatePicker;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.google.android.material.button.MaterialButton;
+import com.example.taskmanagement.task.Task;
+import com.example.taskmanagement.task.TaskAdapter;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 
-import org.checkerframework.checker.units.qual.C;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -88,7 +83,7 @@ DrawerLayout drawar_layout;
         drawar_layout = view.findViewById(R.id.drawar_layout);
         taskrecycler.setHasFixedSize(true);
         taskrecycler.setLayoutManager(new LinearLayoutManager(getContext()));
-        taskAdapter = new TaskAdapter(getContext(), taskList);
+        taskAdapter = new TaskAdapter(getContext(), taskList,this);
         statusViewModel=new StatusViewModel(new StatusRepository());
         categoryViewModel=new CategoryViewModel(new CategoryRepository());
         periorityViewModel=new PeriorityViewModel(new PeriorityRepository());
@@ -277,14 +272,14 @@ applybtn.setOnClickListener(new View.OnClickListener() {
         taskAdapter.setOnTaskClick(new TaskAdapter.OnTaskClick() {
             @Override
             public void onClick(int position) {
-                Task task = taskList.get(position);
-                String id = task.getId();
-                TaskDisplayFragment fragment = new TaskDisplayFragment();
-                Bundle bundle = new Bundle();
-                bundle.putString("Id", id);
-                fragment.setArguments(bundle);
-
-                getParentFragmentManager().beginTransaction().replace(R.id.fragmentcontainer, fragment).addToBackStack(null).commit();
+//                Task task = taskList.get(position);
+//                String id = task.getId();
+//                TaskDisplayFragment fragment = new TaskDisplayFragment();
+//                Bundle bundle = new Bundle();
+//                bundle.putString("Id", id);
+//                fragment.setArguments(bundle);
+//
+//                getParentFragmentManager().beginTransaction().replace(R.id.fragmentcontainer, fragment).addToBackStack(null).commit();
             }
         });
 

@@ -2,24 +2,20 @@
 package com.example.taskmanagement;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.util.AttributeSet;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.GridLayout;
-import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.taskmanagement.task.taskitemAdapter;
+import com.example.taskmanagement.user.User;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.ArrayList;
@@ -36,7 +32,7 @@ public class CustomUserView extends LinearLayout {
     RecyclerView recylerView;
     List<String> list = new ArrayList<>();
     taskitemAdapter taskitemAdapter;
-  //  TaskViewModel taskViewModel;
+    //  TaskViewModel taskViewModel;
 
     private ProgressBar loader;
 
@@ -90,15 +86,15 @@ public class CustomUserView extends LinearLayout {
     }
 
     // Keep existing method unchanged.
-   // public void setview() {
-     //   if (plus_btn != null) {
-       //     plus_btn.setVisibility(View.GONE);
-      //  }
+    // public void setview() {
+    //   if (plus_btn != null) {
+    //     plus_btn.setVisibility(View.GONE);
+    //  }
 
-        //if (taskitemAdapter != null) {
-          //  taskitemAdapter.RemoveDeletebtn();
-      //  }
-  //  }
+    //if (taskitemAdapter != null) {
+    //  taskitemAdapter.RemoveDeletebtn();
+    //  }
+    //  }
 
     // Keep existing method unchanged.
     public void showLoader() {
@@ -109,6 +105,7 @@ public class CustomUserView extends LinearLayout {
     public void hideLoader() {
         loader.setVisibility(View.GONE);
     }
+
     public void setUsers(List<User> users) {
         userList.clear();
 
@@ -124,9 +121,6 @@ public class CustomUserView extends LinearLayout {
 
         return new ArrayList<>(selecteduser);
     }
-
-
-
 
 
     public void clearSelection() {
@@ -148,7 +142,6 @@ public class CustomUserView extends LinearLayout {
     }
 
 
-
     public void showUsersByIds(List<String> userIds) {
         selecteduser.clear();
 
@@ -168,6 +161,7 @@ public class CustomUserView extends LinearLayout {
 
 
     }
+
     public void setSelectedUserIds(List<Integer> selectedIds) {
         selecteduser.clear();
 
@@ -201,6 +195,7 @@ public class CustomUserView extends LinearLayout {
 
         return ids;
     }
+
     public void setAssignees(List<User> users) {
 
         userList.clear();
@@ -219,5 +214,10 @@ public class CustomUserView extends LinearLayout {
 
         Log.d("ASSIGNEES",
                 "Selected users: " + getSelectedUserIds());
+    }
+
+    public void setShowCheckbox(boolean show) {
+        taskitemAdapter.setShowCheckBox(show);
+
     }
 }

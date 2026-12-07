@@ -1,26 +1,25 @@
 package com.example.taskmanagement;
 
-import android.content.Intent;
-import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ImageView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.widget.Toolbar;
 
-import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.drawerlayout.widget.DrawerLayout;
 
+import com.example.taskmanagement.calendar.CalendarFragment;
+import com.example.taskmanagement.dashboard.DashboardFragment;
 import com.example.taskmanagement.databinding.ActivityMainBinding;
+import com.example.taskmanagement.department.DepartmentFragment;
+import com.example.taskmanagement.kanbanBoard.KanbanFragment;
+import com.example.taskmanagement.profile.ProfileFragment;
+import com.example.taskmanagement.project.ProjectFragment;
+import com.example.taskmanagement.report.ReportFragment;
+import com.example.taskmanagement.task.TaskListFragment;
+import com.example.taskmanagement.team.TeamFragment;
+import com.example.taskmanagement.user.UserListFragment;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -54,6 +53,14 @@ public class AdminActivity extends MyBaseActivity implements NavigationView.OnNa
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
         int id = menuItem.getItemId();
+        if (id == R.id.dashboard) {
+            getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer, new DashboardFragment()).commit();
+            setToolbarText(getResources().getString(R.string.Dashboard));
+        }
+        if (id==R.id.project){
+            getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new ProjectFragment()).addToBackStack(null).commit();
+            setToolbarText(getResources().getString(R.string.Projects_Workspace));
+        }
         if (id == R.id.user) {
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer, new UserListFragment()).addToBackStack(null).commit();
             setToolbarText(getResources().getString(R.string.User_Managment));
@@ -68,21 +75,17 @@ public class AdminActivity extends MyBaseActivity implements NavigationView.OnNa
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new ProfileFragment()).addToBackStack(null).commit();
             setToolbarText(getString(R.string.profile));
         }
-        if (id == R.id.dashboard) {
-            getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer, new DashboardFragment()).commit();
-            setToolbarText(getResources().getString(R.string.Dashboard));
-        }
+
 
         if (id==R.id.report){
             getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new ReportFragment()).addToBackStack(null).commit();
             setToolbarText(getResources().getString(R.string.Reports));
         }
-
-
-if (id==R.id.project){
-    getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new ProjectFragment()).addToBackStack(null).commit();
-    setToolbarText(getResources().getString(R.string.Projects_Workspace));
+if (id==R.id.kanbanboard){
+    getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new KanbanFragment()).addToBackStack(null).commit();
 }
+
+
 if (id==R.id.team){
     getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new TeamFragment()).addToBackStack(null).commit();
     setToolbarText(getResources().getString(R.string.Team_Operational_Squads));
@@ -90,6 +93,11 @@ if (id==R.id.team){
 if (id==R.id.calendar){
     getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new CalendarFragment()).addToBackStack(null).commit();
     setToolbarText(getResources().getString(R.string.Interactive_Calendar_Deadline));
+
+}
+if (id==R.id.department){
+    getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new DepartmentFragment()).addToBackStack(null).commit();
+    setToolbarText(getResources().getString(R.string.department));
 }
         binding.drawerLayout.closeDrawer(GravityCompat.START);
         return true;

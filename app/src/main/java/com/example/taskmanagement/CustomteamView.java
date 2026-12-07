@@ -10,6 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.taskmanagement.customClasses.CustomTeamAdapter;
+import com.example.taskmanagement.task.Team;
+
 import java.util.ArrayList;
 import java.util.List;
 

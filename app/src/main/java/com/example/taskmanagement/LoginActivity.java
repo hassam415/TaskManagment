@@ -10,14 +10,20 @@ import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
 
-import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.api.ApiSesson;
+import com.example.taskmanagement.callback.ApiResponseCallback;
+import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.ActivityLoginBinding;
+import com.example.taskmanagement.user.AuthRepository;
+import com.example.taskmanagement.user.AuthViewModel;
+import com.example.taskmanagement.user.User;
 
 public class LoginActivity extends AppCompatActivity {
     ActivityLoginBinding binding;
 
     USerViewModel uSerViewModel;
     AuthViewModel authViewModel;
+    CustomMaterialDialogues materialDialogues;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(LanguageHelper.applyLanguage(newBase));
@@ -29,6 +35,7 @@ public class LoginActivity extends AppCompatActivity {
         binding = DataBindingUtil.setContentView(this, R.layout.activity_login);
         uSerViewModel = new USerViewModel(new UserRepository());
         authViewModel = new AuthViewModel(new AuthRepository());
+        materialDialogues=new CustomMaterialDialogues(this);
         ThemeHelper.applytheme(this);
         String token = ApiSesson.getAccess_Token(this);
 
@@ -87,26 +94,24 @@ public class LoginActivity extends AppCompatActivity {
         //    }
         //  });
 
-        authViewModel.login(email, pass, new AuthRepository.LoginCallBack() {
+        authViewModel.login(email, pass, new ApiResponseCallback<User>() {
             @Override
-            public void OnSuccess(LoginResponse loginResponse) {
-               HideLoader();
-
-                String token = loginResponse.getAccess_token();
+            public void onSuccess(User data, String message) {
+                String token = data.getAccess_token();
                 ApiSesson.setAccess_Token(LoginActivity.this,token);
-                Toast.makeText(LoginActivity.this, "Login SuccessFull ", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, ""+message, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(LoginActivity.this, AdminActivity.class);
                 startActivity(intent);
             }
 
             @Override
-            public void OnError(String message) {
+            public void onError(String message) {
+materialDialogues.ErrorDialogue(message);
                 HideLoader();
-                Toast.makeText(LoginActivity.this, message, Toast.LENGTH_SHORT).show();
-
             }
         });
     }
+
     private void showLoader(){
         binding.loginbtn.setEnabled(false);
         binding.loginbtn.setText("");

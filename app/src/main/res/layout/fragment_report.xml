@@ -19,7 +19,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:background="?attr/colorSurface"
-                tools:context=".ReportFragment">
+                tools:context=".report.ReportFragment">
 
 
                 <LinearLayout
@@ -443,8 +443,10 @@
                             <TextView
                                 android:text="@string/CREATED"
                                 android:textStyle="bold"
+                                android:gravity="center"
                                 android:layout_width="0dp"
                                 android:textSize="10dp"
+
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1" />
 
@@ -452,6 +454,7 @@
                                 android:text="@string/completed"
                                 android:textStyle="bold"
                                 android:textSize="10dp"
+                                android:gravity="center"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1" />
@@ -469,6 +472,7 @@
                                 android:textStyle="bold"
                                 android:textSize="10dp"
                                 android:text="@string/OVERDUE"
+                                android:gravity="center"
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1" />
