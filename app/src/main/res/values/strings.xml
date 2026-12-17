@@ -173,6 +173,7 @@
     <string name="Confirm_Password">Confirm Password*</string>
     <string name="userDetail">User Detail</string>
     <string name="taskDetail">Task Detail</string>
+    <string name="notification">Notifications</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

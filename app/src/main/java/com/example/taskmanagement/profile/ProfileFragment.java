@@ -1,5 +1,7 @@
 package com.example.taskmanagement.profile;
 
+import static android.content.ContentValues.TAG;
+
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -25,17 +27,19 @@ import com.example.taskmanagement.user.AuthViewModel;
 import com.example.taskmanagement.user.User;
 import com.example.taskmanagement.api.ApiSesson;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentProfileBinding;
 import com.example.taskmanagement.response.LogoutResponse;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 
 public class ProfileFragment extends Fragment {
 FragmentProfileBinding binding;
 
 AuthViewModel authViewModel;
-String name,jobtitle,password;
+String name,jobtitle,password,token;
+
 CustomMaterialDialogues materialDialogues;
     public ProfileFragment() {
         // Required empty public constructor
@@ -69,13 +73,14 @@ CustomMaterialDialogues materialDialogues;
                 name=data.getName();
                 jobtitle=data.getJob_title();
                 password=data.getPassword();
-                Log.e("Api", "onSuccess: "+password );
+
             }
 
             @Override
             public void onError(String message) {
                 materialDialogues.ErrorDialogue(message);
             }
+
         });
         binding.optionbtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -95,35 +100,71 @@ CustomMaterialDialogues materialDialogues;
                         .commit();
             }
         });
-        binding.editProfileBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                binding.progressloader.setVisibility(View.VISIBLE);
-                materialDialogues.confirmationDialogue("Are you sure you want to logout",yes->{
-                    authViewModel.logout(new ResponseCallback<LogoutResponse>() {
-                        @Override
-                        public void onSuccess(LogoutResponse data, String message) {
-                            binding.progressloader.setVisibility(View.GONE);
-                            ApiSesson.clearSession(getContext());
-                            Toast.makeText(getContext(), "Logout", Toast.LENGTH_SHORT).show();
-                            Intent intent=new Intent(requireActivity(), LoginActivity.class);
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                            startActivity(intent);
-                        }
 
-                        @Override
-                        public void onError(String message) {
+        binding.editProfileBtn.setOnClickListener(v -> {
 
-                            materialDialogues.ErrorDialogue(message);
-                        }
-                    });
-                },no->{
+            materialDialogues.confirmationDialogue(
+                    "Are you sure you want to logout",
 
-                });
+                    yes -> {
 
-            }
+                        binding.progressloader.setVisibility(View.VISIBLE);
+
+                        FirebaseMessaging.getInstance().getToken()
+                                .addOnCompleteListener(task -> {
+
+                                    if (!task.isSuccessful()) {
+                                        binding.progressloader.setVisibility(View.GONE);
+                                        materialDialogues.ErrorDialogue(
+                                                "Unable to get FCM token"
+                                        );
+                                        return;
+                                    }
+
+                                    token = task.getResult();
+
+                                    authViewModel.logout(token, new ResponseCallback<LogoutResponse>() {
+
+                                        @Override
+                                        public void onSuccess(LogoutResponse data, String message) {
+                                            Log.d(TAG, "OnLogout Token: "+token);
+FirebaseMessaging.getInstance().deleteToken();
+                                            binding.progressloader.setVisibility(View.GONE);
+
+                                            ApiSesson.clearSession(requireContext());
+
+                                            Toast.makeText(requireContext(),
+                                                    "Logout", Toast.LENGTH_SHORT).show();
+
+                                            Intent intent = new Intent(
+                                                    requireActivity(),
+                                                    LoginActivity.class
+                                            );
+
+                                            intent.setFlags(
+                                                    Intent.FLAG_ACTIVITY_NEW_TASK |
+                                                            Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                            );
+
+                                            startActivity(intent);
+                                        }
+
+                                        @Override
+                                        public void onError(String message) {
+
+                                            binding.progressloader.setVisibility(View.GONE);
+                                            materialDialogues.ErrorDialogue(message);
+                                        }
+                                    });
+                                });
+                    },
+
+                    no -> {
+                        // Logout cancel
+                    }
+            );
         });
+
         binding.langnuagecard.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

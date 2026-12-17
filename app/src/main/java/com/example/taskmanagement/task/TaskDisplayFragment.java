@@ -42,7 +42,7 @@ import com.example.taskmanagement.StatusViewModel;
 import com.example.taskmanagement.TaskRepository;
 import com.example.taskmanagement.TaskViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskDisplayBinding;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;
@@ -60,7 +60,22 @@ import java.util.List;
 
 
 public class TaskDisplayFragment extends Fragment {
-FragmentTaskDisplayBinding binding;
+
+
+
+    public static TaskDisplayFragment getInstance(String id){
+        TaskDisplayFragment fragment = new TaskDisplayFragment();
+
+        Bundle bundle = new Bundle();
+        bundle.putString("Id", id);
+
+        fragment.setArguments(bundle);
+
+
+        return fragment;
+    }
+
+    FragmentTaskDisplayBinding binding;
     TaskViewModel taskViewModel;
     CommentsAdapter commentsAdapter;
     List<Comment> commentList = new ArrayList<>();
@@ -86,13 +101,13 @@ FragmentTaskDisplayBinding binding;
     StatusApiRepository statusApiRepository;
     PriorityRepository priorityRepository;
     CategoryApiRepository categoryApiRepository;
-    List<CheckList>checkLists=new ArrayList<>();
-CheckListAdapter checkListAdapter;
-List<Attachement>attachementList=new ArrayList<>();
-List<User> userList=new ArrayList<>();
-List<Integer>integerList=new ArrayList<>();
-List<StatusTransition>transitions=new ArrayList<>();
-CustomMaterialDialogues materialDialogues;
+    List<CheckList> checkLists = new ArrayList<>();
+    CheckListAdapter checkListAdapter;
+    List<Attachement> attachementList = new ArrayList<>();
+    List<User> userList = new ArrayList<>();
+    List<Integer> integerList = new ArrayList<>();
+    List<StatusTransition> transitions = new ArrayList<>();
+    CustomMaterialDialogues materialDialogues;
     File selectedFile;
     ActivityResultLauncher<Intent> cameraLauncher =
             registerForActivityResult(
@@ -158,6 +173,7 @@ CustomMaterialDialogues materialDialogues;
                         }
                     }
             );
+
     public TaskDisplayFragment() {
         // Required empty public constructor
     }
@@ -167,19 +183,19 @@ CustomMaterialDialogues materialDialogues;
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 
-        binding=FragmentTaskDisplayBinding.inflate(inflater,container,false);
+        binding = FragmentTaskDisplayBinding.inflate(inflater, container, false);
         statusViewModel = new StatusViewModel(new StatusRepository());
         categoryViewModel = new CategoryViewModel(new CategoryRepository());
         binding.checkListReycler.setHasFixedSize(true);
         binding.checkListReycler.setLayoutManager(new LinearLayoutManager(getContext()));
-        checkListAdapter=new CheckListAdapter(getContext(),checkLists);
+        checkListAdapter = new CheckListAdapter(getContext(), checkLists);
         binding.checkListReycler.setAdapter(checkListAdapter);
-authViewModel=new AuthViewModel(new AuthRepository());
+        authViewModel = new AuthViewModel(new AuthRepository());
         apiTaskViewModel = new ApiTaskViewModel(new ApiTaskRepository());
         statusApiRepository = new StatusApiRepository();
         priorityRepository = new PriorityRepository();
         categoryApiRepository = new CategoryApiRepository();
-materialDialogues=new CustomMaterialDialogues(getContext());
+        materialDialogues = new CustomMaterialDialogues(getContext());
         periorityViewModel = new PeriorityViewModel(new PeriorityRepository());
         ImageView filterBtn = requireActivity().findViewById(R.id.filterBtn);
         filterBtn.setVisibility(View.GONE);
@@ -206,88 +222,88 @@ materialDialogues=new CustomMaterialDialogues(getContext());
             public void onSuccess(List<Comment> data, String message) {
                 commentList.addAll(data);
                 commentsAdapter.notifyDataSetChanged();
-                Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "" + message, Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
+                materialDialogues.ErrorDialogue(message);
             }
         });
 
-apiTaskViewModel.getCheckList(id, new ResponseCallback<List<CheckList>>() {
-    @Override
-    public void onSuccess(List<CheckList> data, String message) {
-        checkLists.clear();
-        checkLists.addAll(data);
-        binding.checklist.setText("Deliverable Checklists("+data.size()+")");
-        checkListAdapter.notifyDataSetChanged();
-    }
-
-    @Override
-    public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-    }
-});
-
-apiTaskViewModel.getAttachment(id, new ResponseCallback<List<Attachement>>() {
-    @Override
-    public void onSuccess(List<Attachement> data, String message) {
-attachementList.clear();
-attachementList.addAll(data);
-binding.customImage.setAttachments(attachementList);
-
-    }
-
-    @Override
-    public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-    }
-});
-checkListAdapter.setOnCheckBoxCLick(new CheckListAdapter.OnCheckBoxCLick() {
-    @Override
-    public void onClick(int Id, int position) {
-        apiTaskViewModel.toggleCheclist(id, Id, new ResponseCallback<CheckList>() {
+        apiTaskViewModel.getCheckList(id, new ResponseCallback<List<CheckList>>() {
             @Override
-            public void onSuccess(CheckList data, String message) {
-                CheckList updatedItem = data;
+            public void onSuccess(List<CheckList> data, String message) {
+                checkLists.clear();
+                checkLists.addAll(data);
+                binding.checklist.setText("Deliverable Checklists(" + data.size() + ")");
+                checkListAdapter.notifyDataSetChanged();
+            }
 
-                checkLists.set(position, updatedItem);
+            @Override
+            public void onError(String message) {
+                materialDialogues.ErrorDialogue(message);
+            }
+        });
 
-                checkListAdapter.notifyItemChanged(position);
-
+        apiTaskViewModel.getAttachment(id, new ResponseCallback<List<Attachement>>() {
+            @Override
+            public void onSuccess(List<Attachement> data, String message) {
+                attachementList.clear();
+                attachementList.addAll(data);
+                binding.customImage.setAttachments(attachementList);
 
             }
 
             @Override
             public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
+                materialDialogues.ErrorDialogue(message);
             }
         });
-    }
-});
+        checkListAdapter.setOnCheckBoxCLick(new CheckListAdapter.OnCheckBoxCLick() {
+            @Override
+            public void onClick(int Id, int position) {
+                apiTaskViewModel.toggleCheclist(id, Id, new ResponseCallback<CheckList>() {
+                    @Override
+                    public void onSuccess(CheckList data, String message) {
+                        CheckList updatedItem = data;
 
-binding.additem.setOnClickListener(new View.OnClickListener() {
-    @Override
-    public void onClick(View v) {
-        String item= binding.checklistitem.getText().toString();
-       RequestCheckList req=new RequestCheckList();
-       req.setTitle(item);
-       apiTaskViewModel.creatCheckList(id, req, new ResponseCallback<CheckList>() {
-           @Override
-           public void onSuccess(CheckList data, String message) {
-               binding.checklistitem.setText("");
-               checkLists.add(data);
-               checkListAdapter.notifyDataSetChanged();
-           }
+                        checkLists.set(position, updatedItem);
 
-           @Override
-           public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-           }
-       });
-    }
-});
+                        checkListAdapter.notifyItemChanged(position);
+
+
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        materialDialogues.ErrorDialogue(message);
+                    }
+                });
+            }
+        });
+
+        binding.additem.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String item = binding.checklistitem.getText().toString();
+                RequestCheckList req = new RequestCheckList();
+                req.setTitle(item);
+                apiTaskViewModel.creatCheckList(id, req, new ResponseCallback<CheckList>() {
+                    @Override
+                    public void onSuccess(CheckList data, String message) {
+                        binding.checklistitem.setText("");
+                        checkLists.add(data);
+                        checkListAdapter.notifyDataSetChanged();
+                    }
+
+                    @Override
+                    public void onError(String message) {
+                        materialDialogues.ErrorDialogue(message);
+                    }
+                });
+            }
+        });
 
         binding.materialbtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -322,152 +338,149 @@ materialDialogues.ErrorDialogue(message);
 
 //            }
         //      });
-     //   statusApiRepository.getStatusList(new ResponseCallback<List<String>>() {
-       //     @Override
-         //   public void onSuccess(List<String> data, String message) {
-           //     statusAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, data);
-             //   statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-              //  spinner.setAdapter(statusAdapter);
-          //  }
+        //   statusApiRepository.getStatusList(new ResponseCallback<List<String>>() {
+        //     @Override
+        //   public void onSuccess(List<String> data, String message) {
+        //     statusAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, data);
+        //   statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        //  spinner.setAdapter(statusAdapter);
+        //  }
 
-          //  @Override
-          //  public void onError(String message) {
+        //  @Override
+        //  public void onError(String message) {
 
-           // }
-      //  });
-      //  categoryName.add("Category");
-      //  categoryAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, categoryName);
-      //  categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-      //  binding.categoryspinner.setAdapter(categoryAdapter);
-      //  categoryViewModel.getList(new ResponseCallback<List<Category>>() {
+        // }
+        //  });
+        //  categoryName.add("Category");
+        //  categoryAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, categoryName);
+        //  categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        //  binding.categoryspinner.setAdapter(categoryAdapter);
+        //  categoryViewModel.getList(new ResponseCallback<List<Category>>() {
         //    @Override
-          //  public void onSuccess(List<Category> data, String message) {
-            //    categories.clear();
-              //  categories.addAll(data);
-            //    for (Category category : data) {
-              //      categoryName.add(category.getName());
+        //  public void onSuccess(List<Category> data, String message) {
+        //    categories.clear();
+        //  categories.addAll(data);
+        //    for (Category category : data) {
+        //      categoryName.add(category.getName());
 
-              //  }
-              //  categoryAdapter.notifyDataSetChanged();
-                //setSelectedCategory();
-          //  }
+        //  }
+        //  categoryAdapter.notifyDataSetChanged();
+        //setSelectedCategory();
+        //  }
 
-          //  @Override
-          //  public void onError(String message) {
+        //  @Override
+        //  public void onError(String message) {
 
-          //  }
-       // });
-   //     periorityName.add("Periority");
-     //   periorityAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, periorityName);
-     //   periorityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-       // binding.periorityspinner.setAdapter(periorityAdapter);
-      //  periorityViewModel.getList(new ResponseCallback<List<Periority>>() {
+        //  }
+        // });
+        //     periorityName.add("Periority");
+        //   periorityAdapter = new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item, periorityName);
+        //   periorityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        // binding.periorityspinner.setAdapter(periorityAdapter);
+        //  periorityViewModel.getList(new ResponseCallback<List<Periority>>() {
         //    @Override
-          //  public void onSuccess(List<Periority> data, String message) {
-            //    periorities.clear();
-              //  periorities.addAll(data);
-             //   for (Periority periority : data) {
-               //     periorityName.add(periority.getName());
-              //  }
-            //    periorityAdapter.notifyDataSetChanged();
-              //  setSelectedPeriority();
-          //  }
+        //  public void onSuccess(List<Periority> data, String message) {
+        //    periorities.clear();
+        //  periorities.addAll(data);
+        //   for (Periority periority : data) {
+        //     periorityName.add(periority.getName());
+        //  }
+        //    periorityAdapter.notifyDataSetChanged();
+        //  setSelectedPeriority();
+        //  }
 
-          //  @Override
-          //  public void onError(String message) {
+        //  @Override
+        //  public void onError(String message) {
 
-           // }
-      //  });
-
-
+        // }
+        //  });
 
 
-
-            apiTaskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
-                @Override
-                public void onSuccess(Task data, String message) {
-                    Log.e("API ", "onSuccess: "+data.getTitle() );
-                    Log.e("API ", "onSuccess: "+data.getDescription() );
-                    binding.title.setText(data.getTitle() + "");
-                    binding.discript.setText(data.getDescription() + "");
-                    binding.taskreference.setText(data.getReference_code());
-                    binding.status.setText(data.getStatus().getLabel());
-                    binding.priority.setText(data.getPriority().getLabel());
-                    binding.category.setText(data.getCategory());
-                    Log.e("API Task", "transitionData: "+data.getAllowed_transitions() );
-                    showTransition(data.getAllowed_transitions());
-                    Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
-
-
-userList=data.getAssignees();
-
-binding.customUser.hideLoader();
-binding.customUser.setUsers(userList);
-binding.customUser.setShowCheckbox(false);
+        apiTaskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
+            @Override
+            public void onSuccess(Task data, String message) {
+                Log.e("API ", "onSuccess: " + data.getTitle());
+                Log.e("API ", "onSuccess: " + data.getDescription());
+                binding.title.setText(data.getTitle() + "");
+                binding.discript.setText(data.getDescription() + "");
+                binding.taskreference.setText(data.getReference_code());
+                binding.status.setText(data.getStatus().getLabel());
+                binding.priority.setText(data.getPriority().getLabel());
+                binding.category.setText(data.getCategory());
+                Log.e("API Task", "transitionData: " + data.getAllowed_transitions());
+                showTransition(data.getAllowed_transitions());
+                Toast.makeText(getContext(), "" + message, Toast.LENGTH_SHORT).show();
 
 
-                }
+                userList = data.getAssignees();
 
-                @Override
-                public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-                }
-            });
+                binding.customUser.hideLoader();
+                binding.customUser.setUsers(userList);
+                binding.customUser.setShowCheckbox(false);
 
-            //   taskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
 
-            //     @Override
-            //   public void onSuccess(Task data, String message) {
-            //      title.setText(data.getTitle());
-            //    discript.setText(data.getDiscription());
+            }
 
-            //    Timestamp time=data.getTimes_tamp();
-            //  Date date1=time.toDate();
-            //    SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-            //    date.setText("Date : "+sdf.format(date1));
-            //  statusId=data.getStatusId();
-            //   categoryID=data.getCategoryId();
-            //         periorityId= data.getPeriorityId();
-            //       setSelectedStatus();
-            //     setSelectedCategory();
-            //   setSelectedPeriority();
+            @Override
+            public void onError(String message) {
+                materialDialogues.ErrorDialogue(message);
+            }
+        });
 
-            //      if (data.getSelectedImges() != null) {
-            //        customImage.hideLoader();
-            //      customImage.uriList.clear();
-            //    customImage.uriList.addAll(data.getSelectedImges());
-            //  customImage.imageAdpter.notifyDataSetChanged();
-            //   }
+        //   taskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
 
-            // if (data.getSelecteduser() != null) {
-            //   customUser.hideLoader();
-            // customUser.showUsersByIds(data.getSelecteduser());
-            //  }
+        //     @Override
+        //   public void onSuccess(Task data, String message) {
+        //      title.setText(data.getTitle());
+        //    discript.setText(data.getDiscription());
 
-            //   }
+        //    Timestamp time=data.getTimes_tamp();
+        //  Date date1=time.toDate();
+        //    SimpleDateFormat sdf=new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+        //    date.setText("Date : "+sdf.format(date1));
+        //  statusId=data.getStatusId();
+        //   categoryID=data.getCategoryId();
+        //         periorityId= data.getPeriorityId();
+        //       setSelectedStatus();
+        //     setSelectedCategory();
+        //   setSelectedPeriority();
 
-            // @Override
-            //     public void onError(String message) {
+        //      if (data.getSelectedImges() != null) {
+        //        customImage.hideLoader();
+        //      customImage.uriList.clear();
+        //    customImage.uriList.addAll(data.getSelectedImges());
+        //  customImage.imageAdpter.notifyDataSetChanged();
+        //   }
 
-            //   }
-            //  });
+        // if (data.getSelecteduser() != null) {
+        //   customUser.hideLoader();
+        // customUser.showUsersByIds(data.getSelecteduser());
+        //  }
+
+        //   }
+
+        // @Override
+        //     public void onError(String message) {
+
+        //   }
+        //  });
 
 
 //            commentsViewModel.getList(id, new ResponseCallback<List<Comment>>() {
 
-            //              @Override
-            //            public void onSuccess(List<Comment> data, String message) {
+        //              @Override
+        //            public void onSuccess(List<Comment> data, String message) {
 
-            //              commentList.clear();
-            //            commentList.addAll(data);
-            //          commentsAdapter.notifyDataSetChanged();
-            //    }
+        //              commentList.clear();
+        //            commentList.addAll(data);
+        //          commentsAdapter.notifyDataSetChanged();
+        //    }
 
-            //  @Override
-            //public void onError(String message) {
+        //  @Override
+        //public void onError(String message) {
 
-            //  }
-            //  });
+        //  }
+        //  });
 
          /*   taskViewModel.getTaskActivity(id, new ResponseCallback<List<TaskActivity>>() {
 
@@ -559,7 +572,6 @@ materialDialogues.ErrorDialogue(message);
           */
 
 
-
         binding.customImage.setOnImageClick(new CustomImagView.OnImageClick() {
 
             @Override
@@ -575,35 +587,35 @@ materialDialogues.ErrorDialogue(message);
         });
 
 
-       commentsAdapter.setOnBtnClick(new CommentsAdapter.OnBtnClick() {
-           @Override
-           public void Onclick(int Id, int positon) {
-               commentsViewModel.DeleteComment(id, Id, new ResponseCallback<Comment>() {
-                   @Override
-                   public void onSuccess(Comment data, String message) {
-                       commentList.remove(positon);
-                       commentsAdapter.notifyItemRemoved(positon);
-                   }
+        commentsAdapter.setOnBtnClick(new CommentsAdapter.OnBtnClick() {
+            @Override
+            public void Onclick(int Id, int positon) {
+                commentsViewModel.DeleteComment(id, Id, new ResponseCallback<Comment>() {
+                    @Override
+                    public void onSuccess(Comment data, String message) {
+                        commentList.remove(positon);
+                        commentsAdapter.notifyItemRemoved(positon);
+                    }
 
-                   @Override
-                   public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-                   }
-               });
-           }
-       });
-binding.customImage.setOnGallerClick(new CustomImagView.OnGallerClick() {
-    @Override
-    public void onClick() {
-        opengallary();
-    }
-});
-binding.customImage.setOnCameraClick(new CustomImagView.OnCameraClick() {
-    @Override
-    public void onClick() {
-        opencamera();
-    }
-});
+                    @Override
+                    public void onError(String message) {
+                        materialDialogues.ErrorDialogue(message);
+                    }
+                });
+            }
+        });
+        binding.customImage.setOnGallerClick(new CustomImagView.OnGallerClick() {
+            @Override
+            public void onClick() {
+                opengallary();
+            }
+        });
+        binding.customImage.setOnCameraClick(new CustomImagView.OnCameraClick() {
+            @Override
+            public void onClick() {
+                opencamera();
+            }
+        });
         binding.customImage.setOnDeletBtn(new ImageAdpter.OnDeletBtn() {
             @Override
             public void OnClick(int Id, int position) {
@@ -617,7 +629,7 @@ binding.customImage.setOnCameraClick(new CustomImagView.OnCameraClick() {
 
                     @Override
                     public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
+                        materialDialogues.ErrorDialogue(message);
                     }
                 });
             }
@@ -639,36 +651,36 @@ materialDialogues.ErrorDialogue(message);
                                 (dialog, which) -> {
 
                                     String comment = commentedit.getEditText().getText().toString();
-                                    RequestComment requestComment=new RequestComment();
+                                    RequestComment requestComment = new RequestComment();
                                     requestComment.setComment(comment);
                                     commentsViewModel.creatApiComment(requestComment, id, new ResponseCallback<Comment>() {
-    @Override
-    public void onSuccess(Comment data, String message) {
-        commentList.add(data);
-        categoryAdapter.notifyDataSetChanged();
-    }
+                                        @Override
+                                        public void onSuccess(Comment data, String message) {
+                                            commentList.add(data);
+                                            categoryAdapter.notifyDataSetChanged();
+                                        }
 
-    @Override
-    public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
-    }
-});
+                                        @Override
+                                        public void onError(String message) {
+                                            materialDialogues.ErrorDialogue(message);
+                                        }
+                                    });
 
-                                //    commentsViewModel.saveComment(id, comment, new ResponseCallback<Comment>() {
+                                    //    commentsViewModel.saveComment(id, comment, new ResponseCallback<Comment>() {
 
-                                  //              @Override
+                                    //              @Override
                                     //            public void onSuccess(Comment data, String message) {
 
-                                      //          }
+                                    //          }
 
-                                        //        @Override
-                                          //      public void onError(String message) {
+                                    //        @Override
+                                    //      public void onError(String message) {
 
-                                              //  }
-                                          //  }
-                                   // );
+                                    //  }
+                                    //  }
+                                    // );
                                 }
-                       )
+                        )
 
                         .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
 
@@ -711,16 +723,17 @@ materialDialogues.ErrorDialogue(message);
         }
     }
 
-    public void opencamera(){
-        Intent intent=new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-    cameraLauncher.launch(intent);
-}
-public void opengallary(){
-        Intent intent=new Intent(Intent.ACTION_PICK);
+    public void opencamera() {
+        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        cameraLauncher.launch(intent);
+    }
+
+    public void opengallary() {
+        Intent intent = new Intent(Intent.ACTION_PICK);
         intent.setType("image/*");
         galleryLauncher.launch(intent);
 
-}
+    }
    /* public void setSelectedStatus() {
         if (statusId != null) {
             for (int i = 0; i < statusList.size(); i++) {
@@ -808,6 +821,7 @@ public void opengallary(){
                 }
         );
     }
+
     private File uriToFile(Uri uri) throws IOException {
 
         File file = new File(
@@ -837,52 +851,52 @@ public void opengallary(){
         return file;
     }
 
-  /*  public void setSelectedPeriority() {
-        if (periorityId != null) {
-            for (int i = 0; i < periorities.size(); i++) {
-                Periority periority = periorities.get(i);
-                if (periorityId.equals(periority.getId())) {
-                    binding.periorityspinner.setSelection(i + 1);
-                    break;
-                }
+    /*  public void setSelectedPeriority() {
+          if (periorityId != null) {
+              for (int i = 0; i < periorities.size(); i++) {
+                  Periority periority = periorities.get(i);
+                  if (periorityId.equals(periority.getId())) {
+                      binding.periorityspinner.setSelection(i + 1);
+                      break;
+                  }
+              }
+          }
+
+
+      }
+
+     */
+    public void updateStatus(StatusTransition statusTransition) {
+        if (statusTransition.isRequires_reason()) {
+            alertDialogue(statusTransition);
+            return;
+        }
+        sendTransition(statusTransition, null);
+        TransitionRequest request = new TransitionRequest(statusTransition.getValue());
+        apiTaskViewModel.updateStatus(id, request, new ResponseCallback<Task>() {
+            @Override
+            public void onSuccess(Task data, String message) {
+                Toast.makeText(getContext(), "Status Updated", Toast.LENGTH_SHORT).show();
+                apiTaskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
+                    @Override
+                    public void onSuccess(Task data, String message) {
+                        binding.status.setText(data.getStatus().getLabel());
+                        showTransition(data.getAllowed_transitions());
+                    }
+
+                    @Override
+                    public void onError(String message) {
+
+                    }
+                });
             }
-        }
 
+            @Override
+            public void onError(String message) {
 
+            }
+        });
     }
-
-   */
-public void updateStatus(StatusTransition statusTransition){
-    if (statusTransition.isRequires_reason()){
-        alertDialogue(statusTransition);
-        return;
-    }
-    sendTransition(statusTransition,null);
-    TransitionRequest request=new TransitionRequest(statusTransition.getValue());
-    apiTaskViewModel.updateStatus(id, request, new ResponseCallback<Task>() {
-        @Override
-        public void onSuccess(Task data, String message) {
-            Toast.makeText(getContext(), "Status Updated", Toast.LENGTH_SHORT).show();
-            apiTaskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
-                @Override
-                public void onSuccess(Task data, String message) {
-                    binding.status.setText(data.getStatus().getLabel());
-                    showTransition(data.getAllowed_transitions());
-                }
-
-                @Override
-                public void onError(String message) {
-
-                }
-            });
-        }
-
-        @Override
-        public void onError(String message) {
-
-        }
-    });
-}
 
     private void alertDialogue(StatusTransition statusTransition) {
 
@@ -927,6 +941,7 @@ public void updateStatus(StatusTransition statusTransition){
 
         dialog.show();
     }
+
     private void sendTransition(StatusTransition transition, String reasonText) {
 
 
@@ -979,7 +994,7 @@ public void updateStatus(StatusTransition statusTransition){
 
                     @Override
                     public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
+                        materialDialogues.ErrorDialogue(message);
                     }
                 });
             }
@@ -987,7 +1002,7 @@ materialDialogues.ErrorDialogue(message);
             @Override
             public void onError(String message) {
 
-               materialDialogues.ErrorDialogue(message);
+                materialDialogues.ErrorDialogue(message);
             }
         });
     }

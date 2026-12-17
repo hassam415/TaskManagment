@@ -11,7 +11,7 @@ import com.example.taskmanagement.MyBaseFragment;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.task.Team;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTeamBinding;
 
 import java.util.ArrayList;

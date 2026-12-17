@@ -1,18 +1,25 @@
 package com.example.taskmanagement.dashboard;
 
+import static android.content.ContentValues.TAG;
+
 import android.os.Bundle;
 
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.MyApplication;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
+import com.example.taskmanagement.fmc_Debug.FmcRepository;
+import com.example.taskmanagement.fmc_Debug.FmcViewModel;
+import com.example.taskmanagement.fmc_Debug.Fmc_Entity;
 import com.example.taskmanagement.report.Priority_Distribution;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.report.ReviewAdapter;
@@ -56,6 +63,7 @@ CustomMaterialDialogues materialDialogues;
 
         ImageView filterBtn=requireActivity().findViewById(R.id.filterBtn);
         materialDialogues=new CustomMaterialDialogues(getContext());
+        FmcViewModel fmcViewModel=new FmcViewModel(new FmcRepository(MyApplication.getInstance().getDatabase().fmcDAO()));
         filterBtn.setVisibility(View.GONE);
 //fragmentDashboardBinding.dashboardrecyler.setHasFixedSize(true);
 //fragmentDashboardBinding.dashboardrecyler.setLayoutManager(new GridLayoutManager(getContext(),2));
@@ -76,7 +84,16 @@ fragmentDashboardBinding.reviewrecycler.setHasFixedSize(true);
 fragmentDashboardBinding.reviewrecycler.setLayoutManager(new LinearLayoutManager(getContext()));
         reviewAdapter=new ReviewAdapter(getContext(),reviewList);
 fragmentDashboardBinding.reviewrecycler.setAdapter(reviewAdapter);
-
+fmcViewModel.getList(new FmcRepository.CallBack() {
+    @Override
+    public void Onresult(List<Fmc_Entity> list) {
+        Log.d(TAG, "Onresult: "+list.size());
+        for (Fmc_Entity fmcEntity:list){
+            Log.d(TAG, "title "+fmcEntity.getTitle());
+            Log.d(TAG, "body "+fmcEntity.getBody());
+        }
+    }
+});
     //   dashboardViewModel.getTotalTask(new ResponseCallback<Integer>() {
       //     @Override
         //   public void onSuccess(Integer data, String message) {
@@ -133,7 +150,6 @@ fragmentDashboardBinding.reviewrecycler.setAdapter(reviewAdapter);
          //   public void onError(String message) {
            // }
        // });
-
 
 dashboardViewModel.getTaskByApi(new ApiResponseCallback<DashboardData>() {
     @Override

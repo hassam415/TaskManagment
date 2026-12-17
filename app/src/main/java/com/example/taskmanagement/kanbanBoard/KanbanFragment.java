@@ -5,7 +5,7 @@ import android.view.View;
 import com.example.taskmanagement.MyBaseFragment;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.dashboard.DashboardRepository;
 import com.example.taskmanagement.dashboard.DashboardViewModel;
 import com.example.taskmanagement.databinding.FragmentKanbanBinding;

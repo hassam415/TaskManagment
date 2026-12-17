@@ -52,5 +52,10 @@
         android:title="@string/profile"
         android:icon="@drawable/outline_person_24"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/notificatons"
+        android:title="@string/notification"
+        android:icon="@drawable/baseline_notifications_24"
+        app:showAsAction="never" />
 
 </menu>

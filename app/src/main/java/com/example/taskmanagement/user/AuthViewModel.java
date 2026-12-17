@@ -1,5 +1,7 @@
 package com.example.taskmanagement.user;
 
+import com.example.taskmanagement.LoginRequest;
+import com.example.taskmanagement.LoginResponse;
 import com.example.taskmanagement.profile.UpdateProfileRequest;
 import com.example.taskmanagement.callback.ResponseCallback;
 import com.example.taskmanagement.response.LogoutResponse;
@@ -13,8 +15,8 @@ public class AuthViewModel {
         this.authRepository = authRepository;
     }
 
-    public void login(String email, String password,ResponseCallback<User>callback) {
-        authRepository.login(email, password, callback);
+    public void login(String email, String password,String fcmPlatform,ResponseCallback<LoginResponse>callback) {
+        authRepository.login(email, password, fcmPlatform,callback);
     }
 
     public void getUserList(ResponseCallback<List<User>>responseCallback) {
@@ -38,8 +40,8 @@ public class AuthViewModel {
     public void updateCurrentMe(UpdateProfileRequest request, ResponseCallback<User>responseCallback){
         authRepository.UpdateCurrentMe(request,responseCallback);
     }
-    public void logout(ResponseCallback<LogoutResponse>responseCallback){
-        authRepository.Logout(responseCallback);
+    public void logout(String token ,ResponseCallback<LogoutResponse>responseCallback){
+        authRepository.Logout(token,responseCallback);
     }
     public void updatePassword(PasswordReq passwordReq,ResponseCallback<User>responseCallback){
         authRepository.updatePassword(passwordReq,responseCallback);

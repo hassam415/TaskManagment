@@ -1,4 +1,4 @@
-package com.example.taskmanagement.customClasses;
+package com.example.taskmanagement.customclasses;
 
 import androidx.recyclerview.widget.RecyclerView;
 

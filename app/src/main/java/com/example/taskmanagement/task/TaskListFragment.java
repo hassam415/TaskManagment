@@ -30,7 +30,7 @@ import com.example.taskmanagement.TaskRepository;
 import com.example.taskmanagement.TaskViewModel;
 import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskListBinding;
 import com.example.taskmanagement.response.PaginateResponse;
 import com.google.android.material.datepicker.MaterialDatePicker;

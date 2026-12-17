@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,9 +15,8 @@ import com.example.taskmanagement.LoginActivity;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.api.ApiSesson;
 import com.example.taskmanagement.callback.ApiResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentUpdatePasswordBinding;
-import com.example.taskmanagement.databinding.FragmentUpdateProfileBinding;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;
 import com.example.taskmanagement.user.PasswordReq;

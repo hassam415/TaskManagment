@@ -1,5 +1,7 @@
 package com.example.taskmanagement.api;
 
+import com.example.taskmanagement.LoginResponse;
+import com.example.taskmanagement.LogoutRequest;
 import com.example.taskmanagement.task.Attachement;
 import com.example.taskmanagement.calendar.Calendar;
 import com.example.taskmanagement.calendar.CalenderTask;
@@ -50,7 +52,7 @@ import retrofit2.http.Query;
 
 public interface ApiService {
     @POST("auth/login")
-    Call<APIResponse<User>> login(@Body LoginRequest request);
+    Call<APIResponse<LoginResponse>> login(@Body LoginRequest request);
 
     @POST("tasks")
     Call<APIResponse<Task>> createTask(@Body JsonObject request);
@@ -146,7 +148,8 @@ public interface ApiService {
     Call<APIResponse<User>> UpdateAuth(@Body UpdateProfileRequest request);
 
     @POST("auth/logout")
-    Call<LogoutResponse> logout();
+    Call<LogoutResponse> logout(@Body LogoutRequest response);
+
 
     @GET("tasks/{task}/comments")
     Call<PaginateResponse<Comment>> getApiComment(@Path("task") String taskid);

@@ -11,7 +11,9 @@ public class User {
 String job_title,role;
 List<Integer>team_ids;
 
-List<Role>roles;
+
+
+    List<Role>roles;
 @SerializedName("teams")
 List<Team>teams;
 

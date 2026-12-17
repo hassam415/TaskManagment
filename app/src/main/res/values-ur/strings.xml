@@ -180,4 +180,5 @@
     <string name="Confirm_Password">پاس ورڈ کی تصدیق کریں*</string>
     <string name="userDetail">صارف کی تفصیلات</string>
     <string name="taskDetail">ٹاسک کی تفصیلات</string>
+    <string name="notification">اطلاعات</string>
 </resources>

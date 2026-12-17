@@ -24,7 +24,7 @@ import com.example.taskmanagement.task.Team;
 import com.example.taskmanagement.team.TeamRepository;
 import com.example.taskmanagement.team.TeamViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentReportBinding;
 import com.example.taskmanagement.department.ContributorAdapter;
 import com.example.taskmanagement.project.ProjectRepository;

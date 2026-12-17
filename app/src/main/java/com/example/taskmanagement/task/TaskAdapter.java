@@ -104,42 +104,42 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskViewHolder> {
                 menu.getMenuInflater().inflate(R.menu.task_update, menu.getMenu());
 
 
-                    menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-                        @Override
-                        public boolean onMenuItemClick(MenuItem item) {
-                            if (item.getItemId() == R.id.update) {
-                                TaskFragment taskFragment = new TaskFragment();
-                                Bundle bundle = new Bundle();
-                                bundle.putInt("projectId", task.getProject_id());
-                                bundle.putString("title", task.getTitle());
-                                bundle.putString("discription", task.getDescription());
-                                bundle.putString("category", task.getCategory());
-                                bundle.putString("priority", task.getPriority().getValue());
-                                bundle.putString("taskId", task.getId());
-                                bundle.putString("hourss", task.getEstimated_hours());
-                                bundle.putInt("reviewrID", task.getReviewer().getId());
-                                if (task.getTeam() != null) {
-                                    bundle.putString("team", task.getTeam().name);
-                                }
+                menu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+                    @Override
+                    public boolean onMenuItemClick(MenuItem item) {
+                        if (item.getItemId() == R.id.update) {
+                            TaskFragment taskFragment = new TaskFragment();
+                            Bundle bundle = new Bundle();
+                            bundle.putInt("projectId", task.getProject_id());
+                            bundle.putString("title", task.getTitle());
+                            bundle.putString("discription", task.getDescription());
+                            bundle.putString("category", task.getCategory());
+                            bundle.putString("priority", task.getPriority().getValue());
+                            bundle.putString("taskId", task.getId());
+                            bundle.putString("hourss", task.getEstimated_hours());
+                            bundle.putInt("reviewrID", task.getReviewer().getId());
+                            if (task.getTeam() != null) {
+                                bundle.putString("team", task.getTeam().name);
+                            }
 
-                                ArrayList<Integer> integers = new ArrayList<>();
-                                for (User user : task.getAssignees()) {
-                                    integers.add(user.getId());
-                                }
-                                bundle.putIntegerArrayList("assignessId", integers);
-                                bundle.putString("startDate", task.getStart_date());
-                                bundle.putString("dueDate", task.getDue_date());
-                                taskFragment.setArguments(bundle);
-                                fragmentManager.beginTransaction().hide(currentFragment).add(R.id.fragmentContainer, taskFragment).addToBackStack(null).commit();
+                            ArrayList<Integer> integers = new ArrayList<>();
+                            for (User user : task.getAssignees()) {
+                                integers.add(user.getId());
                             }
-                            if (item.getItemId() == R.id.delete) {
-                                int currentpostion = holder.getPosition();
-                                onDeletBtnClick.onClick(task.getId(), currentpostion);
-                            }
-                            return true;
+                            bundle.putIntegerArrayList("assignessId", integers);
+                            bundle.putString("startDate", task.getStart_date());
+                            bundle.putString("dueDate", task.getDue_date());
+                            taskFragment.setArguments(bundle);
+                            fragmentManager.beginTransaction().hide(currentFragment).add(R.id.fragmentContainer, taskFragment).addToBackStack(null).commit();
                         }
+                        if (item.getItemId() == R.id.delete) {
+                            int currentpostion = holder.getPosition();
+                            onDeletBtnClick.onClick(task.getId(), currentpostion);
+                        }
+                        return true;
+                    }
 
-                    });
+                });
 
                 menu.show();
             }
@@ -193,15 +193,9 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskViewHolder> {
 //                onTaskClick.onClick(position);
                 Task task = taskList.get(position);
 
-                Bundle taskBundle = new Bundle();
-                taskBundle.putString("Id", task.getId());
-
-                TaskDisplayFragment fragment = new TaskDisplayFragment();
-                fragment.setArguments(taskBundle);
-
 
                 fragmentManager.beginTransaction().hide(currentFragment)
-                        .add(R.id.fragmentContainer, fragment)
+                        .add(R.id.fragmentContainer, TaskDisplayFragment.getInstance(task.getId()))
                         .addToBackStack(null)
                         .commit();
             }

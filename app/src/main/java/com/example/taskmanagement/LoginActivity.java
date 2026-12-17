@@ -3,6 +3,7 @@ package com.example.taskmanagement;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -12,11 +13,12 @@ import androidx.databinding.DataBindingUtil;
 
 import com.example.taskmanagement.api.ApiSesson;
 import com.example.taskmanagement.callback.ApiResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.ActivityLoginBinding;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;
 import com.example.taskmanagement.user.User;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 public class LoginActivity extends AppCompatActivity {
     ActivityLoginBinding binding;
@@ -24,6 +26,7 @@ public class LoginActivity extends AppCompatActivity {
     USerViewModel uSerViewModel;
     AuthViewModel authViewModel;
     CustomMaterialDialogues materialDialogues;
+    String fcmtoken;
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(LanguageHelper.applyLanguage(newBase));
@@ -93,23 +96,51 @@ public class LoginActivity extends AppCompatActivity {
         //      Toast.makeText(LoginActivity.this, message, Toast.LENGTH_SHORT).show();
         //    }
         //  });
-
-        authViewModel.login(email, pass, new ApiResponseCallback<User>() {
-            @Override
-            public void onSuccess(User data, String message) {
-                String token = data.getAccess_token();
-                ApiSesson.setAccess_Token(LoginActivity.this,token);
-                Toast.makeText(LoginActivity.this, ""+message, Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(LoginActivity.this, AdminActivity.class);
-                startActivity(intent);
-            }
-
-            @Override
-            public void onError(String message) {
-materialDialogues.ErrorDialogue(message);
+        FirebaseMessaging.getInstance().getToken().addOnCompleteListener(task -> {
+            if (!task.isSuccessful()){
                 HideLoader();
+                materialDialogues.ErrorDialogue("Unable to get Firebase Token");
+                return;
             }
+             fcmtoken=task.getResult();
+
+            authViewModel.login(email, pass, fcmtoken,
+                    new ApiResponseCallback<LoginResponse>() {
+
+                        @Override
+                        public void onSuccess(LoginResponse data, String message) {
+
+
+                            String token = data.getAccess_token();
+
+
+                            User user = data.getUser();
+
+
+                            int userId = user.getId();
+
+                            ApiSesson.setUserId(LoginActivity.this, userId);
+                            ApiSesson.setAccess_Token(LoginActivity.this, token);
+
+                            Log.d("USER_ID_TEST", "User ID: " + userId);
+
+                            Toast.makeText(LoginActivity.this, message,
+                                    Toast.LENGTH_SHORT).show();
+
+                            Intent intent = new Intent(LoginActivity.this, AdminActivity.class);
+                            startActivity(intent);
+                            finish();
+                        }
+
+                        @Override
+                        public void onError(String message) {
+                            materialDialogues.ErrorDialogue(message);
+                            HideLoader();
+                        }
+                    });
+
         });
+
     }
 
     private void showLoader(){

@@ -24,7 +24,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
     private static final String TAG = "ApiClient";
-    private static final String Base_Url = "http://192.168.1.11:8012/api/v1/";
+    private static final String Base_Url = "http://192.168.1.6:8012/api/v1/";
 
     private static Retrofit retrofit;
     private static ApiService apiService;

@@ -1,5 +1,10 @@
 package com.example.taskmanagement.callback;
 
+import android.content.Intent;
+
+import com.example.taskmanagement.LoginActivity;
+import com.example.taskmanagement.MyApplication;
+import com.example.taskmanagement.api.ApiSesson;
 import com.example.taskmanagement.response.APIResponse;
 
 import org.json.JSONException;
@@ -32,6 +37,21 @@ public abstract class ApiResponseCallback<T> implements Callback<APIResponse<T>>
                 onError(e.getLocalizedMessage());
 
             }
+        }
+        if (response.code()==401){
+            ApiSesson.clearSession(MyApplication.getInstance());
+
+            Intent intent = new Intent(
+                    MyApplication.getInstance(),
+                    LoginActivity.class
+            );
+
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
+                    Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
+            MyApplication.getInstance().startActivity(intent);
+
+            return;
         }
     }
 

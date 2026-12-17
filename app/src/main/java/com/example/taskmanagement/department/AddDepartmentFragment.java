@@ -10,7 +10,7 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import com.example.taskmanagement.AdminActivity;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.team.TeamDepartment;
 import com.example.taskmanagement.team.TeamRepository;

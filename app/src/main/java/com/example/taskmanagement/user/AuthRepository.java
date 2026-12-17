@@ -1,11 +1,14 @@
 package com.example.taskmanagement.user;
 
+import com.example.taskmanagement.LoginResponse;
+import com.example.taskmanagement.LogoutRequest;
 import com.example.taskmanagement.api.ApiClient;
 import com.example.taskmanagement.api.ApiService;
 import com.example.taskmanagement.LoginRequest;
 import com.example.taskmanagement.profile.UpdateProfileRequest;
 import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.response.APIResponse;
 import com.example.taskmanagement.response.LogoutResponse;
 import com.google.gson.JsonObject;
 
@@ -31,19 +34,21 @@ public class AuthRepository {
         void Onerror(String message);
     }
 
-    public void login(String email, String password, ResponseCallback<User> callback) {
+    public void login(String email, String password,String fcmPlatform, ResponseCallback<LoginResponse> callback) {
 
         LoginRequest request = new LoginRequest(email, password);
+        request.setFcm_token(fcmPlatform);
+        request.setPlatform("android");
 
-        apiService.login(request).enqueue(new ApiResponseCallback<User>() {
+        apiService.login(request).enqueue(new ApiResponseCallback<LoginResponse>() {
             @Override
-            public void onSuccess(User data, String message) {
-                callback.onSuccess(data, message);
+            public void onSuccess(LoginResponse data, String message) {
+                callback.onSuccess(data,message);
             }
 
             @Override
             public void onError(String message) {
-callback.onError(message);
+
             }
         });
     }
@@ -146,19 +151,30 @@ responseCallback.onError(message);
         });
     }
 
-    public void Logout(ResponseCallback<LogoutResponse> responseCallback) {
-        apiService.logout().enqueue(new Callback<LogoutResponse>() {
+    public void Logout(String token, ResponseCallback<LogoutResponse> callback) {
+
+        LogoutRequest request = new LogoutRequest(token);
+
+        apiService.logout(request).enqueue(new Callback<LogoutResponse>() {
+
             @Override
-            public void onResponse(Call<LogoutResponse> call, Response<LogoutResponse> response) {
-                responseCallback.onSuccess(response.body(), "Success");
+            public void onResponse(Call<LogoutResponse> call,
+                                   Response<LogoutResponse> response) {
+
+                if (response.isSuccessful()) {
+                    callback.onSuccess(response.body(), "Logout successful");
+                } else {
+                    callback.onError("Logout failed");
+                }
             }
 
             @Override
-            public void onFailure(Call<LogoutResponse> call, Throwable throwable) {
-                responseCallback.onError(throwable.getMessage());
+            public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                callback.onError(t.getMessage());
             }
         });
     }
+
     public void updatePassword(PasswordReq passwordReq,ResponseCallback<User>responseCallback){
         apiService.changePassword(passwordReq).enqueue(new ApiResponseCallback<User>() {
             @Override

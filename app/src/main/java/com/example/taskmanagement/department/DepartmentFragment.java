@@ -13,7 +13,7 @@ import com.example.taskmanagement.team.TeamDepartment;
 import com.example.taskmanagement.team.TeamRepository;
 import com.example.taskmanagement.team.TeamViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentDepartmentBinding;
 
 import java.util.ArrayList;

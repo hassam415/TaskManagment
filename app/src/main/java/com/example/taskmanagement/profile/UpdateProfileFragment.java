@@ -12,7 +12,7 @@ import android.widget.Toast;
 import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentUpdateProfileBinding;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;

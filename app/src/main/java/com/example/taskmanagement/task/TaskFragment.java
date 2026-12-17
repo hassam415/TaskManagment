@@ -35,7 +35,7 @@ import com.example.taskmanagement.USerViewModel;
 import com.example.taskmanagement.UserRepository;
 import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.callback.ResponseCallback;
-import com.example.taskmanagement.customClasses.CustomMaterialDialogues;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskBinding;
 import com.example.taskmanagement.project.Project;
 import com.example.taskmanagement.project.ProjectRepository;
