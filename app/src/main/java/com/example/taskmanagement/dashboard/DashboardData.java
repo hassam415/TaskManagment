@@ -1,6 +1,6 @@
 package com.example.taskmanagement.dashboard;
 
-import com.example.taskmanagement.report.Priority_Distribution;
+import com.example.taskmanagement.report.PriorityDistribution;
 import com.example.taskmanagement.StatusDistribution;
 import com.example.taskmanagement.team.TeamWorkLoad;
 import com.google.gson.annotations.SerializedName;
@@ -13,7 +13,7 @@ public class DashboardData {
 @SerializedName("status_distribution")
 public StatusDistribution statusDistribution;
 @SerializedName("priority_distribution")
-public Priority_Distribution priorityDistribution;
+public PriorityDistribution priorityDistribution;
 @SerializedName("upcoming_deadlines")
 public List<UpcomingDeadLine> upcomingDeadLine;
 @SerializedName("team_workload")
@@ -37,7 +37,7 @@ public List<Review>reviews;
         return statusDistribution;
     }
 
-    public Priority_Distribution getPriorityDistribution() {
+    public PriorityDistribution getPriorityDistribution() {
         return priorityDistribution;
     }
 

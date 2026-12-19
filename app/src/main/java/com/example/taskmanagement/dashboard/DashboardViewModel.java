@@ -2,8 +2,8 @@ package com.example.taskmanagement.dashboard;
 
 import androidx.lifecycle.ViewModel;
 
-import com.example.taskmanagement.kanbanBoard.KanbanColum;
-import com.example.taskmanagement.kanbanBoard.KanbanTask;
+import com.example.taskmanagement.kanbanboard.KanbanColum;
+import com.example.taskmanagement.kanbanboard.KanbanTask;
 import com.example.taskmanagement.callback.ResponseCallback;
 
 import java.util.List;

@@ -11,7 +11,6 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 import android.content.pm.PackageManager;
-import android.os.Build;
 
 import androidx.core.content.ContextCompat;
 
@@ -20,7 +19,7 @@ import android.Manifest;
 import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.R;
 
-public class Notification_helper {
+public class NotificationHelper {
     private static final String CHANNEL_ID = "task_updates";
 
     public static void creatNotificationChannel(Context context) {

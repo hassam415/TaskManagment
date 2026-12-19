@@ -9,12 +9,12 @@ public class NotificationViewModel {
     public NotificationViewModel(NotificationRepository notificationRepository) {
         this.notificationRepository = notificationRepository;
     }
-    public void insertNotification(Notification_Entity notificationEntity){
+    public void insertNotification(NotificationEntity notificationEntity){
         notificationRepository.insertNotification(notificationEntity);
     }
     public void getNotificationsByUserId(
             int userId,
-            Consumer<List<Notification_Entity>> callback) {
+            Consumer<List<NotificationEntity>> callback) {
 
         notificationRepository.getNotificationsByUserId(userId, callback);
     }

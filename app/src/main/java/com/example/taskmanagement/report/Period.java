@@ -1,9 +1,9 @@
 package com.example.taskmanagement.report;
 
-public class period {
+public class Period {
     String start_date,end_date,preset;
 
-    public period(String start_date, String end_date, String preset) {
+    public Period(String start_date, String end_date, String preset) {
         this.start_date = start_date;
         this.end_date = end_date;
         this.preset = preset;

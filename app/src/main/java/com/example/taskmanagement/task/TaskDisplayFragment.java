@@ -77,11 +77,11 @@ public class TaskDisplayFragment extends Fragment {
 
     FragmentTaskDisplayBinding binding;
     TaskViewModel taskViewModel;
-    CommentsAdapter commentsAdapter;
+    CommentAdapter commentsAdapter;
     List<Comment> commentList = new ArrayList<>();
     String id;
     AuthViewModel authViewModel;
-    CommentsViewModel commentsViewModel;
+    CommentViewModel commentsViewModel;
     ArrayAdapter<String> statusAdapter;
     List<Status> statusList = new ArrayList<>();
     StatusViewModel statusViewModel;
@@ -203,13 +203,13 @@ public class TaskDisplayFragment extends Fragment {
         binding.customImage.showLoader();
         binding.customUser.showLoader();
 
-        commentsViewModel = new CommentsViewModel(new CommentsRepository());
+        commentsViewModel = new CommentViewModel(new CommentRepository());
         taskViewModel = new TaskViewModel(new TaskRepository());
 
         binding.commentRecycler.setLayoutManager(new LinearLayoutManager(getContext()));
         binding.commentRecycler.setNestedScrollingEnabled(false);
 
-        commentsAdapter = new CommentsAdapter(getContext(), commentList);
+        commentsAdapter = new CommentAdapter(getContext(), commentList);
         binding.commentRecycler.setAdapter(commentsAdapter);
 
         Bundle bundle = getArguments();
@@ -587,7 +587,7 @@ public class TaskDisplayFragment extends Fragment {
         });
 
 
-        commentsAdapter.setOnBtnClick(new CommentsAdapter.OnBtnClick() {
+        commentsAdapter.setOnBtnClick(new CommentAdapter.OnBtnClick() {
             @Override
             public void Onclick(int Id, int positon) {
                 commentsViewModel.DeleteComment(id, Id, new ResponseCallback<Comment>() {

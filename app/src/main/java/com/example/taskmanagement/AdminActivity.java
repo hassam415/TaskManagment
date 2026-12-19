@@ -22,9 +22,9 @@ import com.example.taskmanagement.calendar.CalendarFragment;
 import com.example.taskmanagement.dashboard.DashboardFragment;
 import com.example.taskmanagement.databinding.ActivityMainBinding;
 import com.example.taskmanagement.department.DepartmentFragment;
-import com.example.taskmanagement.kanbanBoard.KanbanFragment;
+import com.example.taskmanagement.kanbanboard.KanbanFragment;
 import com.example.taskmanagement.notification.NotificationFragment;
-import com.example.taskmanagement.notification.Notification_helper;
+import com.example.taskmanagement.notification.NotificationHelper;
 import com.example.taskmanagement.profile.ProfileFragment;
 import com.example.taskmanagement.project.ProjectFragment;
 import com.example.taskmanagement.report.ReportFragment;
@@ -35,7 +35,6 @@ import com.example.taskmanagement.user.UserListFragment;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.messaging.FirebaseMessaging;
-import com.google.firebase.messaging.FirebaseMessagingService;
 
 public class AdminActivity extends MyBaseActivity implements NavigationView.OnNavigationItemSelectedListener {
 
@@ -134,7 +133,7 @@ getFCMToken();
 
     private void requestNotificationPermission() {
 
-        Notification_helper.creatNotificationChannel(this);
+        NotificationHelper.creatNotificationChannel(this);
 
         Log.d("NOTIFICATION_TEST", "Permission method called");
 

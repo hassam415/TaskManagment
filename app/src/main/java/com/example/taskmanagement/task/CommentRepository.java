@@ -18,11 +18,11 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class CommentsRepository {
+public class CommentRepository {
     FirebaseFirestore fs;
 FirebaseAuth fauth;
 ApiService apiService;
-    public CommentsRepository() {
+    public CommentRepository() {
         fs = FirebaseFirestore.getInstance();
         fauth=FirebaseAuth.getInstance();
         apiService= ApiClient.getRetrofit().create(ApiService.class);

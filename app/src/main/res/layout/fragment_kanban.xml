@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:background="?attr/colorSurface"
-        tools:context=".kanbanBoard.KanbanFragment">
+        tools:context=".kanbanboard.KanbanFragment">
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/tablayout"

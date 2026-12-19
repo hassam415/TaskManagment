@@ -1,13 +1,13 @@
 package com.example.taskmanagement.project;
 
-public class Projectlead {
+public class ProjectLead {
     String name , email;
     int id;
 
-    public Projectlead() {
+    public ProjectLead() {
     }
 
-    public Projectlead(String name, String email, int id) {
+    public ProjectLead(String name, String email, int id) {
         this.name = name;
         this.email = email;
         this.id = id;

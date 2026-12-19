@@ -15,20 +15,20 @@ import java.util.List;
 
 public class NotificationAdapter extends RecyclerView.Adapter<NotificationViewHolder> {
     Context context;
-    List<Notification_Entity> notificationEntityList;
+    List<NotificationEntity> notificationEntityList;
     OnNotificationClick onNotificationClick;
 
     public void setOnNotificationClick(OnNotificationClick onNotificationClick) {
         this.onNotificationClick = onNotificationClick;
     }
 
-    public NotificationAdapter(Context context, List<Notification_Entity> notificationEntityList) {
+    public NotificationAdapter(Context context, List<NotificationEntity> notificationEntityList) {
         this.context = context;
         this.notificationEntityList = notificationEntityList;
     }
 
     public interface OnNotificationClick {
-        void OnClick(Notification_Entity notificationEntity);
+        void OnClick(NotificationEntity notificationEntity);
     }
 
     @NonNull
@@ -41,7 +41,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationViewHo
 
     @Override
     public void onBindViewHolder(@NonNull NotificationViewHolder holder, int position) {
-        Notification_Entity notificationEntity = notificationEntityList.get(position);
+        NotificationEntity notificationEntity = notificationEntityList.get(position);
         holder.binding.time.setText(String.valueOf(notificationEntity.getReceviedAt()));
         holder.binding.title.setText(notificationEntity.getTitle());
         holder.binding.deiscription.setText(notificationEntity.getBody());

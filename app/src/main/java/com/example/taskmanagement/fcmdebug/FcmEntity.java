@@ -1,19 +1,19 @@
-package com.example.taskmanagement.fmc_Debug;
+package com.example.taskmanagement.fcmdebug;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "fmc_entity")
-public class Fmc_Entity {
+public class FcmEntity {
     @PrimaryKey(autoGenerate = true)
     public int id;
 
     String title,body,data,dateTime;
 
-    public Fmc_Entity() {
+    public FcmEntity() {
     }
 
-    public Fmc_Entity(String title, String body, String data, String dateTime) {
+    public FcmEntity(String title, String body, String data, String dateTime) {
         this.title = title;
         this.body = body;
         this.data = data;

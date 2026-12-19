@@ -12,7 +12,7 @@ import com.example.taskmanagement.databinding.CommentsItemBinding;
 
 import java.util.List;
 
-public class CommentsAdapter extends RecyclerView.Adapter<CommentViewHolder> {
+public class CommentAdapter extends RecyclerView.Adapter<CommentViewHolder> {
     Context context;
     List<Comment>commentList;
 OnBtnClick onBtnClick;
@@ -20,7 +20,7 @@ OnBtnClick onBtnClick;
         this.onBtnClick = onBtnClick;
     }
 
-    public CommentsAdapter(Context context, List<Comment> commentList) {
+    public CommentAdapter(Context context, List<Comment> commentList) {
         this.context = context;
         this.commentList = commentList;
     }

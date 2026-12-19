@@ -1,23 +1,23 @@
-package com.example.taskmanagement.fmc_Debug;
+package com.example.taskmanagement.fcmdebug;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class FmcRepository {
-    public FmcDAO fmcDAO;
+public class FcmRepository {
+    public FcmDAO fmcDAO;
 
-    public FmcRepository(FmcDAO fmcDAO) {
+    public FcmRepository(FcmDAO fmcDAO) {
         this.fmcDAO = fmcDAO;
     }
 
     ExecutorService executorService= Executors.newSingleThreadExecutor();
   public   interface CallBack{
-     void    Onresult(List<Fmc_Entity> list);
+     void    Onresult(List<FcmEntity> list);
     }
     public void getFmcList(CallBack callBack){
         executorService.execute(() -> {
-            List<Fmc_Entity>list=fmcDAO.getList();
+            List<FcmEntity>list=fmcDAO.getList();
             callBack.Onresult(list);
         });
     }

@@ -1,20 +1,14 @@
-package com.example.taskmanagement;
+package com.example.taskmanagement.notification;
 
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.example.taskmanagement.MyApplication;
 import com.example.taskmanagement.api.ApiSesson;
-import com.example.taskmanagement.fmc_Debug.Fmc_Entity;
-import com.example.taskmanagement.notification.NotificationDAO;
-import com.example.taskmanagement.notification.NotificationDatabase;
-import com.example.taskmanagement.notification.NotificationRepository;
-import com.example.taskmanagement.notification.NotificationViewModel;
-import com.example.taskmanagement.notification.Notification_Entity;
-import com.example.taskmanagement.notification.Notification_helper;
+import com.example.taskmanagement.fcmdebug.FcmEntity;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-import com.google.gson.JsonObject;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -92,7 +86,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             NotificationDatabase db =
                     MyApplication.getInstance().getDatabase();
 
-            Fmc_Entity entity = new Fmc_Entity(
+            FcmEntity entity = new FcmEntity(
                     title,
                     description,
                     data,
@@ -141,16 +135,16 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             object.put("data", new JSONObject(message.getData()));
 
 
-            Notification_Entity notificationEntity = new Notification_Entity(0, userID, title, description, object.toString(), System.currentTimeMillis());
+            NotificationEntity notificationEntity = new NotificationEntity(0, userID, title, description, object.toString(), System.currentTimeMillis());
             notificationViewModel.insertNotification(notificationEntity);
             Log.d(TAG, "Data Save in Room Database ");
         } catch (JSONException e) {
             Log.e(TAG, "JSON creation error: ", e);
         }
 
-        Notification_helper.creatNotificationChannel(this);
+        NotificationHelper.creatNotificationChannel(this);
         String taskId=message.getData().get("task_id");
-        Notification_helper.showNotification(this,title,description,taskId);
+        NotificationHelper.showNotification(this,title,description,taskId);
     }
 
     @Override

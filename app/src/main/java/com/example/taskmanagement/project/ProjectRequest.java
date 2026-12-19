@@ -9,7 +9,7 @@ public class ProjectRequest {
     double tasks_count,completed_tasks_count,progress_percentage;
  private ProjectTeam team;
 // private ProjectStatus status;
- private Projectlead lead;
+ private ProjectLead lead;
 
     public double getTasks_count() {
         return tasks_count;
@@ -35,11 +35,11 @@ public class ProjectRequest {
         this.progress_percentage = progress_percentage;
     }
 
-    public Projectlead getLead() {
+    public ProjectLead getLead() {
         return lead;
     }
 
-    public void setLead(Projectlead lead) {
+    public void setLead(ProjectLead lead) {
         this.lead = lead;
     }
 
@@ -51,7 +51,7 @@ public class ProjectRequest {
         this.team = team;
     }
 
-    public ProjectRequest(String name, String key, String description, String start_date, String target_end_date, int lead_user_id, int team_id, List<Integer> member_ids, double tasks_count, double completed_tasks_count, double progress_percentage, ProjectTeam team, String status, Projectlead lead) {
+    public ProjectRequest(String name, String key, String description, String start_date, String target_end_date, int lead_user_id, int team_id, List<Integer> member_ids, double tasks_count, double completed_tasks_count, double progress_percentage, ProjectTeam team, String status, ProjectLead lead) {
         this.name = name;
         this.key = key;
         this.description = description;

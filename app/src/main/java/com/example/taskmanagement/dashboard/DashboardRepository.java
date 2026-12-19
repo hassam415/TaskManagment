@@ -4,8 +4,8 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
-import com.example.taskmanagement.kanbanBoard.KanbanColum;
-import com.example.taskmanagement.kanbanBoard.KanbanTask;
+import com.example.taskmanagement.kanbanboard.KanbanColum;
+import com.example.taskmanagement.kanbanboard.KanbanTask;
 import com.example.taskmanagement.ResponseDashBoard;
 import com.example.taskmanagement.api.ApiClient;
 import com.example.taskmanagement.api.ApiService;

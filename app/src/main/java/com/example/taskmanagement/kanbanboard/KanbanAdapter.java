@@ -1,4 +1,4 @@
-package com.example.taskmanagement.kanbanBoard;
+package com.example.taskmanagement.kanbanboard;
 
 import android.app.Fragment;
 import android.content.Context;

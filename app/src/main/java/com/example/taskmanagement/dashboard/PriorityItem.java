@@ -2,7 +2,7 @@ package com.example.taskmanagement.dashboard;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Priority_item {
+public class PriorityItem {
     @SerializedName("label")
     public String label;
     @SerializedName("color")

@@ -6,7 +6,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -17,7 +16,7 @@ import com.example.taskmanagement.user.User;
 import java.util.ArrayList;
 import java.util.List;
 
-public class taskitemAdapter extends RecyclerView.Adapter<TaskItemViewHolder> {
+public class TaskItemAdapter extends RecyclerView.Adapter<TaskItemViewHolder> {
 
     Context context;
     List<User> stringList;
@@ -32,14 +31,14 @@ boolean showCheckBox=true;
        notifyDataSetChanged();
     }
 
-    public taskitemAdapter(Context context, List<User> stringList) {
+    public TaskItemAdapter(Context context, List<User> stringList) {
         this.context = context;
         this.stringList = stringList;
         this.selecteduser = new ArrayList<>();
     }
 
     // Constructor for CustomUserView selection list
-    public taskitemAdapter(Context context, List<User> stringList,
+    public TaskItemAdapter(Context context, List<User> stringList,
                            List<User> selecteduser) {
         this.context = context;
         this.stringList = stringList;

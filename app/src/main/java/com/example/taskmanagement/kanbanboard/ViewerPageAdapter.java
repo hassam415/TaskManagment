@@ -1,4 +1,4 @@
-package com.example.taskmanagement.kanbanBoard;
+package com.example.taskmanagement.kanbanboard;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;

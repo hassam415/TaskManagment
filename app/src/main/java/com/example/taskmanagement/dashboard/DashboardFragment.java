@@ -17,10 +17,10 @@ import android.widget.LinearLayout;
 
 import com.example.taskmanagement.MyApplication;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
-import com.example.taskmanagement.fmc_Debug.FmcRepository;
-import com.example.taskmanagement.fmc_Debug.FmcViewModel;
-import com.example.taskmanagement.fmc_Debug.Fmc_Entity;
-import com.example.taskmanagement.report.Priority_Distribution;
+import com.example.taskmanagement.fcmdebug.FcmEntity;
+import com.example.taskmanagement.fcmdebug.FcmRepository;
+import com.example.taskmanagement.fcmdebug.FcmViewModel;
+import com.example.taskmanagement.report.PriorityDistribution;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.report.ReviewAdapter;
 import com.example.taskmanagement.Status;
@@ -63,7 +63,7 @@ CustomMaterialDialogues materialDialogues;
 
         ImageView filterBtn=requireActivity().findViewById(R.id.filterBtn);
         materialDialogues=new CustomMaterialDialogues(getContext());
-        FmcViewModel fmcViewModel=new FmcViewModel(new FmcRepository(MyApplication.getInstance().getDatabase().fmcDAO()));
+        FcmViewModel fmcViewModel=new FcmViewModel(new FcmRepository(MyApplication.getInstance().getDatabase().fmcDAO()));
         filterBtn.setVisibility(View.GONE);
 //fragmentDashboardBinding.dashboardrecyler.setHasFixedSize(true);
 //fragmentDashboardBinding.dashboardrecyler.setLayoutManager(new GridLayoutManager(getContext(),2));
@@ -84,11 +84,11 @@ fragmentDashboardBinding.reviewrecycler.setHasFixedSize(true);
 fragmentDashboardBinding.reviewrecycler.setLayoutManager(new LinearLayoutManager(getContext()));
         reviewAdapter=new ReviewAdapter(getContext(),reviewList);
 fragmentDashboardBinding.reviewrecycler.setAdapter(reviewAdapter);
-fmcViewModel.getList(new FmcRepository.CallBack() {
+fmcViewModel.getList(new FcmRepository.CallBack() {
     @Override
-    public void Onresult(List<Fmc_Entity> list) {
+    public void Onresult(List<FcmEntity> list) {
         Log.d(TAG, "Onresult: "+list.size());
-        for (Fmc_Entity fmcEntity:list){
+        for (FcmEntity fmcEntity:list){
             Log.d(TAG, "title "+fmcEntity.getTitle());
             Log.d(TAG, "body "+fmcEntity.getBody());
         }
@@ -183,7 +183,7 @@ dashboardViewModel.getTaskByApi(new ApiResponseCallback<DashboardData>() {
                 Integer.parseInt(status.getCompleted().count),
                 Integer.parseInt(status.getCancelled().count));
         int totaltask= Integer.parseInt(data.getDashboardOverView().getTotaltask());
-        Priority_Distribution priority = data.priorityDistribution;
+        PriorityDistribution priority = data.priorityDistribution;
 
         setPriorityProgress(priority, totaltask);
         List<UpcomingDeadLine>deadLines=data.getUpcomingDeadLine();
@@ -269,7 +269,7 @@ dashboardViewModel.getTaskByApi(new ApiResponseCallback<DashboardData>() {
         }
     }
 
-    private void setPriorityProgress(Priority_Distribution priority,int totaltask) {
+    private void setPriorityProgress(PriorityDistribution priority, int totaltask) {
 
             int low = Integer.parseInt(priority.getLow().count);
             int normal = Integer.parseInt(priority.getNormal().count);

@@ -4,10 +4,10 @@ import com.example.taskmanagement.callback.ResponseCallback;
 
 import java.util.List;
 
-public class CommentsViewModel {
-    public CommentsRepository commentsRepository;
+public class CommentViewModel {
+    public CommentRepository commentsRepository;
 
-    public CommentsViewModel(CommentsRepository commentsRepository) {
+    public CommentViewModel(CommentRepository commentsRepository) {
         this.commentsRepository = commentsRepository;
     }
   //  public void saveComment(String id, String Comment, ResponseCallback<Comment>responseCallback){

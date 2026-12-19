@@ -13,12 +13,12 @@ public class NotificationRepository {
     public NotificationDAO notificationDAO;
 ExecutorService executorService= Executors.newSingleThreadExecutor();
 interface CallBack{
-    void Onresult(List<Notification_Entity> list);
+    void Onresult(List<NotificationEntity> list);
 }
     public NotificationRepository(NotificationDAO notificationDAO) {
         this.notificationDAO = notificationDAO;
     }
-    public void insertNotification(Notification_Entity notificationEntity){
+    public void insertNotification(NotificationEntity notificationEntity){
         executorService.execute(() -> {
             notificationDAO.insertNotification(notificationEntity);
             Log.e(TAG, "insertNotification: "+"Notification save in database" );
@@ -27,10 +27,10 @@ interface CallBack{
     }
     public void getNotificationsByUserId(
             int userId,
-            Consumer<List<Notification_Entity>> callback) {
+            Consumer<List<NotificationEntity>> callback) {
 
         executorService.execute(() -> {
-            List<Notification_Entity> list =
+            List<NotificationEntity> list =
                     notificationDAO.getNotificationList(userId);
 
             callback.accept(list);

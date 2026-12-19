@@ -7,20 +7,20 @@ import java.util.List;
 import java.util.Map;
 
 public class Report {
-  public period period;
+  public Period period;
 public Kpis kpis;
     public List<ThroughoutTrend> throughput_trend;
     public List<TeamBreakdown> team_breakdown;
     public List<MemberBreakdown> member_breakdown;
     public Map<String, StatusDistribution> status_distribution;
-    public Map<String, Priority_Distribution> priority_distribution;
+    public Map<String, PriorityDistribution> priority_distribution;
 
 
-    public period getPeriod() {
+    public Period getPeriod() {
         return period;
     }
 
-    public void setPeriod(period period) {
+    public void setPeriod(Period period) {
         this.period = period;
     }
 
@@ -40,7 +40,7 @@ public Kpis kpis;
         this.throughput_trend = throughput_trend;
     }
 
-    public Report(period period, Kpis kpis, List<ThroughoutTrend> throughput_trend, List<TeamBreakdown> team_breakdown, List<MemberBreakdown> member_breakdown, Map<String, StatusDistribution> status_distribution, Map<String, Priority_Distribution> priority_distribution) {
+    public Report(Period period, Kpis kpis, List<ThroughoutTrend> throughput_trend, List<TeamBreakdown> team_breakdown, List<MemberBreakdown> member_breakdown, Map<String, StatusDistribution> status_distribution, Map<String, PriorityDistribution> priority_distribution) {
         this.period = period;
         this.kpis = kpis;
         this.throughput_trend = throughput_trend;
@@ -74,11 +74,11 @@ public Kpis kpis;
         this.status_distribution = status_distribution;
     }
 
-    public Map<String, Priority_Distribution> getPriority_distribution() {
+    public Map<String, PriorityDistribution> getPriority_distribution() {
         return priority_distribution;
     }
 
-    public void setPriority_distribution(Map<String, Priority_Distribution> priority_distribution) {
+    public void setPriority_distribution(Map<String, PriorityDistribution> priority_distribution) {
         this.priority_distribution = priority_distribution;
     }
 }

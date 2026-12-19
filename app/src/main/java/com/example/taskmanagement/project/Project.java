@@ -13,7 +13,7 @@ public class Project {
     double tasks_count, completed_tasks_count, progress_percentage;
     private ProjectTeam team;
     private ProjectStatus status;
-    private Projectlead lead;
+    private ProjectLead lead;
     JsonElement data;
     List<User>members;
 
@@ -57,11 +57,11 @@ public class Project {
         this.progress_percentage = progress_percentage;
     }
 
-    public Projectlead getLead() {
+    public ProjectLead getLead() {
         return lead;
     }
 
-    public void setLead(Projectlead lead) {
+    public void setLead(ProjectLead lead) {
         this.lead = lead;
     }
 
@@ -81,7 +81,7 @@ public class Project {
         this.id = id;
     }
 
-    public Project(String name, String key, String description, String start_date, String target_end_date, int id, int lead_user_id, int team_id, List<Integer> member_ids, double tasks_count, double completed_tasks_count, double progress_percentage, ProjectTeam team, ProjectStatus status, Projectlead lead) {
+    public Project(String name, String key, String description, String start_date, String target_end_date, int id, int lead_user_id, int team_id, List<Integer> member_ids, double tasks_count, double completed_tasks_count, double progress_percentage, ProjectTeam team, ProjectStatus status, ProjectLead lead) {
         this.name = name;
         this.key = key;
         this.description = description;

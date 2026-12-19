@@ -1,5 +1,5 @@
 
-package com.example.taskmanagement.kanbanBoard;
+package com.example.taskmanagement.kanbanboard;
 
 import com.example.taskmanagement.project.Project;
 import com.example.taskmanagement.task.StatusTransition;

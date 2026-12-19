@@ -14,7 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.taskmanagement.task.taskitemAdapter;
+import com.example.taskmanagement.task.TaskItemAdapter;
 import com.example.taskmanagement.user.User;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -31,7 +31,7 @@ public class CustomUserView extends LinearLayout {
 
     RecyclerView recylerView;
     List<String> list = new ArrayList<>();
-    taskitemAdapter taskitemAdapter;
+    TaskItemAdapter taskitemAdapter;
     //  TaskViewModel taskViewModel;
 
     private ProgressBar loader;
@@ -75,7 +75,7 @@ public class CustomUserView extends LinearLayout {
         recylerView.setHasFixedSize(true);
         recylerView.setNestedScrollingEnabled(false);
 
-        taskitemAdapter = new taskitemAdapter(
+        taskitemAdapter = new TaskItemAdapter(
                 context,
                 new ArrayList<>(),
                 selecteduser
