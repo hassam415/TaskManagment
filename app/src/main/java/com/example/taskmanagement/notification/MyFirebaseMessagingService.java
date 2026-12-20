@@ -135,7 +135,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             object.put("data", new JSONObject(message.getData()));
 
 
-            NotificationEntity notificationEntity = new NotificationEntity(0, userID, title, description, object.toString(), System.currentTimeMillis());
+            Notification_Entity notificationEntity = new Notification_Entity(0, userID, title, description, object.toString(), System.currentTimeMillis());
             notificationViewModel.insertNotification(notificationEntity);
             Log.d(TAG, "Data Save in Room Database ");
         } catch (JSONException e) {

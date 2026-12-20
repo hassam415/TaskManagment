@@ -5,7 +5,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "notifications")
-public class NotificationEntity {
+public class Notification_Entity {
     @PrimaryKey(autoGenerate = true)
     int id;
     @ColumnInfo(name = "user_id")
@@ -22,10 +22,10 @@ public class NotificationEntity {
         isRead = read;
     }
 
-    public NotificationEntity() {
+    public Notification_Entity() {
     }
 
-    public NotificationEntity(int id, int userId, String title, String body, String dataJson, long receviedAt) {
+    public Notification_Entity(int id, int userId, String title, String body, String dataJson, long receviedAt) {
         this.id = id;
         this.userId = userId;
         this.title = title;

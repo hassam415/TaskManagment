@@ -30,7 +30,7 @@ import java.util.Map;
 public class NotificationFragment extends Fragment {
 
     FragmentNotificationBinding binding;
-    List<NotificationEntity> notificationEntities = new ArrayList<>();
+    List<Notification_Entity> notificationEntities = new ArrayList<>();
     NotificationAdapter notificationAdapter;
     NotificationDatabase database;
     int id;
@@ -68,7 +68,7 @@ public class NotificationFragment extends Fragment {
         );
         notificationAdapter.setOnNotificationClick(new NotificationAdapter.OnNotificationClick() {
             @Override
-            public void OnClick(NotificationEntity notificationEntity) {
+            public void OnClick(Notification_Entity notificationEntity) {
                 notificationViewModel.markAsRead(notificationEntity.getId());
                 notificationAdapter.notifyDataSetChanged();
                 notificationEntity.setRead(true);

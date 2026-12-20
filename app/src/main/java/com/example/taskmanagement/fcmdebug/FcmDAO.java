@@ -10,6 +10,6 @@ import java.util.List;
 public interface FcmDAO {
     @Insert
     void insertData (FcmEntity fmcEntity);
-    @Query("SELECT * FROM FcmEntity")
+    @Query("SELECT * FROM fmc_entity")
     List<FcmEntity> getList();
 }

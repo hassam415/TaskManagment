@@ -6,7 +6,7 @@ import androidx.room.RoomDatabase;
 import com.example.taskmanagement.fcmdebug.FcmDAO;
 import com.example.taskmanagement.fcmdebug.FcmEntity;
 
-@Database(entities = {NotificationEntity.class, FcmEntity.class},version = 4)
+@Database(entities = {Notification_Entity.class, FcmEntity.class},version = 4)
 public abstract class NotificationDatabase extends RoomDatabase {
     public abstract NotificationDAO notificationDAO();
     public abstract FcmDAO fmcDAO();
