@@ -3,17 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <variable
+            name="project"
+            type="com.example.taskmanagement.project.Project" />
     </data>
 
-    <androidx.cardview.widget.CardView
+    <com.example.taskmanagement.CustomCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
         android:layout_marginVertical="6dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="1dp"
-        app:strokeColor="#DDE3EB"
-        app:strokeWidth="1dp">
+       >
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -39,7 +39,9 @@
             android:layout_height="wrap_content"
             android:background="@drawable/custom_bluebg"
             android:gravity="center"
+            text="@{project.key}"
             android:text="PS"
+
             android:textColor="@android:color/white"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -57,6 +59,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Pak Supplies"
+                text="@{project.name}"
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -66,6 +69,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
+                text="@{project.team.name}"
                 android:text="Core Backend Team"
 
                 android:textSize="14sp" />
@@ -80,6 +84,7 @@
             android:paddingHorizontal="12dp"
             android:paddingVertical="5dp"
             android:text="ACTIVE"
+            text="@{project.status.label}"
             android:textColor="@color/white"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -92,7 +97,7 @@
         android:layout_height="28dp"
         android:layout_marginBottom="10dp"
         android:layout_marginLeft="4dp"
-        android:tint="?attr/colorOnSurface"
+        app:tint="?attr/colorOnSurface"
         android:src="@drawable/options"/>
 </LinearLayout>
             <!-- Project Header -->
@@ -105,7 +110,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="No project description provided."
-
+text="@{project.description}"
                 android:textSize="14sp" />
 
             <!-- Task Progress -->
@@ -115,25 +120,25 @@
                 android:layout_marginTop="14dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
-
                 <TextView
                     android:id="@+id/completedTasks"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0 / 1 tasks completed"
-
+                    android:text='@{String.valueOf(project.completed_tasks_count) + " / " + String.valueOf(project.tasks_count) + " tasks completed"}'
                     android:textSize="14sp" />
-<Space
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:layout_weight="1"/>
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"/>
                 <TextView
                     android:id="@+id/progressPercent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0%"
                     android:textColor="#4935FF"
                     android:textSize="14sp"
+                    android:gravity="end"
+
+                    android:text="@{String.valueOf(project.progress_percentage)+'%'}"
                     android:textStyle="bold" />
 
             </LinearLayout>
@@ -179,12 +184,13 @@
                     android:text="Sarah Connor"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="14sp"
+                    text="@{project.lead.name}"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
         </LinearLayout>
 
-    </androidx.cardview.widget.CardView>
+    </com.example.taskmanagement.CustomCardView>
 
 </layout>

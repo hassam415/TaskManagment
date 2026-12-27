@@ -6,7 +6,9 @@ import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.databinding.ObservableList;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -37,6 +39,7 @@ import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.callback.ResponseCallback;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskBinding;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.project.Project;
 import com.example.taskmanagement.project.ProjectRepository;
 import com.example.taskmanagement.project.ProjectViewModel;
@@ -99,6 +102,8 @@ List<Project>projectList=new ArrayList<>();
     ProjectViewModel projectViewModel;
     CustomMaterialDialogues materialDialogues;
     String dialogueMessage;
+    Task task;
+    ArrayAdapter<Project>arrayAdapter;
     public TaskFragment() {
 
     }
@@ -117,19 +122,53 @@ List<Project>projectList=new ArrayList<>();
         statusApiRepository = new StatusApiRepository();
         priorityRepository = new PriorityRepository();
         categoryApiRepository = new CategoryApiRepository();
-        projectViewModel=new ProjectViewModel(new ProjectRepository());
         categoryViewModel = new CategoryViewModel(new CategoryRepository());
         periorityViewModel = new PeriorityViewModel(new PeriorityRepository());
         statusViewModel = new StatusViewModel(new StatusRepository());
         taskViewModel = new TaskViewModel(new TaskRepository());
         uSerViewModel = new USerViewModel(new UserRepository());
-        apiTaskViewModel = new ApiTaskViewModel(new ApiTaskRepository());
+        ViewModelFactory viewModelFactory=new ViewModelFactory();
+
+        apiTaskViewModel=new ViewModelProvider(this,viewModelFactory).get(ApiTaskViewModel.class);
+        projectViewModel=new ViewModelProvider(this,viewModelFactory).get(ProjectViewModel.class);
+        arrayAdapter = new ArrayAdapter<>(
+                requireContext(),
+                R.layout.dropdown,
+                projectList);
+        binding.projectSpinner.setAdapter(arrayAdapter);
+        projectList=projectViewModel.projects;
         binding.startDate.setFocusable(false);
         binding.startDate.setClickable(true);
 
         binding.dueDate.setFocusable(false);
-        binding.dueDate.setClickable(true);
+        binding.dueDate.setClickable(true); projectViewModel.projects.addOnListChangedCallback(new ObservableList.OnListChangedCallback() {
+            @Override
+            public void onChanged(ObservableList sender) {
+                arrayAdapter.notifyDataSetChanged();
+            }
 
+            @Override
+            public void onItemRangeChanged(ObservableList sender, int positionStart, int itemCount) {
+                arrayAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeInserted(ObservableList sender, int positionStart, int itemCount) {
+                arrayAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeMoved(ObservableList sender, int fromPosition, int toPosition, int itemCount) {
+                arrayAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeRemoved(ObservableList sender, int positionStart, int itemCount) {
+                arrayAdapter.notifyDataSetChanged();
+            }
+        });
+task=new Task();
+binding.setTask(task);
         binding.startDate.setOnClickListener(v -> openDatePicker(true));
 
         binding.dueDate.setOnClickListener(v -> openDatePicker(false));
@@ -137,12 +176,17 @@ List<Project>projectList=new ArrayList<>();
         if (bundle != null) {
             id = bundle.getString("taskId");
             if (id != null) {
-                String titl1e = bundle.getString("title");
-                String discrip = bundle.getString("discription");
+                task.setTitle(bundle.getString("title"));
+                task.setEstimated_hours(bundle.getString("hourss"));
+                task.setStart_date(bundle.getString("startDate"));
+                task.setDue_date(bundle.getString("dueDate"));
+                task.setDescription(bundle.getString("discription"));
+               // String titl1e = bundle.getString("title");
+               // String discrip = bundle.getString("discription");
                 editCategory = bundle.getString("category");
-                String hourqs = bundle.getString("hourss");
-                String startDatee = bundle.getString("startDate");
-                String dueDatee = bundle.getString("dueDate");
+              //  String hourqs = bundle.getString("hourss");
+               // String startDatee = bundle.getString("startDate");
+               // String dueDatee = bundle.getString("dueDate");
                 editReview = bundle.getInt("reviewrID", 0);
                 Log.d("REVIEWER_API", "Bundle reviewer: " + editReview);
                 editPriority = bundle.getString("priority");
@@ -150,12 +194,12 @@ List<Project>projectList=new ArrayList<>();
                 editTeam = bundle.getString("team");
                 selectedUserAssignes =
                         bundle.getIntegerArrayList("assignessId");
-                binding.title.getEditText().setText(titl1e);
+             //   binding.title.getEditText().setText(titl1e);
 
-                binding.discription.getEditText().setText(discrip);
-                binding.hours.getEditText().setText(hourqs);
-                binding.startDate.setText(startDatee);
-                binding.dueDate.setText(dueDatee);
+              //  binding.discription.getEditText().setText(discrip);
+              //  binding.hours.getEditText().setText(hourqs);
+              //  binding.startDate.setText(startDatee);
+              //  binding.dueDate.setText(dueDatee);
             }
         }
         reiverAdpater = new ArrayAdapter<User>(getContext(), android.R.layout.simple_spinner_item, userList);
@@ -202,26 +246,26 @@ List<Project>projectList=new ArrayList<>();
                 materialDialogues.ErrorDialogue(message);
             }
         });
-        projectViewModel.getProjectList(new ResponseCallback<List<Project>>() {
+
+       // projectViewModel.getProjectList(new ResponseCallback<List<Project>>() {
+         //   @Override
+           // public void onSuccess(List<Project> data, String message) {
+
+             //   projectList.clear();
+               // projectList.addAll(data);
+
+                //for (Project project : projectList) {
+                  //  Log.d("PROJECT_CHECK",
+                    //        "Project Name: " + project.getName()
+                      //              + " | Project ID: " + project.getId());
+               // }
+
+
+        projectViewModel.getProjectList(new ApiResponseCallback<List<Project>>() {
             @Override
             public void onSuccess(List<Project> data, String message) {
-
                 projectList.clear();
                 projectList.addAll(data);
-
-                for (Project project : projectList) {
-                    Log.d("PROJECT_CHECK",
-                            "Project Name: " + project.getName()
-                                    + " | Project ID: " + project.getId());
-                }
-
-                ArrayAdapter<Project> arrayAdapter = new ArrayAdapter<>(
-                        requireContext(),
-                        R.layout.dropdown,
-                        projectList
-                );
-
-                binding.projectSpinner.setAdapter(arrayAdapter);
 
                 for (Project project : projectList) {
                     if (project.getId() == getProjecctID) {
@@ -238,9 +282,17 @@ List<Project>projectList=new ArrayList<>();
 
             @Override
             public void onError(String message) {
-                materialDialogues.ErrorDialogue(message);
             }
         });
+
+
+          //  }
+
+           // @Override
+           // public void onError(String message) {
+             //   materialDialogues.ErrorDialogue(message);
+           // }
+       // });
         //    statusName.add("Status");
         //  statusAdapter=new ArrayAdapter<>(getContext(), android.R.layout.simple_spinner_item,statusName);
         // statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -532,8 +584,11 @@ if (id!=null){
         binding.savebtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String title1 = binding.title.getEditText().getText().toString();
-                String discpt = binding.discription.getEditText().getText().toString();
+                String title1=task.getTitle();
+                String discpt=task.getDescription();
+                String estimatTime=task.getEstimated_hours();
+               // String title1 = binding.title.getEditText().getText().toString();
+              //  String discpt = binding.discription.getEditText().getText().toString();
                 String projectname = binding.projectSpinner.getText().toString().trim();
 
                 selectedProjectId = 0;
@@ -603,12 +658,13 @@ if (id!=null){
                 Log.d("TEAM_API", "Selected Team Name = " + selectedTeam.getName());
 
 
-                String estimatTime = binding.hours.getEditText().getText().toString().trim();
+               // String estimatTime = binding.hours.getEditText().getText().toString().trim();
                 Log.e("API TASK", "onClick: " + estimatTime);
 
-                selectedDate = binding.startDate.getText().toString().trim();
-                Due_Date = binding.dueDate.getText().toString().trim();
-
+             //   selectedDate = binding.startDate.getText().toString().trim();
+              //  Due_Date = binding.dueDate.getText().toString().trim();
+String selectedDate=task.getStart_date();
+String Due_Date=task.getDue_date();
                 Log.d("TASK_DATE", "Start date before API = " + selectedDate);
                 Log.d("TASK_DATE", "Due date before API = " + Due_Date);
                 Task taskReq = new Task();
@@ -680,8 +736,10 @@ materialDialogues.LoadingDailogue();
                             @Override
                             public void onSuccess(Task data, String message) {
                                 materialDialogues.DialogueDismiss();
+
                                 Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
                                 requireActivity().getSupportFragmentManager().popBackStack();
+
                             }
 
                             @Override

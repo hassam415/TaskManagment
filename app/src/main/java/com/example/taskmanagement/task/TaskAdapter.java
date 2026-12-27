@@ -69,13 +69,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull TaskViewHolder holder, int position) {
         Task task = taskList.get(position);
-        holder.binding.title.setText(task.getTitle());
-        holder.binding.status.setText(task.getStatus().getLabel());
-        holder.binding.reference.setText(task.getReference_code());
-        holder.binding.category.setText(task.getCategory());
-        holder.binding.date.setText(task.getDue_date());
-        holder.binding.periority.setText(task.getPriority().getLabel());
-        holder.binding.projectkey.setText(task.getProjects().getKey());
+        holder.binding.setTask(task);
 
         String teamName = "No team assigned";
 

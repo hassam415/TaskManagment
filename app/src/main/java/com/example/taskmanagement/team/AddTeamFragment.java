@@ -3,6 +3,7 @@ package com.example.taskmanagement.team;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -12,6 +13,8 @@ import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import com.example.taskmanagement.AdminActivity;
+import com.example.taskmanagement.callback.ApiResponseCallback;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.task.Team;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.R;
@@ -37,6 +40,7 @@ int id,selectedLeadId,selectedDepartID;
 List<Integer>selectedIDs=new ArrayList<>();
 
 CustomMaterialDialogues materialDialogues;
+Team team;
     String dialogueMessage;
     public AddTeamFragment() {
         // Required empty public constructor
@@ -48,32 +52,41 @@ CustomMaterialDialogues materialDialogues;
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
+        ViewModelFactory viewModelFactory=new ViewModelFactory();
+        teamViewModel=new ViewModelProvider(this,viewModelFactory).get(TeamViewModel.class);
+        teamDepartments=teamViewModel.departments;
         binding=FragmentAddTeamBinding.inflate(inflater,container,false);
         authViewModel=new AuthViewModel(new AuthRepository());
-        teamViewModel=new TeamViewModel(new TeamRepository());
+
 
         materialDialogues=new CustomMaterialDialogues(getContext());
+        team=new Team();
+        binding.setTeam(team);
         Bundle bundle=getArguments();
         if (bundle!=null){
-            String teamName=bundle.getString("name");
-            String teamDiscrip=bundle.getString("discription");
-
+      //      String teamName=bundle.getString("name");
+        //    String teamDiscrip=bundle.getString("discription");
+team.setName(bundle.getString("name"));
+team.setDescription(bundle.getString("discription"));
             selectedDepartID=bundle.getInt("departmentID");
             selectedLeadId=bundle.getInt("leadId");
             id=bundle.getInt("teamId");
             selectedIDs=bundle.getIntegerArrayList("membersId");
-            binding.teamname.setText(teamName);
-            binding.discription.setText(teamDiscrip);
+          //  binding.teamname.setText(teamName);
+           // binding.discription.setText(teamDiscrip);
 
         }
-        authViewModel.getCurrentUser(new ResponseCallback<List<User>>() {
+        authViewModel.getCurrentUser(new ApiResponseCallback<List<User>>() {
             @Override
             public void onSuccess(List<User> data, String message) {
                 userList.clear();
                 userList.addAll(data);
-                ArrayAdapter<User>userArrayAdapter=new ArrayAdapter<>(requireContext(), R.layout.dropdown,data);
+                ArrayAdapter<User>userArrayAdapter=new ArrayAdapter<>(requireContext(), R.layout.dropdown,
+                        userList);
                 binding.teamleadSpinner.setAdapter(userArrayAdapter);
-                binding.customUsers.setUsers(data);
+                binding.customUsers.setUsers(
+                        userList
+                );
                 binding.customUsers.setSelectedUserIds(selectedIDs);
                 for (User user:userList){
                     if (user.getId()==selectedLeadId){
@@ -84,15 +97,19 @@ CustomMaterialDialogues materialDialogues;
 
             @Override
             public void onError(String message) {
-                materialDialogues.ErrorDialogue(message);
+
             }
         });
-teamViewModel.getDepartment(new ResponseCallback<List<TeamDepartment>>() {
+
+
+
+
+teamViewModel.getDepartment(new ApiResponseCallback<List<TeamDepartment>>() {
     @Override
     public void onSuccess(List<TeamDepartment> data, String message) {
         teamDepartments.clear();
         teamDepartments.addAll(data);
-        ArrayAdapter<TeamDepartment>arrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,data);
+        ArrayAdapter<TeamDepartment>arrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,teamDepartments);
         binding.departmentSpinner.setAdapter(arrayAdapter);
         for (TeamDepartment department:teamDepartments){
             if (department.getId()==selectedDepartID){
@@ -103,17 +120,21 @@ teamViewModel.getDepartment(new ResponseCallback<List<TeamDepartment>>() {
 
     @Override
     public void onError(String message) {
-
+materialDialogues.ErrorDialogue(message);
     }
 });
+
+
 if (id!=0){
     binding.savebtn.setText("Update");
 }
         binding.savebtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-String name=binding.teamname.getEditableText().toString();
-String discription=binding.discription.getEditableText().toString();
+                String name=team.getName();
+                String discription=team.getDescription();
+//String name=binding.teamname.getEditableText().toString();
+//String discription=binding.discription.getEditableText().toString();
 String department=binding.departmentSpinner.getEditableText().toString();
 for (TeamDepartment item:teamDepartments){
     if (item.getName().equalsIgnoreCase(department.trim())){

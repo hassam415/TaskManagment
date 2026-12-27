@@ -15,21 +15,19 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="?attr/colorSurface"
             android:orientation="vertical"
+
             android:padding="16dp"
-
-            tools:context=".dashboard.DashboardFragment"
-            android:background="?attr/colorSurface">
+            tools:context=".dashboard.DashboardFragment">
 
 
-
-
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="230dp"
                 android:layout_marginTop="14dp"
                 android:backgroundTint="@color/midnightBlue"
-                app:cardCornerRadius="16dp">
+               >
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -84,52 +82,54 @@
 
                     <androidx.cardview.widget.CardView
                         android:layout_width="300dp"
-                        android:layout_height="55dp"
+                        android:layout_height="58dp"
                         android:layout_gravity="center"
-                        android:layout_margin="10dp"
+                       android:layout_marginTop="6dp"
+                        android:layout_marginBottom="6dp"
                         android:backgroundTint="@color/midnightBlue"
 
-                        app:cardCornerRadius="6dp"
-                       >
+                        app:cardCornerRadius="6dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:background="@drawable/card_border"
                             android:orientation="vertical">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="12sp"
-                                android:layout_marginTop="8sp"
-                                android:text="@string/completion_rate"
-                                android:textColor="@color/grey" />
-
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_gravity="center"
-                                android:orientation="horizontal"
-                                android:weightSum="2">
-
-                                <TextView
-                                    android:id="@+id/completionRate"
-                                    android:layout_width="0dp"
+                                android:orientation="horizontal">
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="12sp"
-                                    android:layout_weight="1"
-                                    android:gravity="center"
-                                    android:text="%"
-                                    android:textColor="@color/lightGreen"
-                                    android:textSize="25dp"
-                                    android:textStyle="bold" />
+                                    android:orientation="vertical">
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="12sp"
+                                        android:layout_marginTop="8sp"
+                                        android:text="@string/completion_rate"
+                                        android:textColor="@color/grey" />
+                                    <TextView
+                                        android:id="@+id/completionRate"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="50sp"
+
+                                        android:gravity="center"
+                                        android:text="%"
+                                        android:textColor="@color/lightGreen"
+                                        android:textSize="25dp"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
 
                             </LinearLayout>
+
+
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
             <!--  <View
                   android:layout_marginTop="10dp"
                   android:layout_width="match_parent"
@@ -150,12 +150,11 @@
                     android:orientation="horizontal">
 
                     <!-- CARD 1: TOTAL ACTIVE -->
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        app:cardCornerRadius="10dp">
+                        android:layout_weight="1">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -206,15 +205,17 @@
                                     android:text="@string/total_task" />
                             </LinearLayout>
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
 
                     <!-- CARD 2: PENDING REVIEW -->
                     <androidx.cardview.widget.CardView
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
+
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="10dp">
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="0dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -278,12 +279,12 @@
                     android:orientation="horizontal">
 
                     <!-- CARD 3: COMPLETED -->
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginEnd="8dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="10dp">
+                        >
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -311,6 +312,7 @@
                                     android:layout_marginStart="8dp"
                                     android:src="@drawable/checked" />
                             </LinearLayout>
+
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -332,20 +334,20 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="8dp"
-                                
+
                                     android:textColor="@color/lightGreen" />
                             </LinearLayout>
 
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
 
                     <!-- CARD 4: OVERDUE SLA -->
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="10dp">
+                       >
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -399,16 +401,14 @@
                                     android:textColor="@color/brightRed" />
                             </LinearLayout>
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
                 </LinearLayout>
             </LinearLayout>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-
-                app:cardCornerRadius="12dp">
+                android:layout_marginTop="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -760,14 +760,12 @@
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-
-                app:cardCornerRadius="12dp">
+                android:layout_marginTop="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -934,13 +932,13 @@
                         android:progressTint="#FF245B" />
 
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:cardCornerRadius="12dp">
+               >
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -981,14 +979,14 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:id="@+id/reviewCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:cardCornerRadius="12dp">
+                >
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -1014,10 +1012,11 @@
                             android:textColor="?attr/colorOnSurface"
                             android:textSize="18dp"
                             android:textStyle="bold" />
+
                         <Space
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="0.1"/>
+                            android:layout_weight="0.1" />
 
                         <TextView
                             android:id="@+id/pendingreview"
@@ -1043,13 +1042,13 @@
 
                     </androidx.recyclerview.widget.RecyclerView>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                app:cardCornerRadius="12dp">
+               >
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -1107,10 +1106,10 @@
 
                         <TextView
                             android:layout_width="0dp"
-                            android:gravity="center"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="0.8"
+                            android:gravity="center"
                             android:text="@string/team_member"
                             android:textSize="10dp"
                             android:textStyle="bold" />
@@ -1120,7 +1119,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="0.8"
-android:gravity="center"
+                            android:gravity="center"
                             android:text="@string/active_task"
                             android:textSize="10dp"
                             android:textStyle="bold" />
@@ -1130,8 +1129,8 @@ android:gravity="center"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
                             android:layout_weight="1.1"
-                            android:text="@string/completed"
                             android:gravity="center"
+                            android:text="@string/completed"
                             android:textSize="10dp"
                             android:textStyle="bold" />
 
@@ -1141,8 +1140,8 @@ android:gravity="center"
                             android:layout_gravity="center"
                             android:layout_marginStart="4dp"
                             android:layout_weight="1.1"
-                            android:text="@string/OVERDUE"
                             android:gravity="center"
+                            android:text="@string/OVERDUE"
                             android:textSize="10dp"
                             android:textStyle="bold" />
 
@@ -1178,7 +1177,7 @@ android:gravity="center"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"></androidx.recyclerview.widget.RecyclerView>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </layout>

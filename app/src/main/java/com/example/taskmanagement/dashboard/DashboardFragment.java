@@ -15,6 +15,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
+import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.MyApplication;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.fcmdebug.FcmEntity;
@@ -173,6 +174,8 @@ dashboardViewModel.getTaskByApi(new ApiResponseCallback<DashboardData>() {
         fragmentDashboardBinding.highcount.setText(data.getPriorityDistribution().getHigh().count + "tasks");
         fragmentDashboardBinding.urgentcount.setText(data.getPriorityDistribution().getUrgent().count + "tasks");
         fragmentDashboardBinding.pendingreview.setText(data.getDashboardOverView().getInreview()+"pending");
+     //   fragmentDashboardBinding.circularProgress.setProgress(Integer.parseInt(data.getDashboardOverView().getCompletion_rate()));
+       // fragmentDashboardBinding.circularProgress.setCenterText(data.getDashboardOverView().getTotaltask());
         StatusDistribution status=data.getStatusDistribution();
         setStatusProgress( Integer.parseInt(status.getDraft().count),
                 Integer.parseInt(status.getAssigned().count),
@@ -298,5 +301,11 @@ dashboardViewModel.getTaskByApi(new ApiResponseCallback<DashboardData>() {
             fragmentDashboardBinding.highcount.setText(high + " tasks");
             fragmentDashboardBinding.urgentcount.setText(urgent + " tasks");
         }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.Dashboard));
+    }
 }
 

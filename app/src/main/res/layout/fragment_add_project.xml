@@ -4,7 +4,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-
+<variable
+    name="project"
+    type="com.example.taskmanagement.project.Project" />
     </data>
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -22,11 +24,11 @@
             android:background="?attr/colorSurface"
             android:orientation="vertical">
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="12dp"
-                app:cardCornerRadius="4dp">
+               >
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -51,6 +53,7 @@
                             android:id="@+id/name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:text="@={project.name}"
                             />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -72,6 +75,7 @@
                             android:id="@+id/key"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:text="@={project.key}"
                             />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -105,7 +109,7 @@
                             android:layout_height="wrap_content"
                             android:inputType="none"
                             android:hint="@string/Select_Status"
-
+android:text="@={project.status.label}"
                             android:textSize="16sp"
                             android:dropDownHeight="wrap_content"/>
                         <LinearLayout
@@ -184,6 +188,7 @@
                             android:layout_height="wrap_content"
                             android:inputType="none"
 android:hint="@string/Default"
+
                             android:textSize="16sp"
                             android:dropDownHeight="wrap_content"/>
 
@@ -207,6 +212,7 @@ android:hint="@string/Default"
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/startDate"
 android:drawableTint="?attr/colorOnSurface"
+                            android:text="@={project.start_date}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableEnd="@drawable/outline_calendar_month_24"
@@ -216,6 +222,7 @@ android:drawableTint="?attr/colorOnSurface"
                     <TextView
                         android:layout_marginTop="16dp"
                         android:textStyle="bold"
+
                         android:text="@string/Completion_Date"
                         android:textColor="?attr/colorOnSurface"
                         android:layout_width="match_parent"
@@ -230,6 +237,7 @@ android:drawableTint="?attr/colorOnSurface"
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/endDate"
                             android:layout_width="match_parent"
+                            android:text="@={project.target_end_date}"
                             android:layout_height="wrap_content"
                             android:drawableTint="?attr/colorOnSurface"
 
@@ -260,6 +268,7 @@ android:drawableTint="?attr/colorOnSurface"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="top|start"
+                            android:text="@={project.description}"
                             />
 
                     </com.google.android.material.textfield.TextInputLayout>
@@ -273,7 +282,7 @@ android:drawableTint="?attr/colorOnSurface"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

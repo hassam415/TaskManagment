@@ -202,6 +202,7 @@ getFCMToken();
         }
 if (id==R.id.kanbanboard){
     getSupportFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new KanbanFragment()).addToBackStack(null).commit();
+    setToolbarText(getResources().getString(R.string.kanban_board));
 }
 
 

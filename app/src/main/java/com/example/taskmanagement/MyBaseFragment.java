@@ -61,7 +61,11 @@ public abstract class MyBaseFragment extends Fragment {
         }
     }
     public void ShowListErorMessage(String message){
+
         binding.errorMessage.setText(message);
-        binding.errorMessage.setVisibility(View.VISIBLE);
+        binding.errorlayout.setVisibility(View.VISIBLE);
+    }
+    public void hideListErrorMessage(){
+        binding.errorlayout.setVisibility(View.GONE);
     }
 }

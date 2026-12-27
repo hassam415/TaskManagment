@@ -36,7 +36,7 @@ public class NotificationFragment extends Fragment {
     int id;
 
     public NotificationFragment() {
-        // Required empty public constructor
+
     }
 
 

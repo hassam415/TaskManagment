@@ -53,17 +53,18 @@ Fragment currentFragment;
     @Override
     public void onBindViewHolder(@NonNull KanBanViewHolder holder, int position) {
 KanbanTask task=kanbanTasks.get(position);
-holder.binding.title.setText(task.getTitle());
-holder.binding.taskreference.setText(task.getReference_code());
-        Log.d("KANBAN", "Binding task: " + task.getTitle());
-holder.binding.duedate.setText(task.getFormatted_due_date());
-if (task.getTeam()!=null){
-    holder.binding.team.setText(task.getTeam().getName());
-}else {
-    holder.binding.team.setText("No Team");
-}
+holder.binding.setKanban(task);
+//holder.binding.title.setText(task.getTitle());
+//holder.binding.taskreference.setText(task.getReference_code());
+  //      Log.d("KANBAN", "Binding task: " + task.getTitle());
+//holder.binding.duedate.setText(task.getFormatted_due_date());
+//if (task.getTeam()!=null){
+ //   holder.binding.team.setText(task.getTeam().getName());
+//}else {
+  //  holder.binding.team.setText("No Team");
+//}
 
-holder.binding.priority.setText(task.getPriority().getLabel());
+//holder.binding.priority.setText(task.getPriority().getLabel());
 holder.itemView.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {

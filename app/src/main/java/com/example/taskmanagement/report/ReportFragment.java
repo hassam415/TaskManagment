@@ -7,6 +7,7 @@ import android.os.Bundle;
 import androidx.core.util.Pair;
 import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.view.LayoutInflater;
@@ -20,6 +21,8 @@ import android.widget.Toast;
 import java.text.SimpleDateFormat;
 
 import com.example.taskmanagement.R;
+import com.example.taskmanagement.callback.ApiResponseCallback;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.task.Team;
 import com.example.taskmanagement.team.TeamRepository;
 import com.example.taskmanagement.team.TeamViewModel;
@@ -50,6 +53,7 @@ ContributorAdapter contributorAdapter;
     TeamDeliveryAdapter teamDeliveryAdapter;
     TeamViewModel teamViewModel;
     String datepreset="30d";
+    List<Team>teamList=new ArrayList<>();
     String startDate=null;
     String endDate=null;
     int teamId=0;
@@ -64,7 +68,12 @@ CustomMaterialDialogues materialDialogues;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
         binding=FragmentReportBinding.inflate(inflater,container,false);
+        ViewModelFactory viewModelFactory=new ViewModelFactory();
+        projectViewModel=new ViewModelProvider(this,viewModelFactory).get(ProjectViewModel.class);
+        teamViewModel=new ViewModelProvider(this,viewModelFactory).get(TeamViewModel.class);
+        teamList=teamViewModel.teams;
 projectViewModel=new ProjectViewModel(new ProjectRepository());
 ImageView filterBtn=requireActivity().findViewById(R.id.filterBtn);
 materialDialogues=new CustomMaterialDialogues(getContext());
@@ -102,16 +111,12 @@ binding.cancelbtn.setOnClickListener(new View.OnClickListener() {
 //});
 
 
-teamViewModel.getTeamList(new ResponseCallback<List<Team>>() {
+teamViewModel.getTeamList(new ApiResponseCallback<List<Team>>() {
     @Override
     public void onSuccess(List<Team> data, String message) {
-        List<Team>teams=new ArrayList<>();
-        Team team=new Team();
-        team.setId(0);
-        team.setName("All Team");
-        teams.add(team);
-        teams.addAll(data);
-        ArrayAdapter<Team>teamArrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item,teams);
+        teamList.clear();
+        teamList.addAll(data);
+        ArrayAdapter<Team>teamArrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item,teamList);
         teamArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.teamSpinner.setAdapter(teamArrayAdapter);
         binding.teamSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -133,14 +138,16 @@ teamViewModel.getTeamList(new ResponseCallback<List<Team>>() {
 
             }
         });
-        loadReport();
     }
 
     @Override
     public void onError(String message) {
-        materialDialogues.ErrorDialogue(message);
+materialDialogues.ErrorDialogue(message);
     }
 });
+
+        loadReport();
+
 
 
         // Inflate the layout for this fragment

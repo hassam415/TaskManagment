@@ -1,9 +1,12 @@
 package com.example.taskmanagement.project;
 
+import static android.content.ContentValues.TAG;
+
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -15,6 +18,7 @@ import android.widget.Toast;
 import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.R;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.task.ApiTaskRepository;
 import com.example.taskmanagement.task.ApiTaskViewModel;
 import com.example.taskmanagement.task.Team;
@@ -48,6 +52,7 @@ Integer leadId=null;
     List<Integer>selectedIds=new ArrayList<>();
     CustomMaterialDialogues materialDialogues;
     String dialogueMessage;
+    Project project;
     public AddProjectFragment() {
         // Required empty public constructor
     }
@@ -61,8 +66,10 @@ Integer leadId=null;
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
 binding=FragmentAddProjectBinding.inflate(inflater,container,false);
+ViewModelFactory viewModelFactory=new ViewModelFactory();
+authViewModel=new ViewModelProvider(this,viewModelFactory).get(AuthViewModel.class);
 apiTaskViewModel=new ApiTaskViewModel(new ApiTaskRepository());
-authViewModel=new AuthViewModel(new AuthRepository());
+        userList=authViewModel.users;
  materialDialogues=new CustomMaterialDialogues(getContext());
 projectViewModel=new ProjectViewModel(new ProjectRepository());
         binding.startDate.setFocusable(false);
@@ -70,21 +77,31 @@ projectViewModel=new ProjectViewModel(new ProjectRepository());
 
         binding.endDate.setFocusable(false);
         binding.endDate.setClickable(true);
+        project=new Project();
+        binding.setProject(project);
+
         Bundle bundle=getArguments();
         if (bundle!=null){
-            String selectedName=bundle.getString("name");
-            binding.name.setText(selectedName);
-            String selectedDiscp=bundle.getString("discription");
-            binding.discrpt.setText(selectedDiscp);
+            project.setName(bundle.getString("name"));
+            project.setDescription(bundle.getString("discription"));
+            project.setKey(bundle.getString("key"));
+            project.setStart_date(bundle.getString("startDate"));
+            project.setTarget_end_date(bundle.getString("endDate"));
+           // String selectedName=bundle.getString("name");
+           // binding.name.setText(selectedName);
+           // String selectedDiscp=bundle.getString("discription");
+           // binding.discrpt.setText(selectedDiscp);
             selectedStatus=bundle.getString("status");
+            Log.d(TAG, "onCreateView: "+selectedStatus);
+
 selectedTeam=bundle.getInt("team");
 selectedLead=bundle.getInt("projectLead");
-            String firstDate=bundle.getString("startDate");
-            binding.startDate.setText(firstDate);
-            String lastDate=bundle.getString("endDate");
-            binding.endDate.setText(lastDate);
-            String kye=bundle.getString("key");
-            binding.key.setText(kye);
+           // String firstDate=bundle.getString("startDate");
+           // binding.startDate.setText(firstDate);
+           // String lastDate=bundle.getString("endDate");
+           // binding.endDate.setText(lastDate);
+           // String kye=bundle.getString("key");
+           // binding.key.setText(kye);
 selectedIds=bundle.getIntegerArrayList("assigness");
 projectId=bundle.getInt("projectId");
 
@@ -120,15 +137,18 @@ String[] statusValues={
         ArrayAdapter<String>arrayAdapter=new ArrayAdapter<>(requireContext(), R.layout.dropdown,statusLabels);
         arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.statusSpinner.setAdapter(arrayAdapter);
-        binding.statusSpinner.setText(statusLabels[0],false);
-        binding.statusSpinner.setText(selectedStatus,false);
+        binding.statusSpinner.post(() -> {
+binding.statusSpinner.setListSelection(0);
+            binding.statusSpinner.setText(selectedStatus,false);
+        }
+    );
 
         apiTaskViewModel.getteam(new ResponseCallback<List<Team>>() {
             @Override
             public void onSuccess(List<Team> data, String message) {
                 teamList.clear();
                 teamList.addAll(data);
-                ArrayAdapter<Team>teamArrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,data);
+                ArrayAdapter<Team>teamArrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,teamList);
                 binding.teamSpinner.setAdapter(teamArrayAdapter);
                 for (Team team :teamList){
                     if (team.getId()==selectedTeam){
@@ -143,27 +163,29 @@ String[] statusValues={
                 materialDialogues.ErrorDialogue(message);
             }
         });
-        authViewModel.getCurrentUser(new ResponseCallback<List<User>>() {
+        authViewModel.getCurrentUser(new ApiResponseCallback<List<User>>() {
             @Override
             public void onSuccess(List<User> data, String message) {
                 userList.clear();
                 userList.addAll(data);
-                ArrayAdapter<User>userArrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,data);
+                ArrayAdapter<User>userArrayAdapter=new ArrayAdapter<>(requireContext(),R.layout.dropdown,
+                        userList);
                 binding.projectSpinner.setAdapter(userArrayAdapter);
-                binding.customteam.setUsers(data);
+                binding.customteam.setUsers(userList);
                 binding.customteam.setSelectedUserIds(selectedIds);
-for (User user:userList){
-    if (user.getId()==selectedLead){
-        binding.projectSpinner.setText(user.getName(),false);
-    }
-}
+                for (User user:userList){
+                    if (user.getId()==selectedLead){
+                        binding.projectSpinner.setText(user.getName(),false);
+                    }
+                }
             }
 
             @Override
             public void onError(String message) {
-                materialDialogues.ErrorDialogue(message);
+
             }
-        });
+        }) ;
+
 
         if (projectId!=0){
             binding.saveBtn.setText("Update");
@@ -171,9 +193,12 @@ for (User user:userList){
 binding.saveBtn.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {
-        String name = binding.name.getEditableText().toString();
-        String key = binding.key.getEditableText().toString().trim().toUpperCase();
-        String discript = binding.discrpt.getEditableText().toString();
+        String name=project.getName();
+        String key =project.getKey();
+        String discript=project.getDescription();
+      //  String name = binding.name.getEditableText().toString();
+       // String key = binding.key.getEditableText().toString().trim().toUpperCase();
+       // String discript = binding.discrpt.getEditableText().toString();
         String team = binding.teamSpinner.getEditableText().toString();
         String selectedStatus = binding.statusSpinner.getText().toString();
         integerList= binding.customteam.getSelectedUserIds();

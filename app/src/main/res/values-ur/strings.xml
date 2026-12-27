@@ -181,4 +181,5 @@
     <string name="userDetail">صارف کی تفصیلات</string>
     <string name="taskDetail">ٹاسک کی تفصیلات</string>
     <string name="notification">اطلاعات</string>
+    <string name="kanban_board">کانبان بورڈ</string>
 </resources>

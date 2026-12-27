@@ -3,7 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+<variable
+    name="user"
+    type="com.example.taskmanagement.user.User" />
     </data>
 <ScrollView
     android:layout_width="match_parent"
@@ -28,11 +30,9 @@
             android:src="@drawable/picture" />
 -->
 
-        <androidx.cardview.widget.CardView
+        <com.example.taskmanagement.CustomCardView
             android:layout_width="match_parent"
             android:layout_margin="12dp"
-            app:cardCornerRadius="4dp"
-
             android:layout_height="wrap_content">
             <LinearLayout
                 android:layout_width="match_parent"
@@ -60,7 +60,8 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingStart="20dp"/>
+                        android:paddingStart="20dp"
+                        android:text="@={user.name}"/>
                 </com.google.android.material.textfield.TextInputLayout>
                 <TextView
                     android:layout_width="match_parent"
@@ -80,7 +81,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
 
-                        android:paddingStart="20dp"/>
+                        android:paddingStart="20dp"
+                        android:text="@={user.email}"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -102,7 +104,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingStart="20dp"
-
+android:text="@={user.password}"
                         />
                 </com.google.android.material.textfield.TextInputLayout>
                 <TextView
@@ -123,7 +125,8 @@
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingStart="20dp"/>
+                        android:paddingStart="20dp"
+                        android:text="@={user.job_title}"/>
                 </com.google.android.material.textfield.TextInputLayout>
                 <TextView
                     android:text="@string/RBAC_Role"
@@ -194,7 +197,7 @@
 
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.example.taskmanagement.CustomCardView>
 
 
 

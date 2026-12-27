@@ -53,13 +53,14 @@ Fragment currentFragment;
     @Override
     public void onBindViewHolder(@NonNull TeamViewHolder holder, int position) {
 Team team=teams.get(position);
-holder.binding.teamName.setText(team.getName());
-if (team.getDepartment()!=null){
-    holder.binding.deparment.setText(team.getDepartment().getName());
-}
+holder.binding.setTeam(team);
+//holder.binding.teamName.setText(team.getName());
+//if (team.getDepartment()!=null){
+  //  holder.binding.deparment.setText(team.getDepartment().getName());
+//}
 
-holder.binding.details.setText(team.getDescription());
-holder.binding.teamLead.setText(team.getLead().getName());
+//holder.binding.details.setText(team.getDescription());
+//holder.binding.teamLead.setText(team.getLead().getName());
 holder.binding.optionbtn.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {

@@ -28,11 +28,11 @@
                     android:orientation="horizontal"
                     android:weightSum="2">
 
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="120dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="6dp"
+
                         android:layout_margin="12dp">
 
                         <LinearLayout
@@ -106,13 +106,13 @@
                             </LinearLayout>
 
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
 
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="120dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="6dp"
+
                         android:layout_margin="12dp">
 
                         <LinearLayout
@@ -180,7 +180,7 @@
                                 android:layout_height="wrap_content" />
 
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
                 </LinearLayout>
 
                 <LinearLayout
@@ -189,11 +189,11 @@
                     android:orientation="horizontal"
                     android:weightSum="2">
 
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="120dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="6dp"
+
                         android:layout_margin="12dp">
 
                         <LinearLayout
@@ -267,13 +267,12 @@
                             </LinearLayout>
 
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
 
-                    <androidx.cardview.widget.CardView
+                    <com.example.taskmanagement.CustomCardView
                         android:layout_width="0dp"
                         android:layout_height="120dp"
                         android:layout_weight="1"
-                        app:cardCornerRadius="6dp"
                         android:layout_margin="12dp">
 
                         <LinearLayout
@@ -341,15 +340,15 @@
                                 android:layout_height="wrap_content" />
 
                         </LinearLayout>
-                    </androidx.cardview.widget.CardView>
+                    </com.example.taskmanagement.CustomCardView>
 
                 </LinearLayout>
 
-                <androidx.cardview.widget.CardView
+                <com.example.taskmanagement.CustomCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="12dp"
-                    app:cardCornerRadius="6dp">
+                    >
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -393,13 +392,13 @@
                     </LinearLayout>
 
 
-                </androidx.cardview.widget.CardView>
+                </com.example.taskmanagement.CustomCardView>
 
-                <androidx.cardview.widget.CardView
+                <com.example.taskmanagement.CustomCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="12dp"
-                    app:cardCornerRadius="6dp">
+                   >
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -504,13 +503,13 @@
 
                         </androidx.recyclerview.widget.RecyclerView>
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.example.taskmanagement.CustomCardView>
 
-                <androidx.cardview.widget.CardView
+                <com.example.taskmanagement.CustomCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_margin="12dp"
-                    app:cardCornerRadius="6dp">
+                    >
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -612,7 +611,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"/>
                     </LinearLayout>
-                </androidx.cardview.widget.CardView>
+                </com.example.taskmanagement.CustomCardView>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 

@@ -50,16 +50,17 @@ Fragment currentFragment;
     @Override
     public void onBindViewHolder(@NonNull DepartmentViewHolder holder, int position) {
 TeamDepartment department=teamDepartments.get(position);
-holder.binding.departmentName.setText(department.getName());
-holder.binding.createdDate.setText(department.getFormatted_created_at());
-if (department.getDescription()!=null){
-    holder.binding.departmentDescription.setVisibility(View.VISIBLE);
-    holder.binding.departmentDescription.setText(department.getDescription());
-}else {
-    holder.binding.departmentDescription.setVisibility(View.GONE);
-}
+holder.binding.setDepartment(department);
+//holder.binding.departmentName.setText(department.getName());
+//holder.binding.createdDate.setText(department.getFormatted_created_at());
+//if (department.getDescription()!=null){
+  //  holder.binding.departmentDescription.setVisibility(View.VISIBLE);
+   // holder.binding.departmentDescription.setText(department.getDescription());
+//}else {
+ //   holder.binding.departmentDescription.setVisibility(View.GONE);
+//}
 
-holder.binding.teamCount.setText(String.valueOf(department.getTeams_count())+"Team");
+//holder.binding.teamCount.setText(String.valueOf(department.getTeams_count())+"Team");
 holder.binding.optionBtn.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {

@@ -27,6 +27,7 @@ FragmentAddDepartmentBinding binding;
 TeamViewModel teamViewModel;
 CustomMaterialDialogues materialDialogues;
 List<TeamDepartment>teamDepartments=new ArrayList<>();
+TeamDepartment department;
 int Id;
     String dialogueMessage;
     public AddDepartmentFragment() {
@@ -41,13 +42,17 @@ int Id;
         binding=FragmentAddDepartmentBinding.inflate(inflater,container,false);
         teamViewModel=new TeamViewModel(new TeamRepository());
         materialDialogues=new CustomMaterialDialogues(getContext());
+        department=new TeamDepartment();
+        binding.setDeparment(department);
 Bundle bundle=getArguments();
 if (bundle!=null){
     Id=bundle.getInt("id");
-    String nam=bundle.getString("name");
-    String discrip=bundle.getString("discription");
-    binding.title.getEditText().setText(nam);
-    binding.discription.getEditText().setText(discrip);
+   // String nam=bundle.getString("name");
+   // String discrip=bundle.getString("discription");
+    department.setName(bundle.getString("name"));
+    department.setDescription(bundle.getString("discription"));
+  //  binding.title.getEditText().setText(nam);
+   // binding.discription.getEditText().setText(discrip);
 
 }
 if (Id!=0){
@@ -56,8 +61,10 @@ if (Id!=0){
        binding.creatbtn.setOnClickListener(new View.OnClickListener() {
            @Override
            public void onClick(View v) {
-               String titl=binding.title.getEditText().getText().toString();
-               String discrip=binding.discription.getEditText().getText().toString();
+               String titl=department.getName();
+               String discrip=department.getDescription();
+               //String titl=binding.title.getEditText().getText().toString();
+               //String discrip=binding.discription.getEditText().getText().toString();
                DepartmentReq departmentReq=new DepartmentReq();
                departmentReq.setName(titl);
                departmentReq.setDescription(discrip);
@@ -84,6 +91,7 @@ if (Id!=0){
                            @Override
                            public void onError(String message) {
                                materialDialogues.DialogueDismiss();
+
                            }
                        });
                    }else {
@@ -99,6 +107,7 @@ if (Id!=0){
                            @Override
                            public void onError(String message) {
                                materialDialogues.ErrorDialogue(message);
+                               materialDialogues.DialogueDismiss();
                            }
                        });
                    }

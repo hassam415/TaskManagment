@@ -4,7 +4,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-
+<variable
+    name="deparment"
+    type="com.example.taskmanagement.team.TeamDepartment" />
     </data>
 
     <LinearLayout
@@ -14,11 +16,11 @@
         android:background="?attr/colorSurface"
         tools:context=".department.AddDepartmentFragment">
 
-        <androidx.cardview.widget.CardView
+        <com.example.taskmanagement.CustomCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="6dp"
-            app:cardCornerRadius="6dp">
+        >
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -39,11 +41,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
 
-                    android:hint="@string/Select_Department">
+                    android:hint="@string/creatDepart">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:text="@={deparment.name}"/>
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
@@ -64,6 +67,7 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
+                        android:text="@={deparment.description}"
                         android:layout_height="wrap_content" />
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -78,7 +82,7 @@
                     android:layout_marginTop="14dp" />
             </LinearLayout>
 
-        </androidx.cardview.widget.CardView>
+        </com.example.taskmanagement.CustomCardView>
 
     </LinearLayout>
 </layout>

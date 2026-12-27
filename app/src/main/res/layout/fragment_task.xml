@@ -4,9 +4,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <variable
+            name="task"
+            type="com.example.taskmanagement.task.Task" />
 
     </data>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
     <LinearLayout
@@ -61,7 +64,8 @@
             <com.google.android.material.textfield.TextInputEditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="40dp"/>
+                android:paddingStart="40dp"
+                android:text="@={task.title}"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -76,7 +80,8 @@
             <com.google.android.material.textfield.TextInputEditText
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="40dp"/>
+                android:paddingStart="40dp"
+                android:text="@={task.description}"/>
 
         </com.google.android.material.textfield.TextInputLayout>
         <LinearLayout
@@ -279,7 +284,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
-                android:paddingStart="40dp"/>
+                android:paddingStart="40dp"
+                android:text="@={task.estimated_hours}"/>
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
             android:text="@string/START_DATE"
@@ -305,7 +311,7 @@
                 android:layout_height="wrap_content"
                 android:paddingStart="40dp"
                 android:drawableTint="?attr/colorOnSurface"
-
+android:text="@={task.start_date}"
                 android:drawableEnd="@drawable/outline_calendar_month_24" />
         </com.google.android.material.textfield.TextInputLayout>
         <TextView
@@ -332,7 +338,7 @@
                 android:layout_height="wrap_content"
                 android:paddingStart="40dp"
                 android:drawableTint="?attr/colorOnSurface"
-
+android:text="@={task.due_date}"
                 android:drawableEnd="@drawable/outline_calendar_month_24"/>
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -345,6 +351,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
 
 </layout>

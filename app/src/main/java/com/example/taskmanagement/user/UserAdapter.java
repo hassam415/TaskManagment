@@ -61,9 +61,7 @@ Fragment currentFragment;
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         User user=userList.get(position);
-        holder.binding.name.setText(user.getName());
-        holder.binding.address.setText(user.getRole());
-        holder.binding.email.setText(user.getJob_title());
+      holder.binding.setUser(user);
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

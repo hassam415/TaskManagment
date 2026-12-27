@@ -1,5 +1,10 @@
 package com.example.taskmanagement.project;
 
+import androidx.databinding.ObservableArrayList;
+import androidx.databinding.ObservableField;
+import androidx.lifecycle.ViewModel;
+
+import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.task.Task;
 import com.example.taskmanagement.calendar.Calendar;
 import com.example.taskmanagement.callback.ResponseCallback;
@@ -7,15 +12,31 @@ import com.example.taskmanagement.report.Report;
 
 import java.util.List;
 
-public class ProjectViewModel {
+public class ProjectViewModel extends ViewModel {
 
     public ProjectRepository projectRepository;
-
+public ObservableArrayList<Project>projects=new ObservableArrayList<>();
+    public ObservableField<Boolean> isLoading=new ObservableField<Boolean>();
     public ProjectViewModel(ProjectRepository projectRepository) {
         this.projectRepository = projectRepository;
     }
-    public void getProjectList(ResponseCallback<List<Project>>responseCallback ){
-        projectRepository.getProjectList(responseCallback);
+    public void getProjectList(ResponseCallback<List<Project>> callback){
+        isLoading.set(true);
+        projectRepository.getProjectList(new ApiResponseCallback<List<Project>>() {
+            @Override
+            public void onSuccess(List<Project> data, String message) {
+                projects.clear();
+                projects.addAll(data);
+                isLoading.set(false);
+                callback.onSuccess(data, message);
+            }
+
+            @Override
+            public void onError(String message) {
+                callback.onError(message);
+                isLoading.set(false);
+            }
+        });
     }
     public void creatProject(ProjectRequest project, ResponseCallback<Project>responseCallback){
         projectRepository.createProject(project,responseCallback);

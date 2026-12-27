@@ -6,15 +6,20 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import androidx.databinding.Observable;
+import androidx.databinding.ObservableList;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.taskmanagement.AdminActivity;
+import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.MyBaseFragment;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.USerViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -28,7 +33,7 @@ public class UserListFragment extends MyBaseFragment {
     USerViewModel uSerViewModel;
     UserAdapter userAdapter;
 
-    List<User> userList = new ArrayList<>();
+    List<User> userList;
 
     AuthViewModel authViewModel;
     CustomMaterialDialogues materialDialogues;
@@ -45,26 +50,72 @@ public class UserListFragment extends MyBaseFragment {
 
     @Override
     public void initializeChildView(View view) {
-
+ViewModelFactory  viewModelFactory=new ViewModelFactory();
+authViewModel=new ViewModelProvider(this,viewModelFactory).get(AuthViewModel.class);
+userList=authViewModel.users;
         userrecyler = view.findViewById(R.id.userrecyeler);
         userbtn = view.findViewById(R.id.userbtn);
 
         userrecyler.setHasFixedSize(true);
 
-        userrecyler.setLayoutManager(
-                new LinearLayoutManager(requireContext())
-        );
+        userrecyler.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         userAdapter = new UserAdapter(requireContext(), userList,this);
         userrecyler.setAdapter(userAdapter);
-
         materialDialogues = new CustomMaterialDialogues(requireContext());
-
-        authViewModel = new AuthViewModel(new AuthRepository());
-
         ImageView filterBtn = requireActivity().findViewById(R.id.filterBtn);
         filterBtn.setVisibility(View.GONE);
+        authViewModel.users.addOnListChangedCallback(new ObservableList.OnListChangedCallback() {
+            @Override
+            public void onChanged(ObservableList sender) {
+                userAdapter.notifyDataSetChanged();
+            }
 
+            @Override
+            public void onItemRangeChanged(ObservableList sender, int positionStart, int itemCount) {
+                userAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeInserted(ObservableList sender, int positionStart, int itemCount) {
+                userAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeMoved(ObservableList sender, int fromPosition, int toPosition, int itemCount) {
+                userAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onItemRangeRemoved(ObservableList sender, int positionStart, int itemCount) {
+                userAdapter.notifyDataSetChanged();
+            }
+        });
+authViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropertyChangedCallback() {
+    @Override
+    public void onPropertyChanged(Observable sender, int propertyId) {
+        if (Boolean.TRUE.equals(authViewModel.isLoading.get())){
+            showProgressBar();
+        }else {
+            hideProgressBar();
+        }
+    }
+});
+if (userList.isEmpty()){
+    authViewModel.getCurrentUser(new ApiResponseCallback<List<User>>() {
+        @Override
+        public void onSuccess(List<User> data, String message) {
+            Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
+            showListMessage(data);
+            hideListErrorMessage();
+        }
+
+        @Override
+        public void onError(String message) {
+ShowListErorMessage(message);
+        }
+    });
+}
 userAdapter.setOnUserClick(new UserAdapter.OnUserClick() {
     @Override
     public void OnClick(User user, int position) {
@@ -76,14 +127,13 @@ userAdapter.setOnUserClick(new UserAdapter.OnUserClick() {
         bundle.putString("role",user.getRole());
         bundle.putInt("id",user.getId());
         fragment.setArguments(bundle);
-        getParentFragmentManager().beginTransaction().hide(UserListFragment.this).add(R.id.fragmentContainer,fragment).addToBackStack(null).commit();
+        getParentFragmentManager().beginTransaction().replace(R.id.fragmentContainer,fragment).addToBackStack(null).commit();
     }
 });
         userbtn.setOnClickListener(v -> {
 
             getParentFragmentManager()
-                    .beginTransaction().hide(this)
-                    .add(R.id.fragmentContainer, new UserFragment())
+                    .beginTransaction().replace(R.id.fragmentContainer,new UserFragment())
                     .addToBackStack(null)
                     .commit();
 
@@ -131,42 +181,14 @@ userAdapter.setOnUserClick(new UserAdapter.OnUserClick() {
         });
 
 
-        showProgressBar();
-
-        authViewModel.getCurrentUser(new ResponseCallback<List<User>>() {
-
-            @Override
-            public void onSuccess(List<User> data, String message) {
-
-                hideProgressBar();
-
-                userList.clear();
-
-                if (data != null) {
-                    userList.addAll(data);
-                }
-                showListMessage(userList);
-
-                userAdapter.notifyDataSetChanged();
-            }
-
-            @Override
-            public void onError(String message) {
-
-                hideProgressBar();
-                ShowListErorMessage(message);
-            }
-        });
     }
 
     @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (!hidden){
-            ((AdminActivity) requireActivity()).setToolbarText(
-                    getResources().getString(R.string.User_Managment)
-            );
-        }
+    public void onResume() {
+        super.onResume();
+        ((AdminActivity) requireActivity()).setToolbarText(
+                getResources().getString(R.string.User_Managment)
+        );
     }
 
 

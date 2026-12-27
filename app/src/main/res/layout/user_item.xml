@@ -3,6 +3,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
+        <variable
+            name="user"
+            type="com.example.taskmanagement.user.User" />
     </data>
 
     <LinearLayout
@@ -11,10 +14,9 @@
         android:orientation="vertical"
        >
 
-        <androidx.cardview.widget.CardView
+        <com.example.taskmanagement.CustomCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="14dp"
             android:layout_marginHorizontal="8dp"
             android:layout_marginVertical="6dp"
            >
@@ -36,6 +38,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="start"
                         android:text="User Name"
+                        text="@{user.name}"
                         android:textColor="@color/user_name_color"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -61,22 +64,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="user@email.com"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="14sp" />
-
-                <!-- Address -->
-                <TextView
-                    android:id="@+id/address"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="User Address"
+                    text="@{user.email}"
                     android:textColor="?attr/colorOnSurface"
                     android:textSize="14sp" />
 
             </LinearLayout>
 
-        </androidx.cardview.widget.CardView>
+        </com.example.taskmanagement.CustomCardView>
 
     </LinearLayout>
 

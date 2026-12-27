@@ -9,6 +9,7 @@ import com.example.taskmanagement.TaskDetailAdapter;
 import com.example.taskmanagement.TaskRepository;
 import com.example.taskmanagement.TaskViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
+import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.ActivityTaskHistoryBinding;
 
 import java.util.ArrayList;
@@ -22,8 +23,10 @@ TaskViewModel taskViewModel;
 List<Task>taskList=new ArrayList<>();
     TaskDetailAdapter taskDetailAdapter;
 ApiTaskViewModel apiTaskViewModel;
+CustomMaterialDialogues materialDialogues;
     @Override
     public String gettoolbartitle() {
+
         return "Task Activity";
     }
 
@@ -40,18 +43,22 @@ ApiTaskViewModel apiTaskViewModel;
         apiTaskViewModel=new ApiTaskViewModel(new ApiTaskRepository());
       //  binding.taskrecyler.setAdapter(taskDetailAdapter);
         taskViewModel =new TaskViewModel(new TaskRepository());
+        materialDialogues=new CustomMaterialDialogues(this);
         String id=getIntent().getStringExtra("Activityid");
         if (id!=null){
+            materialDialogues.LoadingDailogue();
             apiTaskViewModel.getTaskActivity(id, new ResponseCallback<List<TaskActivity>>() {
                 @Override
                 public void onSuccess(List<TaskActivity> data, String message) {
+                    materialDialogues.DialogueDismiss();
                     taskActivities.addAll(data);
                     taskhistoryAdapter.notifyDataSetChanged();
                 }
 
                 @Override
                 public void onError(String message) {
-
+                    materialDialogues.ErrorDialogue(message);
+                    materialDialogues.DialogueDismiss();
                 }
             });
           //  taskViewModel.getTaskActivity(id, new ResponseCallback<List<TaskActivity>>() {

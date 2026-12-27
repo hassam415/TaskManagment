@@ -23,11 +23,9 @@
 
 
             <!-- Profile Header -->
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/darknavey">
 
                 <LinearLayout
@@ -100,7 +98,7 @@
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
             <!-- Profile Details -->
             <TextView
@@ -114,11 +112,10 @@
                 android:textStyle="bold" />
 
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="6dp"
+
                 app:cardUseCompatPadding="true"
 
                 >
@@ -174,15 +171,13 @@
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
+            </com.example.taskmanagement.CustomCardView>
+            <com.example.taskmanagement.CustomCardView
                 android:id="@+id/langnuagecard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardElevation="6dp"
                 app:cardUseCompatPadding="true"
-
-                app:cardCornerRadius="8dp">
+                >
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -212,15 +207,15 @@
                         android:layout_height="wrap_content"
                         />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView
+            </com.example.taskmanagement.CustomCardView>
+            <com.example.taskmanagement.CustomCardView
                 android:id="@+id/themecard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
 
-                app:cardElevation="6dp"
+
                 app:cardUseCompatPadding="true"
-                app:cardCornerRadius="8dp">
+               >
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
@@ -250,15 +245,13 @@
                         android:layout_height="wrap_content"
                         />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.example.taskmanagement.CustomCardView
                 android:id="@+id/paswordcard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
 app:cardUseCompatPadding="true"
-
-                app:cardCornerRadius="8dp"
 
                 >
                 <LinearLayout
@@ -275,7 +268,7 @@ app:cardUseCompatPadding="true"
                         android:layout_height="wrap_content"
                         android:text="Change Password"/>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.example.taskmanagement.CustomCardView>
             <!-- Edit Profile Button -->
             <FrameLayout
                 android:layout_width="match_parent"

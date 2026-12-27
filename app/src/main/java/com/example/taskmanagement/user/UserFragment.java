@@ -4,7 +4,9 @@ import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,6 +17,7 @@ import android.widget.Toast;
 import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.R;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.task.Team;
 import com.example.taskmanagement.USerViewModel;
 import com.example.taskmanagement.callback.ResponseCallback;
@@ -48,6 +51,7 @@ public class UserFragment extends Fragment {
     private String editStatus = "";
 String dialogueMessage;
     private ArrayList<Integer> editTeamIds = new ArrayList<>();
+    User user;
 private ActivityResultLauncher<String> cameraLaucnher;
     public UserFragment() {
         // Required empty public constructor
@@ -57,11 +61,14 @@ private ActivityResultLauncher<String> cameraLaucnher;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
+ViewModelFactory viewModelFactory=new ViewModelFactory();
+authViewModel=new ViewModelProvider(this,viewModelFactory).get(AuthViewModel.class);
         binding= FragmentUserBinding.inflate(inflater,container,false);
         apiTaskViewModel=new ApiTaskViewModel(new ApiTaskRepository());
-        authViewModel=new AuthViewModel(new AuthRepository());
+
         CustomMaterialDialogues materialDialogues=new CustomMaterialDialogues(getContext());
+        user=new User();
+        binding.setUser(user);
        // auth = FirebaseAuth.getInstance();
 
        // uSerViewModel = new USerViewModel(new UserRepository());
@@ -83,17 +90,20 @@ private ActivityResultLauncher<String> cameraLaucnher;
         Bundle bundle=getArguments();
         if (bundle!=null){
             editUserId=bundle.getInt("Id");
-            String name=bundle.getString("name");
-            String email=bundle.getString("email");
-            String pass=bundle.getString("password");
+            user.setName(bundle.getString("name"));
+            user.setEmail(bundle.getString("email"));
+            user.setJob_title(bundle.getString("job"));
+           // String name=bundle.getString("name");
+           // String email=bundle.getString("email");
+           // String pass=bundle.getString("password");
             editStatus=bundle.getString("status");
-            String jobb=bundle.getString("job");
+           // String jobb=bundle.getString("job");
             editRoleId = bundle.getInt("role", -1);
             Log.d("ROLE_DEBUG", "Received Role ID: " + editRoleId);
-            binding.userName.getEditText().setText(name);
-            binding.email.getEditText().setText(email);
-            binding.password.getEditText().setText(pass);
-            binding.jobTitle.getEditText().setText(jobb);
+           // binding.userName.getEditText().setText(name);
+          //  binding.email.getEditText().setText(email);
+          //  binding.password.getEditText().setText(pass);
+           // binding.jobTitle.getEditText().setText(jobb);
 
             editTeamIds = bundle.getIntegerArrayList("team_ids");
 
@@ -149,19 +159,22 @@ private ActivityResultLauncher<String> cameraLaucnher;
         });
 
         binding.savebtn.setOnClickListener(v -> {
-            String name = binding.userName.getEditText().getText().toString();
-            String password1 = binding.password.getEditText().getText().toString();
-            String email1 = binding.email.getEditText().getText().toString();
-            String jobtitle = binding.jobTitle.getEditText().getText().toString();
+            String name=user.getName();
+            String password1=user.getPassword();
+            String jobtitle=user.getJob_title();
+            String email1=user.getEmail();
+          //  String name = binding.userName.getEditText().getText().toString();
+          //  String password1 = binding.password.getEditText().getText().toString();
+          //  String email1 = binding.email.getEditText().getText().toString();
+          //  String jobtitle = binding.jobTitle.getEditText().getText().toString();
 
             String selectedRole = binding.roleSpinner.getText().toString().trim();
             String selectedStatus = binding.statusSpinner.getText().toString().trim();
 
-            if (name.isEmpty() || email1.isEmpty()
-                    || selectedRole.isEmpty() || selectedStatus.isEmpty()) {
+            if (TextUtils.isEmpty(name) ||TextUtils.isEmpty(email1)
+                    || TextUtils.isEmpty(selectedRole) ||TextUtils.isEmpty(selectedStatus)||TextUtils.isEmpty(password1)||TextUtils.isEmpty(jobtitle)||selectedTeamId==null) {
 
-                Toast.makeText(requireContext(),
-                        "Please fill required fields", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Please fill required fields", Toast.LENGTH_SHORT).show();
                 return;
             }
 

@@ -1,5 +1,8 @@
 package com.example.taskmanagement.department;
 
+import androidx.databinding.Observable;
+import androidx.databinding.ObservableList;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.view.View;
@@ -9,6 +12,8 @@ import android.widget.Toast;
 import com.example.taskmanagement.AdminActivity;
 import com.example.taskmanagement.MyBaseFragment;
 import com.example.taskmanagement.R;
+import com.example.taskmanagement.callback.ApiResponseCallback;
+import com.example.taskmanagement.factory.ViewModelFactory;
 import com.example.taskmanagement.team.TeamDepartment;
 import com.example.taskmanagement.team.TeamRepository;
 import com.example.taskmanagement.team.TeamViewModel;
@@ -23,7 +28,7 @@ import java.util.List;
 public class DepartmentFragment extends MyBaseFragment {
 FragmentDepartmentBinding binding;
 TeamViewModel teamViewModel;
-List<TeamDepartment>teamDepartments=new ArrayList<>();
+List<TeamDepartment>teamDepartments;
 DepartmentAdapter departmentAdapter;
 CustomMaterialDialogues materialDialogues;
     public DepartmentFragment() {
@@ -39,30 +44,69 @@ CustomMaterialDialogues materialDialogues;
     @Override
     public void initializeChildView(View view) {
 binding=FragmentDepartmentBinding.bind(view);
+        ViewModelFactory viewModelFactory=new ViewModelFactory();
+        teamViewModel=new ViewModelProvider(this,viewModelFactory).get(TeamViewModel.class);
 binding.departmentList.setHasFixedSize(true);
         binding.departmentList.setLayoutManager(new LinearLayoutManager(getContext()));
+        teamDepartments=teamViewModel.departments;
         departmentAdapter=new DepartmentAdapter(getContext(),teamDepartments,this);
         binding.departmentList.setAdapter(departmentAdapter);
         ImageView filterBtn=requireActivity().findViewById(R.id.filterBtn);
         filterBtn.setVisibility(View.GONE);
         materialDialogues=new CustomMaterialDialogues(getContext());
-teamViewModel=new TeamViewModel(new TeamRepository());
-showProgressBar();
-teamViewModel.getDepartment(new ResponseCallback<List<TeamDepartment>>() {
+
+teamViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropertyChangedCallback() {
     @Override
-    public void onSuccess(List<TeamDepartment> data, String message) {
-        hideProgressBar();
-        teamDepartments.clear();
-        teamDepartments.addAll(data);
+    public void onPropertyChanged(Observable sender, int propertyId) {
+        if (Boolean.TRUE.equals(teamViewModel.isLoading.get())){
+            showProgressBar();
+        }else {
+            hideProgressBar();
+        }
+    }
+});
+teamViewModel.departments.addOnListChangedCallback(new ObservableList.OnListChangedCallback() {
+    @Override
+    public void onChanged(ObservableList sender) {
         departmentAdapter.notifyDataSetChanged();
-        showListMessage(teamDepartments);
     }
 
     @Override
-    public void onError(String message) {
-ShowListErorMessage(message);
+    public void onItemRangeChanged(ObservableList sender, int positionStart, int itemCount) {
+        departmentAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onItemRangeInserted(ObservableList sender, int positionStart, int itemCount) {
+        departmentAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onItemRangeMoved(ObservableList sender, int fromPosition, int toPosition, int itemCount) {
+        departmentAdapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public void onItemRangeRemoved(ObservableList sender, int positionStart, int itemCount) {
+        departmentAdapter.notifyDataSetChanged();
     }
 });
+if (teamDepartments.isEmpty()){
+    teamViewModel.getDepartment(new ApiResponseCallback<List<TeamDepartment>>() {
+        @Override
+        public void onSuccess(List<TeamDepartment> data, String message) {
+            Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
+            showListMessage(data);
+            hideListErrorMessage();
+        }
+
+        @Override
+        public void onError(String message) {
+ShowListErorMessage(message);
+        }
+    });
+}
+
 departmentAdapter.setOnDeletBtnClick(new DepartmentAdapter.OnDeletBtnClick() {
     @Override
     public void OnClick(int DepartmentId, int position) {
@@ -92,17 +136,16 @@ hideProgressBar();
 binding.addbtn.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {
-        getParentFragmentManager().beginTransaction().hide(DepartmentFragment.this).add(R.id.fragmentContainer,new AddDepartmentFragment()).addToBackStack(null).commit();
+        getParentFragmentManager().beginTransaction().replace(R.id.fragmentContainer,new AddDepartmentFragment()).addToBackStack(null).commit();
     }
 });
 
     }
 
     @Override
-    public void onHiddenChanged(boolean hidden) {
-        super.onHiddenChanged(hidden);
-        if (!hidden){
-            ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.department));
-        }
+    public void onResume() {
+        super.onResume();
+        ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.department));
     }
+
 }

@@ -26,6 +26,7 @@
             android:layout_gravity="start"
             android:fitsSystemWindows="true"
             app:headerLayout="@layout/drawar_header"
+            android:background="?attr/colorSurface"
             app:menu="@menu/main_menu">
 
         </com.google.android.material.navigation.NavigationView>

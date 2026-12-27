@@ -51,22 +51,18 @@ Fragment currentFragment;
     @Override
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
 Project project=projects.get(position);
-holder.binding.projectName.setText(project.getName());
-holder.binding.projectDescription.setText(project.getDescription());
-holder.binding.projectStatus.setText(project.getStatus().getLabel());
-holder.binding.projectInitials.setText(project.getKey());
-holder.binding.completedTasks.setText(project.getCompleted_tasks_count()+"/"+project.getTasks_count()+"task completed");
-holder.binding.progressPercent.setText(project.getProgress_percentage()+"%");
-        if (project.getTeam() != null) {
-            holder.binding.projectTeam.setText(project.getTeam().getName());
-        } else {
-            holder.binding.projectTeam.setText("No Team");
-        }
-        if (project.getLead()!=null){
-            holder.binding.projectLead.setText(project.getLead().getName());
-        }else {
-            holder.binding.projectLead.setText("No Project Lead");
-        }
+
+holder.binding.setProject(project);
+     //   if (project.getTeam() != null) {
+       //     holder.binding.projectTeam.setText(project.getTeam().getName());
+      //  } else {
+        //    holder.binding.projectTeam.setText("No Team");
+       // }
+       // if (project.getLead()!=null){
+        //    holder.binding.projectLead.setText(project.getLead().getName());
+       // }else {
+         //   holder.binding.projectLead.setText("No Project Lead");
+      //  }
 
         double progress=project.getProgress_percentage();
         holder.binding.projectProgress.setMax(100);

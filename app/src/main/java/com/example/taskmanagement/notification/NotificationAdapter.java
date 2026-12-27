@@ -42,8 +42,7 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationViewHo
     @Override
     public void onBindViewHolder(@NonNull NotificationViewHolder holder, int position) {
         Notification_Entity notificationEntity = notificationEntityList.get(position);
-        holder.binding.time.setText(String.valueOf(notificationEntity.getReceviedAt()));
-        holder.binding.title.setText(notificationEntity.getTitle());
+        holder.binding.setNotification(notificationEntity);
         holder.binding.deiscription.setText(notificationEntity.getBody());
         if (notificationEntity.isRead()) {
             holder.binding.getRoot().setBackgroundColor(Color.WHITE);
