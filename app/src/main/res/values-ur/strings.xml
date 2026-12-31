@@ -181,5 +181,15 @@
     <string name="userDetail">صارف کی تفصیلات</string>
     <string name="taskDetail">ٹاسک کی تفصیلات</string>
     <string name="notification">اطلاعات</string>
+    <string name="filter">فلٹر</string>
     <string name="kanban_board">کانبان بورڈ</string>
+    <string name="time_tracking">ٹائم ٹریکنگ اور اسٹاپ واچ</string>
+    <string name="live_stopwatch">لائیو ٹاسک اسٹاپ واچ</string>
+    <string name="actual_hours">درج شدہ اصل گھنٹے</string>
+    <string name="estimated_hours">تخمینی گھنٹے</string>
+    <string name="log_work_hours">کام کے گھنٹے خود درج کریں</string>
+    <string name="hours_work">کام کے گھنٹے*</string>
+    <string name="date">تاریخ</string>
+    <string name="description_worknote">تفصیل / کام کا نوٹ</string>
+    <string name="detail_the_task">مکمل کیے گئے ٹاسکس، فکسز یا ڈیلیوریبلز کی تفصیل لکھیں..</string>
 </resources>

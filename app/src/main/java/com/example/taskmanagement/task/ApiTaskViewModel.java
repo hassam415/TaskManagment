@@ -2,6 +2,7 @@ package com.example.taskmanagement.task;
 
 import static android.content.ContentValues.TAG;
 
+import android.content.Intent;
 import android.util.Log;
 
 import androidx.databinding.ObservableArrayList;
@@ -35,9 +36,9 @@ public class ApiTaskViewModel extends ViewModel {
         apiTaskRepository.creatTask(task, selectedUserIds, callback);
     }
 
-    public void getTasks(int page,ResponseCallback<List<Task>>responseCallback) {
+    public void getTasks(int page, String search, String status, String prioirty, Integer projectId, Integer teamid, ResponseCallback<List<Task>>responseCallback) {
         isLoading.set(true);
-        apiTaskRepository.getTask(page, new ApiResponseCallback<>() {
+        apiTaskRepository.getTask(page,search,status,prioirty,projectId,teamid, new ApiResponseCallback<>() {
             @Override
             public void onSuccess(PaginateResponse<Task> data, String message) {
                 tasks.addAll(data.getData());

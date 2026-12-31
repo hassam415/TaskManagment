@@ -98,4 +98,10 @@ public class AuthViewModel extends ViewModel {
     public void adminUpdatePassword(int id, PasswordRequest passwordRequest, ResponseCallback<User> responseCallback) {
         authRepository.adminChangePassword(id, passwordRequest, responseCallback);
     }
+    public void deleteDeviceToken(
+            String token,
+            ResponseCallback<String> callback) {
+
+        authRepository.deleteDeviceToken(token, callback);
+    }
 }

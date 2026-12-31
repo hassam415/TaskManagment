@@ -105,53 +105,35 @@ public class ProfileFragment extends Fragment {
 
                         binding.progressloader.setVisibility(View.VISIBLE);
 
-                        FirebaseMessaging.getInstance().getToken()
-                                .addOnCompleteListener(task -> {
 
-                                    if (!task.isSuccessful()) {
-                                        binding.progressloader.setVisibility(View.GONE);
-                                        materialDialogues.ErrorDialogue(
-                                                "Unable to get FCM token"
-                                        );
-                                        return;
+                        String fcmToken = ApiSesson.getFCMToken(requireContext());
+
+                        if (fcmToken == null || fcmToken.isEmpty()) {
+                            logoutUser();
+                            return;
+                        }
+
+
+                        authViewModel.deleteDeviceToken(
+                                fcmToken,
+                                new ResponseCallback<String>() {
+
+                                    @Override
+                                    public void onSuccess(String data, String message) {
+                                        Log.d(TAG, "FCM token deleted successfully");
+
+                                        logoutUser();
                                     }
 
-                                    token = task.getResult();
+                                    @Override
+                                    public void onError(String message) {
+                                        Log.e(TAG, "FCM deletion failed: " + message);
 
-                                    authViewModel.logout(token, new ResponseCallback<LogoutResponse>() {
-
-                                        @Override
-                                        public void onSuccess(LogoutResponse data, String message) {
-                                            Log.d(TAG, "OnLogout Token: " + token);
-                                            FirebaseMessaging.getInstance().deleteToken();
-                                            binding.progressloader.setVisibility(View.GONE);
-
-                                            ApiSesson.clearSession(requireContext());
-
-                                            Toast.makeText(requireContext(),
-                                                    "Logout", Toast.LENGTH_SHORT).show();
-
-                                            Intent intent = new Intent(
-                                                    requireActivity(),
-                                                    LoginActivity.class
-                                            );
-
-                                            intent.setFlags(
-                                                    Intent.FLAG_ACTIVITY_NEW_TASK |
-                                                            Intent.FLAG_ACTIVITY_CLEAR_TASK
-                                            );
-
-                                            startActivity(intent);
-                                        }
-
-                                        @Override
-                                        public void onError(String message) {
-
-                                            binding.progressloader.setVisibility(View.GONE);
-                                            materialDialogues.ErrorDialogue(message);
-                                        }
-                                    });
-                                });
+                                       
+                                        logoutUser();
+                                    }
+                                }
+                        );
                     },
 
                     no -> {
@@ -269,6 +251,52 @@ public class ProfileFragment extends Fragment {
     public void onResume() {
         super.onResume();
         ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.profile));
+    }
+    private void logoutUser() {
+
+        String token = ApiSesson.getFCMToken(requireContext());
+
+        if (token == null) {
+            token = "";
+        }
+
+        authViewModel.logout(token, new ResponseCallback<LogoutResponse>() {
+
+            @Override
+            public void onSuccess(LogoutResponse data, String message) {
+
+                binding.progressloader.setVisibility(View.GONE);
+
+                FirebaseMessaging.getInstance().deleteToken();
+
+                ApiSesson.clearSession(requireContext());
+
+                Toast.makeText(
+                        requireContext(),
+                        "Logout",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+                Intent intent = new Intent(
+                        requireActivity(),
+                        LoginActivity.class
+                );
+
+                intent.setFlags(
+                        Intent.FLAG_ACTIVITY_NEW_TASK |
+                                Intent.FLAG_ACTIVITY_CLEAR_TASK
+                );
+
+                startActivity(intent);
+            }
+
+            @Override
+            public void onError(String message) {
+
+                binding.progressloader.setVisibility(View.GONE);
+                materialDialogues.ErrorDialogue(message);
+            }
+        });
     }
 
 }

@@ -77,14 +77,14 @@ List<Comment>commentList=new ArrayList<>();
              loader.setVisibility(View.GONE);
          }
      });
-     customimg.setOnImageClick(new CustomImagView.OnImageClick() {
-         @Override
-         public void OnClick(String imagUrl) {
-             Intent intent=new Intent(getContext(), PhotoZoomActivity.class);
-             intent.putExtra("ImageUrl",imagUrl);
-             startActivity(intent);
-         }
-     });
+    // customimg.setOnImageClick(new CustomImagView.OnImageClick() {
+      //   @Override
+        // public void OnClick(String imagUrl) {
+          //   Intent intent=new Intent(getContext(), PhotoZoomActivity.class);
+            // intent.putExtra("ImageUrl",imagUrl);
+            // startActivity(intent);
+        // }
+    // });
      commentsViewModel.getList(id, new ResponseCallback<List<Comment>>() {
          @Override
          public void onSuccess(List<Comment> data, String message) {

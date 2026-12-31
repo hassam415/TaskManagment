@@ -10,6 +10,7 @@ public class ApiSesson {
     private static final String PRE_NAME = "AppSession";
     private static final String TOKEN_KEY = "access_token";
     private static final String USER_ID_KEY="user_id";
+    private static final String FCM_TOKEN_KEY="fcm_token";
 
     // Retrofit interceptor ke liye
     public static String getAccess_Token() {
@@ -44,11 +45,15 @@ public class ApiSesson {
     public static void clearSession(Context context) {
 
         access_Token = null;
+        userId = -1;
 
         SharedPreferences sharedPreferences =
                 context.getSharedPreferences(PRE_NAME, Context.MODE_PRIVATE);
 
-        sharedPreferences.edit().clear().apply();
+        sharedPreferences.edit()
+                .remove(TOKEN_KEY)
+                .remove(USER_ID_KEY)
+                .apply();
     }
     public static void setUserId(Context context,int id){
         userId=id;
@@ -59,5 +64,34 @@ public class ApiSesson {
         SharedPreferences sharedPreferences=context.getSharedPreferences(PRE_NAME,Context.MODE_PRIVATE);
         userId=sharedPreferences.getInt(USER_ID_KEY,-1);
         return userId;
+    }
+
+    public static void saveFCMToken(Context context, String token) {
+
+        SharedPreferences sharedPreferences =
+                context.getSharedPreferences(PRE_NAME, Context.MODE_PRIVATE);
+
+        sharedPreferences.edit()
+                .putString(FCM_TOKEN_KEY, token)
+                .apply();
+    }
+
+
+    public static String getFCMToken(Context context) {
+
+        SharedPreferences sharedPreferences =
+                context.getSharedPreferences(PRE_NAME, Context.MODE_PRIVATE);
+
+        return sharedPreferences.getString(FCM_TOKEN_KEY, null);
+    }
+
+    public static void clearFCMToken(Context context) {
+
+        SharedPreferences sharedPreferences =
+                context.getSharedPreferences(PRE_NAME, Context.MODE_PRIVATE);
+
+        sharedPreferences.edit()
+                .remove(FCM_TOKEN_KEY)
+                .apply();
     }
 }

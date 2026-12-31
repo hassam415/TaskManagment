@@ -130,8 +130,8 @@ public class ApiTaskRepository {
         });
     }
 
-    public void getTask(int page, ResponseCallback<PaginateResponse<Task>> taskCallBack) {
-        apiService.getTasks(page).enqueue(new Callback<>() {
+    public void getTask(int page,String search,String status,String prioirty,Integer projectId,Integer teamid, ResponseCallback<PaginateResponse<Task>> taskCallBack) {
+        apiService.getTasks(page,search,status,prioirty,projectId,teamid).enqueue(new Callback<>() {
             @Override
             public void onResponse(Call<PaginateResponse<Task>> call, Response<PaginateResponse<Task>> response) {
                 if (response.body() != null) {

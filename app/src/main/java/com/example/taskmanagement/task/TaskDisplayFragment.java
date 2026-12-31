@@ -2,16 +2,26 @@ package com.example.taskmanagement.task;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.icu.text.SimpleDateFormat;
+import android.icu.util.TimeZone;
+import android.net.ParseException;
 import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -41,14 +51,27 @@ import com.example.taskmanagement.StatusRepository;
 import com.example.taskmanagement.StatusViewModel;
 import com.example.taskmanagement.TaskRepository;
 import com.example.taskmanagement.TaskViewModel;
+import com.example.taskmanagement.callback.ApiResponseCallback;
 import com.example.taskmanagement.callback.ResponseCallback;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskDisplayBinding;
+import com.example.taskmanagement.factory.ViewModelFactory;
+import com.example.taskmanagement.timeworkload.ActiveTime;
+import com.example.taskmanagement.timeworkload.ManualTimeLogRequest;
+import com.example.taskmanagement.timeworkload.ServerClock;
+import com.example.taskmanagement.timeworkload.StartTimerRequest;
+import com.example.taskmanagement.timeworkload.StopTimeRequest;
+import com.example.taskmanagement.timeworkload.TimeAdapter;
+import com.example.taskmanagement.timeworkload.TimeLogResponse;
+import com.example.taskmanagement.timeworkload.TimeLogs;
+import com.example.taskmanagement.timeworkload.TimelogViewModel;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;
 import com.example.taskmanagement.user.User;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
@@ -56,12 +79,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 
 public class TaskDisplayFragment extends Fragment {
-
-
 
     public static TaskDisplayFragment getInstance(String id){
         TaskDisplayFragment fragment = new TaskDisplayFragment();
@@ -74,14 +98,18 @@ public class TaskDisplayFragment extends Fragment {
 
         return fragment;
     }
-
+TimeAdapter timeAdapter;
     FragmentTaskDisplayBinding binding;
     TaskViewModel taskViewModel;
     CommentAdapter commentsAdapter;
     List<Comment> commentList = new ArrayList<>();
     String id;
     AuthViewModel authViewModel;
+    private Handler timeHandler=new Handler(Looper.getMainLooper());
+    private long startTimeMillis=0;
+    private boolean isTimerRunning=false;
     CommentViewModel commentsViewModel;
+    String startDate;
     ArrayAdapter<String> statusAdapter;
     List<Status> statusList = new ArrayList<>();
     StatusViewModel statusViewModel;
@@ -109,6 +137,8 @@ public class TaskDisplayFragment extends Fragment {
     List<StatusTransition> transitions = new ArrayList<>();
     CustomMaterialDialogues materialDialogues;
     File selectedFile;
+    TimelogViewModel timelogViewModel;
+List<TimeLogs>timeLogs=new ArrayList<>();
     ActivityResultLauncher<Intent> cameraLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.StartActivityForResult(),
@@ -173,7 +203,28 @@ public class TaskDisplayFragment extends Fragment {
                         }
                     }
             );
+    private final Runnable timerRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (!isTimerRunning || binding == null) {
+                return;
+            }
 
+            long elapsedMilli = Math.max(0, ServerClock.now() - startTimeMillis);
+
+            int totalSecond = (int) (elapsedMilli / 1000);
+            int hours = totalSecond / 3600;
+            int minutes = (totalSecond % 3600) / 60;
+            int seconds = totalSecond % 60;
+
+            binding.timerCounter.setText(
+                    String.format(Locale.getDefault(), "%02d:%02d:%02d",
+                            hours, minutes, seconds)
+            );
+
+            timeHandler.postDelayed(this, 1000);
+        }
+    };
     public TaskDisplayFragment() {
         // Required empty public constructor
     }
@@ -185,6 +236,8 @@ public class TaskDisplayFragment extends Fragment {
 
         binding = FragmentTaskDisplayBinding.inflate(inflater, container, false);
         statusViewModel = new StatusViewModel(new StatusRepository());
+        ViewModelFactory viewModelFactory=new ViewModelFactory();
+        timelogViewModel=new ViewModelProvider(this,viewModelFactory).get(TimelogViewModel.class);
         categoryViewModel = new CategoryViewModel(new CategoryRepository());
         binding.checkListReycler.setHasFixedSize(true);
         binding.checkListReycler.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -193,6 +246,10 @@ public class TaskDisplayFragment extends Fragment {
         authViewModel = new AuthViewModel(new AuthRepository());
         apiTaskViewModel = new ApiTaskViewModel(new ApiTaskRepository());
         statusApiRepository = new StatusApiRepository();
+        binding.timeLogsRecycler.setHasFixedSize(true);
+        binding.timeLogsRecycler.setLayoutManager(new LinearLayoutManager(getContext()));
+        timeAdapter=new TimeAdapter(getContext(),timeLogs);
+        binding.timeLogsRecycler.setAdapter(timeAdapter);
         priorityRepository = new PriorityRepository();
         categoryApiRepository = new CategoryApiRepository();
         materialDialogues = new CustomMaterialDialogues(getContext());
@@ -216,7 +273,127 @@ public class TaskDisplayFragment extends Fragment {
         if (bundle != null) {
             id = bundle.getString("Id");
         }
+        binding.runningbtn.setVisibility(View.GONE);
 
+timelogViewModel.getTimeLogs(id, new ApiResponseCallback<TimeLogResponse>() {
+    @Override
+    public void onSuccess(TimeLogResponse data, String message) {
+        timeLogs.clear();
+        timeLogs.addAll(data.getData());
+        timeAdapter.notifyDataSetChanged();
+        binding.actualhours.setText("total record efforts :"+data.getActual_hours());
+        binding.worklodText.setText("WorkLogs & Time Sheet("+timeLogs.size()+")");
+        Log.d("API", "onSuccess: "+data.getActual_hours());
+        String actualhours = String.format(Locale.US, "%.2f", data.getActual_hours());
+        binding.totalLoggedHours.setText(actualhours);
+        ActiveTime activeTime=data.getActive_timer();
+
+
+        if (activeTime!=null){
+            startTimeMillis=convertStartedAtToMillis(activeTime.getStarted_at());
+            if (startTimeMillis>0){
+                isTimerRunning=true;
+
+                binding.stopBtn.setVisibility(View.VISIBLE);
+                binding.runningbtn.setVisibility(View.VISIBLE);
+                binding.btnlayout.setVisibility(View.GONE);
+
+                timeHandler.removeCallbacks(timerRunnable);
+                timeHandler.post(timerRunnable);
+            }else {
+                isTimerRunning = false;
+
+                timeHandler.removeCallbacks(timerRunnable);
+
+                binding.timerCounter.setText("00:00:00");
+
+                binding.stopBtn.setVisibility(View.GONE);
+                binding.runningbtn.setVisibility(View.GONE);
+                binding.btnlayout.setVisibility(View.VISIBLE);
+            }
+        }
+    }
+
+    @Override
+    public void onError(String message) {
+        Log.d("", "onError: "+message);
+    }
+});
+
+        binding.startTimerBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                StartTimerRequest startTimerRequest=new StartTimerRequest();
+                timelogViewModel.startTime(id, startTimerRequest, new ApiResponseCallback<ActiveTime>() {
+                    @Override
+                    public void onSuccess(ActiveTime data, String message) {
+                        startTimeMillis = convertStartedAtToMillis(data.getStarted_at());
+                        Log.d("Timer", "API started_at: " + data.getStarted_at());
+                        Log.d("Timer", "started_at=" + data.getStarted_at()
+                                + " start=" + startTimeMillis
+                                + " now=" + System.currentTimeMillis());
+                        isTimerRunning = true;
+                        timeHandler.removeCallbacks(timerRunnable);
+                        timeHandler.post(timerRunnable);
+                        startbtnUi(data.getFormatted_started_at());
+
+                        Log.d("Timer", "Converted time: " + startTimeMillis);
+                        Log.d("Timer", "Current time: " + System.currentTimeMillis());
+                        Log.d("Timer", "Difference: " +
+                                (System.currentTimeMillis() - startTimeMillis));
+
+
+                    }
+
+                    @Override
+                    public void onError(String message) {
+
+                    }
+                });
+
+            }
+        });
+        binding.stopBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                StopTimeRequest stopTimeRequest=new StopTimeRequest();
+                timelogViewModel.stopTime(id, stopTimeRequest, new ApiResponseCallback<TimeLogs>() {
+                    @Override
+                    public void onSuccess(TimeLogs data, String message) {
+
+
+                        isTimerRunning=false;
+                        timeHandler.removeCallbacks(timerRunnable);
+                        stopbtnUI();
+                        timelogViewModel.getTimeLogs(id, new ApiResponseCallback<TimeLogResponse>() {
+                            @Override
+                            public void onSuccess(TimeLogResponse data, String message) {
+                                String actualhours = String.format(Locale.US, "%.2f", data.getActual_hours());
+                                binding.totalLoggedHours.setText(actualhours);
+                            }
+
+                            @Override
+                            public void onError(String message) {
+
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onError(String message) {
+
+                    }
+                });
+
+            }
+        });
+
+        binding.manualTimeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+showDialogue();
+            }
+        });
         commentsViewModel.getApiComments(id, new ResponseCallback<List<Comment>>() {
             @Override
             public void onSuccess(List<Comment> data, String message) {
@@ -407,6 +584,7 @@ public class TaskDisplayFragment extends Fragment {
                 binding.status.setText(data.getStatus().getLabel());
                 binding.priority.setText(data.getPriority().getLabel());
                 binding.category.setText(data.getCategory());
+                binding.estimatedHours.setText(data.getEstimated_hours());
                 Log.e("API Task", "transitionData: " + data.getAllowed_transitions());
                 showTransition(data.getAllowed_transitions());
                 Toast.makeText(getContext(), "" + message, Toast.LENGTH_SHORT).show();
@@ -573,16 +751,17 @@ public class TaskDisplayFragment extends Fragment {
 
 
         binding.customImage.setOnImageClick(new CustomImagView.OnImageClick() {
-
             @Override
-            public void OnClick(String imagUrl) {
-
+            public void OnClick(String imagUrl, Attachement attachement) {
                 Intent intent =
                         new Intent(getContext(), PhotoZoomActivity.class);
 
                 intent.putExtra("ImageUrl", imagUrl);
-
+                intent.putExtra("taskId", attachement.getTask_id());
+                intent.putExtra("attachmentId", attachement.getId());
+                intent.putExtra("fileName", attachement.getFile_name());
                 startActivity(intent);
+
             }
         });
 
@@ -691,6 +870,162 @@ public class TaskDisplayFragment extends Fragment {
         return binding.getRoot();
     }
 
+    private void showDialogue() {
+        MaterialAlertDialogBuilder dialogBuilder=new MaterialAlertDialogBuilder(requireContext());
+        View view=getLayoutInflater().inflate(R.layout.manual_time_dialogue,null);
+        dialogBuilder.setView(view);
+        TextView recordHours = view.findViewById(R.id.record_hours);
+        TextInputEditText hours = view.findViewById(R.id.hours);
+        TextInputEditText date = view.findViewById(R.id.date);
+        TextInputEditText description = view.findViewById(R.id.description);
+        Button cancelbtn=view.findViewById(R.id.cancelbtn);
+        Button addbtn=view.findViewById(R.id.addbtn);
+androidx.appcompat.app.AlertDialog alertDialog=dialogBuilder.create();
+alertDialog.setCancelable(false);
+        date.setFocusable(false);
+        date.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+openDatePicker(date);
+            }
+        });
+        addbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String hour=hours.getEditableText().toString();
+                String discp=description.getEditableText().toString();
+                ManualTimeLogRequest manualTimeLogRequest=new ManualTimeLogRequest();
+                manualTimeLogRequest.setHours(Double.parseDouble(String.valueOf(hour)));
+                manualTimeLogRequest.setDescription(discp);
+                manualTimeLogRequest.setStarted_at(startDate);
+                timelogViewModel.createManualTime(id, manualTimeLogRequest, new ApiResponseCallback<TimeLogs>() {
+                    @Override
+                    public void onSuccess(TimeLogs data, String message) {
+                        Toast.makeText(getContext(), ""+message, Toast.LENGTH_SHORT).show();
+                        alertDialog.dismiss();
+                        timelogViewModel.getTimeLogs(id, new ApiResponseCallback<TimeLogResponse>() {
+                            @Override
+                            public void onSuccess(TimeLogResponse data, String message) {
+                                String actualhours = String.format(Locale.US, "%.2f", data.getActual_hours());
+                                binding.totalLoggedHours.setText(actualhours);
+                            }
+
+                            @Override
+                            public void onError(String message) {
+
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onError(String message) {
+
+                    }
+                });
+            }
+        });
+        cancelbtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                alertDialog.dismiss();
+            }
+        });
+
+        alertDialog.show();
+
+    }
+
+    private void openDatePicker(TextInputEditText dateField) {
+
+        Calendar calendar = Calendar.getInstance();
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(
+                requireContext(),
+
+                (view, year, month, dayOfMonth) -> {
+
+                    String selectedDate = String.format(
+                            Locale.US,
+                            "%04d-%02d-%02d",
+                            year,
+                            month + 1,
+                            dayOfMonth
+                    );
+startDate=selectedDate;
+                    dateField.setText(selectedDate);
+                },
+
+                calendar.get(Calendar.YEAR),
+                calendar.get(Calendar.MONTH),
+                calendar.get(Calendar.DAY_OF_MONTH)
+        );
+
+        datePickerDialog.show();
+    }
+
+    private void stopbtnUI() {
+        binding.liveTask.setVisibility(View.VISIBLE);
+        binding.activesession.setVisibility(View.GONE);
+
+        binding.startdate.setVisibility(View.GONE);
+
+        binding.runningbtn.setVisibility(View.GONE);
+
+        binding.stopBtn.setVisibility(View.GONE);
+        binding.btnlayout.setVisibility(View.VISIBLE);
+
+        binding.timerCounter.setText("00:00:00");
+
+        binding.timerCard.setCardBackgroundColor(
+                MaterialColors.getColor(
+                        binding.timerCard,
+                        com.google.android.material.R.attr.colorSurface
+                )
+        );
+    }
+
+    private void startbtnUi(String formateddate) {
+        binding.liveTask.setVisibility(View.GONE);
+        binding.activesession.setVisibility(View.VISIBLE);
+
+        binding.startdate.setVisibility(View.VISIBLE);
+        binding.startdate.setText("Started at " + formateddate);
+
+        binding.runningbtn.setVisibility(View.VISIBLE);
+
+        binding.stopBtn.setVisibility(View.VISIBLE);
+        binding.btnlayout.setVisibility(View.GONE);
+
+        binding.timerCard.setCardBackgroundColor(
+                ContextCompat.getColor(requireContext(), R.color.timercard)
+        );
+    }
+
+    private long convertStartedAtToMillis(String startedAt) {
+        try {
+            String s = startedAt.trim().replace(' ', 'T');
+            String base = s.substring(0, 19);
+            String zone = s.substring(19).replaceFirst("^\\.\\d+", "");
+
+            TimeZone tz;
+            if (zone.equalsIgnoreCase("Z")) {
+                tz = TimeZone.getTimeZone("UTC");
+            } else if (zone.matches("[+-]\\d{2}:?\\d{2}")) {
+                tz = TimeZone.getTimeZone("GMT" + zone);
+            } else {
+                tz = TimeZone.getTimeZone("Asia/Karachi"); // server ka timezone
+            }
+
+            SimpleDateFormat format =
+                    new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US);
+            format.setTimeZone(tz);
+            return format.parse(base).getTime();
+
+        } catch (Exception e) {
+            Log.e("Timer", "Date conversion error", e);
+            return 0;
+        }
+    }
     private void showTransition(List<StatusTransition> transitions) {
 
         binding.statusActions.removeAllViews();
@@ -872,30 +1207,7 @@ public class TaskDisplayFragment extends Fragment {
             return;
         }
         sendTransition(statusTransition, null);
-        TransitionRequest request = new TransitionRequest(statusTransition.getValue());
-        apiTaskViewModel.updateStatus(id, request, new ResponseCallback<Task>() {
-            @Override
-            public void onSuccess(Task data, String message) {
-                Toast.makeText(getContext(), "Status Updated", Toast.LENGTH_SHORT).show();
-                apiTaskViewModel.getSingleTask(id, new ResponseCallback<Task>() {
-                    @Override
-                    public void onSuccess(Task data, String message) {
-                        binding.status.setText(data.getStatus().getLabel());
-                        showTransition(data.getAllowed_transitions());
-                    }
 
-                    @Override
-                    public void onError(String message) {
-
-                    }
-                });
-            }
-
-            @Override
-            public void onError(String message) {
-
-            }
-        });
     }
 
     private void alertDialogue(StatusTransition statusTransition) {
@@ -1011,5 +1323,12 @@ public class TaskDisplayFragment extends Fragment {
     public void onResume() {
         super.onResume();
         ((AdminActivity) requireActivity()).setToolbarText(getResources().getString(R.string.taskDetail));
+    }
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+
+        timeHandler.removeCallbacks(timerRunnable);
+        binding = null;
     }
 }

@@ -131,12 +131,14 @@ List<Project>projectList=new ArrayList<>();
 
         apiTaskViewModel=new ViewModelProvider(this,viewModelFactory).get(ApiTaskViewModel.class);
         projectViewModel=new ViewModelProvider(this,viewModelFactory).get(ProjectViewModel.class);
+
+        binding.projectSpinner.setAdapter(arrayAdapter);
+        projectList=projectViewModel.projects;
         arrayAdapter = new ArrayAdapter<>(
                 requireContext(),
                 R.layout.dropdown,
                 projectList);
         binding.projectSpinner.setAdapter(arrayAdapter);
-        projectList=projectViewModel.projects;
         binding.startDate.setFocusable(false);
         binding.startDate.setClickable(true);
 

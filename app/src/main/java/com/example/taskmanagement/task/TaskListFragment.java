@@ -27,6 +27,7 @@ import com.example.taskmanagement.MyBaseFragment;
 import com.example.taskmanagement.Periority;
 import com.example.taskmanagement.PeriorityRepository;
 import com.example.taskmanagement.PeriorityViewModel;
+import com.example.taskmanagement.PriorityRepository;
 import com.example.taskmanagement.R;
 import com.example.taskmanagement.Status;
 import com.example.taskmanagement.StatusRepository;
@@ -38,7 +39,15 @@ import com.example.taskmanagement.callback.ResponseCallback;
 import com.example.taskmanagement.customclasses.CustomMaterialDialogues;
 import com.example.taskmanagement.databinding.FragmentTaskListBinding;
 import com.example.taskmanagement.factory.ViewModelFactory;
+import com.example.taskmanagement.project.Project;
+import com.example.taskmanagement.project.ProjectRepository;
+import com.example.taskmanagement.project.ProjectViewModel;
 import com.example.taskmanagement.response.PaginateResponse;
+import com.example.taskmanagement.team.TeamDepartment;
+import com.example.taskmanagement.team.TeamRepository;
+import com.example.taskmanagement.team.TeamViewModel;
+import com.example.taskmanagement.user.AuthRepository;
+import com.example.taskmanagement.user.AuthViewModel;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
 import com.google.firebase.Timestamp;
@@ -50,8 +59,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class TaskListFragment extends MyBaseFragment {
-
-
     TaskAdapter taskAdapter;
     List<Task> taskList;
 
@@ -59,7 +66,7 @@ public class TaskListFragment extends MyBaseFragment {
     String status;
     String id;
 
-
+    PriorityRepository priorityRepository;
     String startDate;
     String endDate;
 
@@ -83,6 +90,24 @@ public class TaskListFragment extends MyBaseFragment {
     boolean isLoading = false;
     boolean isLastPage = false;
     CustomMaterialDialogues materialDialogues;
+    ProjectViewModel projectViewModel;
+    List<Project>projects=new ArrayList<>();
+    ArrayAdapter<Project>projectArrayAdapter;
+    List<Team>teams=new ArrayList<>();
+    ArrayAdapter<Team>teamArrayAdapter;
+    TeamViewModel teamViewModel;
+
+    String searchtext=null;
+    String filterstatus=null;
+    String filterprioirty=null;
+    Integer projectid=null;
+    Integer teamid=null;
+
+
+
+
+
+
 
     public TaskListFragment() {
         // Required empty public constructor
@@ -102,6 +127,9 @@ public class TaskListFragment extends MyBaseFragment {
         Log.d(TAG, "ViewModelCreated  "+apiTaskViewModel);
         Log.d(TAG, "List Size "+apiTaskViewModel.tasks.size());
         materialDialogues = new CustomMaterialDialogues(getContext());
+        priorityRepository=new PriorityRepository();
+        teamViewModel=new TeamViewModel(new TeamRepository());
+        projectViewModel=new ProjectViewModel(new ProjectRepository());
         statusViewModel = new StatusViewModel(new StatusRepository());
         categoryViewModel = new CategoryViewModel(new CategoryRepository());
         periorityViewModel = new PeriorityViewModel(new PeriorityRepository());
@@ -204,8 +232,56 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
 
         }
 
-        statusName.clear();
-        statusName.add("Status");
+
+
+
+
+        teamArrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item,teams);
+        teamArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        binding.teamspinner.setAdapter(teamArrayAdapter);
+        teamViewModel.getTeamList(new ApiResponseCallback<List<Team>>() {
+            @Override
+            public void onSuccess(List<Team> data, String message) {
+                teams.clear();
+                teams.add(new Team(-1,"Select Team"));
+                teams.addAll(data);
+                teamArrayAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onError(String message) {
+
+            }
+        });
+
+        projectArrayAdapter=new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item,projects);
+        projectArrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        binding.projectSpinner.setAdapter(projectArrayAdapter);
+        projectViewModel.getProjectList(new ApiResponseCallback<List<Project>>() {
+            @Override
+            public void onSuccess(List<Project> data, String message) {
+                projects.add(new Project(-1,"Select Project"));
+                projects.addAll(data);
+                projectArrayAdapter.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onError(String message) {
+
+            }
+        });
+
+        statusName.add("Select Status");
+        statusName.add("Draft");
+        statusName.add("Assigned");
+        statusName.add("In Progress");
+        statusName.add("In Review");
+        statusName.add("Changes Requested");
+        statusName.add("Completed");
+        statusName.add("Closed");
+        statusName.add("On Hold");
+        statusName.add("Cancelled");
+
 
         statusAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_item, statusName);
 
@@ -214,29 +290,29 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
 
         binding.spinner.setAdapter(statusAdapter);
 
-        statusViewModel.getList(new ResponseCallback<List<Status>>() {
-            @Override
-            public void onSuccess(List<Status> data, String message) {
-                if (!isAdded()) return;
+       // statusViewModel.getList(new ResponseCallback<List<Status>>() {
+         //   @Override
+           // public void onSuccess(List<Status> data, String message) {
+             //   if (!isAdded()) return;
 
-                statusList.clear();
-                statusList.addAll(data);
+               // statusList.clear();
+               // statusList.addAll(data);
 
-                statusName.clear();
-                statusName.add("Status");
+               // statusName.clear();
+               // statusName.add("Status");
 
-                for (Status item : data) {
-                    statusName.add(item.getName());
-                }
+              //  for (Status item : data) {
+                //    statusName.add(item.getName());
+              //  }
 
-                statusAdapter.notifyDataSetChanged();
-            }
+                //statusAdapter.notifyDataSetChanged();
+          //  }
 
-            @Override
-            public void onError(String message) {
-                Log.e("StatusList", message);
-            }
-        });
+           // @Override
+           // public void onError(String message) {
+            //    Log.e("StatusList", message);
+           // }
+      //  });
         taskAdapter.setOnDeletBtnClick(new TaskAdapter.OnDeletBtnClick() {
             @Override
             public void onClick(String taskID, int position) {
@@ -273,32 +349,32 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
         categoryAdapter.setDropDownViewResource(
                 android.R.layout.simple_spinner_dropdown_item);
 
-        binding.categoryspiner.setAdapter(categoryAdapter);
+     //   binding.categoryspiner.setAdapter(categoryAdapter);
 
-        categoryViewModel.getList(new ResponseCallback<List<Category>>() {
-            @Override
-            public void onSuccess(List<Category> data, String message) {
-                if (!isAdded()) return;
+     //   categoryViewModel.getList(new ResponseCallback<List<Category>>() {
+       //     @Override
+         //   public void onSuccess(List<Category> data, String message) {
+           //     if (!isAdded()) return;
 
-                categories.clear();
-                categories.addAll(data);
+             //   categories.clear();
+             //   categories.addAll(data);
 
-                categoryName.clear();
-                categoryName.add("Category");
+               // categoryName.clear();
+               // categoryName.add("Category");
 
-                for (Category item : data) {
-                    categoryName.add(item.getName());
-                }
+               // for (Category item : data) {
+                //    categoryName.add(item.getName());
+              //  }
 
-                categoryAdapter.notifyDataSetChanged();
-            }
+                //categoryAdapter.notifyDataSetChanged();
+          //  }
 
-            @Override
-            public void onError(String message) {
+           // @Override
+          //  public void onError(String message) {
 
-                materialDialogues.ErrorDialogue(message);
-            }
-        });
+            //    materialDialogues.ErrorDialogue(message);
+         ////   }
+       // });
 
         periorityName.clear();
         periorityName.add("Priority");
@@ -313,26 +389,36 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
 
         binding.periorityspiner.setAdapter(periorityAdapter);
 
-        periorityViewModel.getList(new ResponseCallback<List<Periority>>() {
+        periorityName.clear();
+        periorityName.add("Priority");
+
+        periorityAdapter = new ArrayAdapter<>(
+                requireContext(),
+                android.R.layout.simple_spinner_item,
+                periorityName
+        );
+
+        periorityAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        binding.periorityspiner.setAdapter(periorityAdapter);
+
+        priorityRepository.getPriority(new ResponseCallback<List<String>>() {
             @Override
-            public void onSuccess(List<Periority> data, String message) {
+            public void onSuccess(List<String> data, String message) {
+
                 if (!isAdded()) return;
 
-                periorities.clear();
-                periorities.addAll(data);
-
                 periorityName.clear();
-                periorityName.add("Priority");
-
-                for (Periority item : data) {
-                    periorityName.add(item.getName());
-                }
+                periorityName.addAll(data);
 
                 periorityAdapter.notifyDataSetChanged();
             }
 
             @Override
             public void onError(String message) {
+                if (!isAdded()) return;
                 materialDialogues.ErrorDialogue(message);
             }
         });
@@ -345,115 +431,158 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
         // });
 
 
-        binding.selectDate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                MaterialDatePicker<Pair<Long, Long>> materialDatePicker = MaterialDatePicker.Builder.dateRangePicker().build();
-                materialDatePicker.addOnPositiveButtonClickListener(new MaterialPickerOnPositiveButtonClickListener<Pair<Long, Long>>() {
-                    @Override
-                    public void onPositiveButtonClick(Pair<Long, Long> longLongPair) {
-                        Long firstDate = longLongPair.first;
-                        Long lastDate = longLongPair.second;
-                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
-                        startDate = (sdf.format(new Date(firstDate)));
-                        endDate = (sdf.format(new Date(lastDate)));
-                        binding.selectDate.setText(startDate + "  " + endDate);
-                    }
-                });
-                materialDatePicker.show(getParentFragmentManager(), "");
-            }
-        });
+      //  binding.selectDate.setOnClickListener(new View.OnClickListener() {
+        //    @Override
+          //  public void onClick(View v) {
+            //    MaterialDatePicker<Pair<Long, Long>> materialDatePicker = MaterialDatePicker.Builder.dateRangePicker().build();
+              //  materialDatePicker.addOnPositiveButtonClickListener(new MaterialPickerOnPositiveButtonClickListener<Pair<Long, Long>>() {
+                //    @Override
+                  //  public void onPositiveButtonClick(Pair<Long, Long> longLongPair) {
+                    //    Long firstDate = longLongPair.first;
+                      //  Long lastDate = longLongPair.second;
+                        //SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                      //  startDate = (sdf.format(new Date(firstDate)));
+                       // endDate = (sdf.format(new Date(lastDate)));
+                       // binding.selectDate.setText(startDate + "  " + endDate);
+                  //  }
+              //  });
+            //    materialDatePicker.show(getParentFragmentManager(), "");
+           // }
+       // });
 
 
         binding.applybtn.setOnClickListener(v -> {
 
-            String statusId = null;
-            String categoryId = null;
-            String periorityId = null;
+            // Search text
+            searchtext = binding.taskfilter.getEditText()
+                    .getText().toString().trim();
 
+            if (searchtext.isEmpty()) {
+                searchtext = null;
+            }
+
+            // Status
+            filterstatus = null;
 
             if (binding.spinner.getSelectedItemPosition() > 0) {
-                String selectedStatus = binding.spinner.getSelectedItem().toString();
 
-                for (Status item : statusList) {
-                    if (selectedStatus.equals(item.getName())) {
-                        statusId = item.getId();
-                        break;
-                    }
-                }
-            } else if (id != null) {
+                String selectedStatus =
+                        binding.spinner.getSelectedItem().toString();
 
-                statusId = id;
+                filterstatus = selectedStatus.trim()
+                        .toLowerCase(Locale.ROOT)
+                        .replace(" ", "_");
             }
 
-
-            if (binding.categoryspiner.getSelectedItemPosition() > 0) {
-                String selectedCategory =
-                        binding.categoryspiner.getSelectedItem().toString();
-
-                for (Category item : categories) {
-                    if (selectedCategory.equals(item.getName())) {
-                        categoryId = item.getId();
-                        break;
-                    }
-                }
-            }
+            // Priority
+            filterprioirty = null;
 
             if (binding.periorityspiner.getSelectedItemPosition() > 0) {
+
                 String selectedPriority =
                         binding.periorityspiner.getSelectedItem().toString();
 
-                for (Periority item : periorities) {
-                    if (selectedPriority.equals(item.getName())) {
-                        periorityId = item.getId();
-                        break;
-                    }
-                }
+                filterprioirty = selectedPriority.trim()
+                        .toLowerCase(Locale.ROOT);
             }
 
+            // Project ID
+            projectid = null;
 
-            Timestamp startTimestamp = null;
-            Timestamp endTimestamp = null;
+            if (binding.projectSpinner.getSelectedItemPosition() > 0) {
 
-            if (startDate != null) {
+                Project selectedProject = projects.get(
+                        binding.projectSpinner.getSelectedItemPosition()
+                );
 
-                startTimestamp = new Timestamp(new Date(startDate));
+                projectid = selectedProject.getId();
             }
-            if (endDate != null) {
-                endTimestamp = new Timestamp(new Date(endDate));
+
+            // Team ID
+            teamid = null;
+
+            if (binding.teamspinner.getSelectedItemPosition() > 0) {
+
+                Team selectedTeam = teams.get(
+                        binding.teamspinner.getSelectedItemPosition()
+                );
+
+                teamid = selectedTeam.getId();
             }
+            currentPage = 1;
+            isLastPage = false;
+            isLoading = false;
 
 
-            taskViewModel.getTaskByFilter(
-                    statusId,
-                    categoryId,
-                    periorityId,
-                    startTimestamp,
-                    endTimestamp,
-                    new ResponseCallback<List<Task>>() {
-                        @Override
-                        public void onSuccess(List<Task> data, String message) {
-                            if (!isAdded()) return;
+            taskList.clear();
 
 
-                            taskList.clear();
-                            taskList.addAll(data);
-                            taskAdapter.notifyDataSetChanged();
-
-                            binding.filterDrawer.closeDrawer(GravityCompat.END);
-                        }
-
-                        @Override
-                        public void onError(String message) {
-                            materialDialogues.ErrorDialogue(message);
-                            if (!isAdded()) return;
 
 
-                            materialDialogues.ErrorDialogue(message);
 
-                        }
-                    });
+            TaskLoad();
+            binding.filterDrawer.closeDrawer(GravityCompat.END);
+            binding.taskfilter.getEditText().setText("");
+
         });
+
+         //   if (binding.categoryspiner.getSelectedItemPosition() > 0) {
+           //     String selectedCategory =
+             //           binding.categoryspiner.getSelectedItem().toString();
+
+            //    for (Category item : categories) {
+              //      if (selectedCategory.equals(item.getName())) {
+                //        categoryId = item.getId();
+                  //      break;
+                  //  }
+              //  }
+          //  }
+
+
+
+
+         //   Timestamp startTimestamp = null;
+           // Timestamp endTimestamp = null;
+
+            //if (startDate != null) {
+
+              //  startTimestamp = new Timestamp(new Date(startDate));
+          //  }
+           // if (endDate != null) {
+             //   endTimestamp = new Timestamp(new Date(endDate));
+           // }
+
+
+        //    taskViewModel.getTaskByFilter(
+          //          statusId,
+            //        categoryId,
+              //      periorityId,
+                //    startTimestamp,
+                  //  endTimestamp,
+                   // new ResponseCallback<List<Task>>() {
+                     //   @Override
+                       // public void onSuccess(List<Task> data, String message) {
+                         //   if (!isAdded()) return;
+
+
+                         //   taskList.clear();
+                           // taskList.addAll(data);
+                          //  taskAdapter.notifyDataSetChanged();
+
+                         //   binding.filterDrawer.closeDrawer(GravityCompat.END);
+                       // }
+
+                       // @Override
+                       // public void onError(String message) {
+                         //   materialDialogues.ErrorDialogue(message);
+                           // if (!isAdded()) return;
+
+
+                           // materialDialogues.ErrorDialogue(message);
+
+                       // }
+                   // });
+
 
 
 
@@ -606,7 +735,7 @@ apiTaskViewModel.isLoading.addOnPropertyChangedCallback(new Observable.OnPropert
         isLoading = true;
         showProgressBar();
 
-        apiTaskViewModel.getTasks(currentPage, new ApiResponseCallback<List<Task>>() {
+        apiTaskViewModel.getTasks(currentPage,searchtext,filterstatus,filterprioirty,projectid,teamid, new ApiResponseCallback<List<Task>>() {
 
             @Override
             public void onSuccess(List<Task> data, String message) {

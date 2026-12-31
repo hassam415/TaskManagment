@@ -1,5 +1,7 @@
 package com.example.taskmanagement.api;
 
+import com.example.taskmanagement.DeletteDeviceToken;
+import com.example.taskmanagement.DeviceTokenRequest;
 import com.example.taskmanagement.LoginResponse;
 import com.example.taskmanagement.LogoutRequest;
 import com.example.taskmanagement.task.Attachement;
@@ -17,6 +19,13 @@ import com.example.taskmanagement.project.ProjectRequest;
 import com.example.taskmanagement.report.Report;
 import com.example.taskmanagement.task.RequestCheckList;
 import com.example.taskmanagement.task.RequestComment;
+import com.example.taskmanagement.timeworkload.ActiveTime;
+import com.example.taskmanagement.timeworkload.DeletTimeLog;
+import com.example.taskmanagement.timeworkload.ManualTimeLogRequest;
+import com.example.taskmanagement.timeworkload.StartTimerRequest;
+import com.example.taskmanagement.timeworkload.StopTimeRequest;
+import com.example.taskmanagement.timeworkload.TimeLogResponse;
+import com.example.taskmanagement.timeworkload.TimeLogs;
 import com.example.taskmanagement.user.PasswordReq;
 import com.example.taskmanagement.user.PasswordRequest;
 import com.example.taskmanagement.user.RequestUser;
@@ -38,10 +47,12 @@ import com.google.gson.JsonObject;
 import java.util.List;
 
 import okhttp3.MultipartBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.HTTP;
 import retrofit2.http.Multipart;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
@@ -49,6 +60,7 @@ import retrofit2.http.PUT;
 import retrofit2.http.Part;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
+import retrofit2.http.Streaming;
 
 public interface ApiService {
     @POST("auth/login")
@@ -58,7 +70,7 @@ public interface ApiService {
     Call<APIResponse<Task>> createTask(@Body JsonObject request);
 
     @GET("tasks")
-    Call<PaginateResponse<Task>> getTasks(@Query("page") int page);
+    Call<PaginateResponse<Task>> getTasks(@Query("page") int page,@Query("search")String search,@Query("status")String status,@Query("priority")String priority,@Query("project_id") Integer projectId,@Query("team_id")Integer teamId);
 
     @GET("dashboard")
     Call<APIResponse<DashboardData>> getDashboard();
@@ -209,4 +221,22 @@ public interface ApiService {
     Call<APIResponse<User>> changePassword(@Body PasswordReq passwordReq);
     @PUT("users/{user}/password")
     Call<APIResponse<User>> adminChangePassword(@Path("user")int id,@Body PasswordRequest passwordRequest);
+
+@POST("device-tokens")
+    Call<ResponseBody> postDeviceToken(@Body DeviceTokenRequest deviceTokenRequest);
+@HTTP(method = "DELETE",path = "device-tokens",hasBody = true)
+    Call<ResponseBody> deletToken(@Body DeletteDeviceToken token);
+@Streaming
+    @GET("tasks/{task}/attachments/{attachment}/download")
+    Call<ResponseBody> downloadAttachment(@Path("task")String taskId,@Path("attachment")int attachmentId);
+@GET("tasks/{task}/time-logs")
+    Call<APIResponse<TimeLogResponse>> getTimeLogs(@Path("task")String taskId);
+@POST("tasks/{task}/time-logs/start")
+    Call<APIResponse<ActiveTime>> startTime(@Path("task")String task_id, @Body StartTimerRequest startTimerRequest);
+@POST("tasks/{task}/time-logs/stop")
+    Call<APIResponse<TimeLogs>> stopTime(@Path("task")String task_id, @Body StopTimeRequest stopTimeRequest);
+@POST("tasks/{task}/time-logs")
+    Call<APIResponse<TimeLogs>> creatManualTime(@Path("task")String task_id, @Body ManualTimeLogRequest manualTimeLogRequest);
+@DELETE("task/{task}/time-logs/{timelog}")
+    Call<APIResponse<DeletTimeLog>> deleteTimeLog(@Path("timelog")int timelog,@Path("task") String task_id);
 }

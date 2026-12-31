@@ -37,7 +37,7 @@ LinearLayout Loader;
         void onClick();
     }
     public interface OnImageClick{
-        void OnClick(String imagUrl);
+        void OnClick(String imagUrl,Attachement attachement);
     }
     public OnGallerClick onGallerClick;
 public OnCameraClick onCameraClick;
@@ -97,10 +97,8 @@ public ImageAdpter.OnDeletBtn onDeletBtn;
         imagrecyler.setAdapter(imageAdpter);
         imageAdpter.setOnimageClick(new ImageAdpter.OnimageClick() {
             @Override
-            public void OnClick(String imageUrl) {
-                if (onImageClick != null) {
-                    onImageClick.OnClick(imageUrl);
-                }
+            public void OnClick(String imageUrl, Attachement attachement) {
+                onImageClick.OnClick(imageUrl,attachement);
             }
         });
 

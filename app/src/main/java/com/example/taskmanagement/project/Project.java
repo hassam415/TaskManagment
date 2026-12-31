@@ -17,6 +17,11 @@ public class Project {
     JsonElement data;
     List<User>members;
 
+    public Project(int id, String name) {
+        this.id=id;
+        this.name=name;
+    }
+
     public List<User> getMembers() {
         return members;
     }

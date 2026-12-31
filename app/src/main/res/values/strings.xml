@@ -175,6 +175,16 @@
     <string name="taskDetail">Task Detail</string>
     <string name="notification">Notifications</string>
     <string name="kanban_board">Kanban Board</string>
+    <string name="filter">Filter</string>
+    <string name="time_tracking">Time Tracking &amp; Stopwatch</string>
+    <string name="live_stopwatch">LIVE TASK STOPWATCH</string>
+    <string name="actual_hours">Actual Hours Logged</string>
+    <string name="estimated_hours">Estimated Hours</string>
+    <string name="log_work_hours">Log Work Hours Manually</string>
+    <string name="hours_work">HOURS WORKED*</string>
+    <string name="date">DATE</string>
+    <string name="description_worknote">DESCRIPTION / WORK NOTE</string>
+    <string name="detail_the_task">Detail the tasks,fixes,or deliverables completed..</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

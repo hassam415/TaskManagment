@@ -29,6 +29,7 @@
     <color name="user_name_color">#1E3A5F</color>
     <color name="status_dropdown_bg">#FFFFFF</color>
     <color name="status_dropdown_text">#000000</color>
+    <color name="timercard">#C8E6C9</color>
 
 
 </resources>

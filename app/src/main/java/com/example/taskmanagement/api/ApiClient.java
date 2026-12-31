@@ -4,9 +4,12 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.example.taskmanagement.timeworkload.ServerClock;
+
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
+import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.Headers;
@@ -24,7 +27,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
     private static final String TAG = "ApiClient";
-    private static final String Base_Url = "http://192.168.1.6:8012/api/v1/";
+    private static final String Base_Url = "http://192.168.1.8:8012/api/v1/";
 
     private static Retrofit retrofit;
     private static ApiService apiService;
@@ -171,6 +174,11 @@ public class ApiClient {
                 throw e;
             }
             long tookMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startTime);
+            Date serverDate = response.headers().getDate("Date");
+            if (serverDate != null) {
+                ServerClock.sync(serverDate.getTime());
+            }
+
 
             // 3. Log Response Info
             int code = response.code();
@@ -189,33 +197,53 @@ public class ApiClient {
             }
 
             // Log Response Body without consuming it
+            // Log Response Body
             ResponseBody responseBody = response.body();
+
             if (responseBody != null) {
-                try {
-                    BufferedSource source = responseBody.source();
-                    source.request(Long.MAX_VALUE); // Buffer the entire body
-                    Buffer buffer = source.getBuffer();
 
-                    Charset charset = StandardCharsets.UTF_8;
-                    MediaType contentType = responseBody.contentType();
-                    if (contentType != null) {
-                        Charset c = contentType.charset(StandardCharsets.UTF_8);
-                        if (c != null) {
-                            charset = c;
+                MediaType contentType = responseBody.contentType();
+
+                if (contentType != null &&
+                        !contentType.toString().contains("json") &&
+                        !contentType.toString().contains("text")) {
+
+                    Log.d(TAG, "<-- Binary Response: "
+                            + responseBody.contentLength() + " bytes");
+
+                } else {
+
+                    try {
+                        BufferedSource source = responseBody.source();
+                        source.request(Long.MAX_VALUE);
+
+                        Buffer buffer = source.getBuffer();
+
+                        Charset charset = StandardCharsets.UTF_8;
+
+                        if (contentType != null) {
+                            Charset c = contentType.charset(StandardCharsets.UTF_8);
+                            if (c != null) {
+                                charset = c;
+                            }
                         }
-                    }
 
-                    if (responseBody.contentLength() != 0) {
-                        // Clone the buffer so the original stream remains intact for Retrofit
-                        String responseBodyString = buffer.clone().readString(charset);
-                        Log.d(TAG, "<-- Response Body:");
-                        logLarge(TAG, responseBodyString);
-                    } else {
-                        Log.d(TAG, "<-- Response Body: (empty)");
+                        if (responseBody.contentLength() != 0) {
+                            String responseBodyString =
+                                    buffer.clone().readString(charset);
+
+                            Log.d(TAG, "<-- Response Body:");
+                            logLarge(TAG, responseBodyString);
+
+                        } else {
+                            Log.d(TAG, "<-- Response Body: (empty)");
+                        }
+
+                    } catch (Exception e) {
+                        Log.e(TAG, "<-- Error reading response body: " + e.getMessage());
                     }
-                } catch (Exception e) {
-                    Log.e(TAG, "<-- Error reading response body: " + e.getMessage());
                 }
+
             } else {
                 Log.d(TAG, "<-- Response Body: (null)");
             }

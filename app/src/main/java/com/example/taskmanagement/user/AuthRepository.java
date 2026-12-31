@@ -1,5 +1,6 @@
 package com.example.taskmanagement.user;
 
+import com.example.taskmanagement.DeletteDeviceToken;
 import com.example.taskmanagement.LoginResponse;
 import com.example.taskmanagement.LogoutRequest;
 import com.example.taskmanagement.api.ApiClient;
@@ -14,6 +15,7 @@ import com.google.gson.JsonObject;
 
 import java.util.List;
 
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -48,7 +50,7 @@ public class AuthRepository {
 
             @Override
             public void onError(String message) {
-
+callback.onError(message);
             }
         });
     }
@@ -170,6 +172,32 @@ responseCallback.onError(message);
 
             @Override
             public void onFailure(Call<LogoutResponse> call, Throwable t) {
+                callback.onError(t.getMessage());
+            }
+        });
+    }
+    public void deleteDeviceToken(
+            String fcmToken,
+            ResponseCallback<String> callback) {
+
+        DeletteDeviceToken request = new DeletteDeviceToken(fcmToken);
+
+        apiService.deletToken(request).enqueue(new Callback<ResponseBody>() {
+
+            @Override
+            public void onResponse(
+                    Call<ResponseBody> call,
+                    Response<ResponseBody> response) {
+
+                if (response.isSuccessful()) {
+                    callback.onSuccess("Deleted", "FCM token deleted");
+                } else {
+                    callback.onError("FCM token deletion failed: " + response.code());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
                 callback.onError(t.getMessage());
             }
         });

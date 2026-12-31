@@ -48,7 +48,7 @@ OnDeletBtn onDeletBtn;
     }
 
     public interface OnimageClick {
-        void OnClick(String imageUrl);
+        void OnClick(String imageUrl,Attachement attachement);
     }
     public interface OnDeletBtn{
         void OnClick(int Id,int position);
@@ -69,7 +69,7 @@ OnDeletBtn onDeletBtn;
 
         holder.itemView.setOnClickListener(v -> {
             if (onimageClick != null) {
-                onimageClick.OnClick(imageUrl);
+                onimageClick.OnClick(imageUrl,attachment);
             }
         });
 

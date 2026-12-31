@@ -1,10 +1,13 @@
 package com.example.taskmanagement.notification;
 
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.example.taskmanagement.DeviceTokenRequest;
 import com.example.taskmanagement.MyApplication;
+import com.example.taskmanagement.api.ApiClient;
 import com.example.taskmanagement.api.ApiSesson;
 import com.example.taskmanagement.fcmdebug.FcmEntity;
 import com.google.firebase.messaging.FirebaseMessagingService;
@@ -12,6 +15,11 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import okhttp3.ResponseBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
@@ -152,5 +160,25 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         super.onNewToken(token);
 
         Log.d(TAG, "New FCM Token generated");
+        ApiSesson.saveFCMToken(this,token);
+        DeviceTokenRequest deviceTokenRequest=new DeviceTokenRequest(token,"android","mobile-app");
+        ApiClient.getApiService().postDeviceToken(deviceTokenRequest).enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                if (response.isSuccessful()){
+                    Toast.makeText(MyFirebaseMessagingService.this, "FCM Token Registered SuccessFully", Toast.LENGTH_SHORT).show();
+                }else {
+                    Log.e(TAG, "FCM TOKEN REGISTRATION FAILED: "
+                            + response.code());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable throwable) {
+                Log.e(TAG, "FCM TOKEN API ERROR: "
+                        +throwable.getMessage());
+            }
+        });
+
     }
 }

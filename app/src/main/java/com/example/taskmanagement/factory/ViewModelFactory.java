@@ -10,6 +10,8 @@ import com.example.taskmanagement.task.ApiTaskRepository;
 import com.example.taskmanagement.task.ApiTaskViewModel;
 import com.example.taskmanagement.team.TeamRepository;
 import com.example.taskmanagement.team.TeamViewModel;
+import com.example.taskmanagement.timeworkload.TimelogRepository;
+import com.example.taskmanagement.timeworkload.TimelogViewModel;
 import com.example.taskmanagement.user.AuthRepository;
 import com.example.taskmanagement.user.AuthViewModel;
 
@@ -29,6 +31,8 @@ public class ViewModelFactory implements ViewModelProvider.Factory {
             return (T) new AuthViewModel(new AuthRepository());
         }else if (modelClass.isAssignableFrom(TeamViewModel.class)) {
             return (T) new TeamViewModel(new TeamRepository());
+        }else if (modelClass.isAssignableFrom(TimelogViewModel.class)) {
+            return (T) new TimelogViewModel(new TimelogRepository());
         }
 
 
